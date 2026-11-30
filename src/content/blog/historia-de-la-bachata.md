@@ -1,6 +1,7 @@
 ---
 title: "Historia de la bachata: del barrio dominicano al mundo"
-description: "El origen de la bachata tradicional: de qué ritmos nace, por qué fue música marginada durante décadas y cómo acabó bailándose en todo el mundo."
+seoTitle: "Historia de la bachata: de dónde es y cómo nació"
+description: "¿De dónde es la bachata? De República Dominicana: nace a mediados del siglo XX, hija del bolero y del son. Su origen, su época marginada y su salto al mundo."
 date: 2026-07-10
 tags: ["bachata dominicana", "historia de la bachata", "cultura"]
 cover: "/media/evelyn-social.jpg"
@@ -40,7 +41,7 @@ Eso me pasó a mí y le pasó a mucha gente. La bachata salió de la isla, se en
 
 Si algo enseña esta historia es que **el género sobrevivió justamente porque se movió**. Si lo hubiéramos metido en un frasco cerrado para que no se contaminara, hoy seguiría en los colmados dominicanos y ni tú ni yo estaríamos hablando de ella.
 
-Conocer de dónde viene no es nostalgia: es lo que te permite bailarla con criterio.
+Conocer de dónde viene no es nostalgia: es lo que te permite bailarla con criterio. Por eso en mis [clases de bachata tradicional](/clases-presenciales/) no enseño solo pasos: enseño a bailarla desde la raíz.
 
 ---
 

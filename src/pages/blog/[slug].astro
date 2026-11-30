@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
-const { title, description, date, cover } = post.data;
+const { title, seoTitle, description, date, cover } = post.data;
 const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 const url = new URL(`/blog/${post.slug}/`, Astro.site).href;
 
@@ -24,8 +24,8 @@ const schema = {
       description,
       datePublished: date.toISOString(),
       image: cover ? new URL(cover, Astro.site).href : undefined,
-      author: { "@type": "Person", name: "Evelyn Viana Lovera", alternateName: "La Negra" },
-      publisher: { "@type": "Organization", name: "La Negra Salsa" },
+      author: { "@type": "Person", "@id": new URL("#evelyn", Astro.site).href, name: "Evelyn Viana Lovera", alternateName: "La Negra", url: new URL("/evelyn-la-negra/", Astro.site).href },
+      publisher: { "@type": "Organization", "@id": new URL("#lanegrasalsa", Astro.site).href, name: "La Negra Salsa", url: new URL("/", Astro.site).href },
       mainEntityOfPage: url,
       inLanguage: "es",
     },
@@ -40,7 +40,7 @@ const schema = {
   ],
 };
 ---
-<Base title={`${title} · Blog · La Negra`} description={description} image={cover ?? undefined} hasAlternates={false}>
+<Base title={seoTitle ?? `${title} · Blog · La Negra`} description={description} image={cover ?? undefined} hasAlternates={false}>
   <article class="post">
     <header class="post__head">
       <div class="container">
@@ -78,10 +78,13 @@ const schema = {
 
       <aside class="post__cta">
         <h2>¿Bailamos?</h2>
-        <p>Ven a una clase en Barcelona o Ibiza, o baila conmigo online desde donde estés.</p>
+        <p>Ven a mis clases de bachata tradicional y salsa en
+          <a href="/clases-presenciales/#barcelona">Barcelona</a> o en
+          <a href="/clases-presenciales/#ibiza">Ibiza</a>. Si estás lejos, apúntate a la lista del
+          <a href="/curso-online-bachata-dominicana/">curso online</a>, que abrirá pronto.</p>
         <div class="post__cta-btns">
-          <a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
-          <a class="btn btn--ghost btn--lg" href="/clases-presenciales/">Ver clases</a>
+          <a class="btn btn--red btn--lg" href="/clases-presenciales/">Ver horarios de clases</a>
+          <a class="btn btn--ghost btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
         </div>
       </aside>
     </div>
@@ -131,5 +134,6 @@ const schema = {
     border-radius:18px;background:var(--bg2);text-align:center}
   .post__cta h2{color:#fff;margin:0 0 .3em}
   .post__cta p{color:var(--text);margin:0 0 22px}
+  .post__cta p a{color:var(--acc)}
   .post__cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 </style>

@@ -47,6 +47,8 @@ Un ejercicio sencillo que mando siempre:
 
 En dos o tres canciones ya empiezas a anticiparlo.
 
+Si quieres practicarlo bailando, con música de verdad y alguien que te corrija, ven a mis [clases de bachata tradicional en Barcelona](/clases-presenciales/#barcelona) (los jueves) o a las de [salsa y bachata en Ibiza](/clases-presenciales/#ibiza) (de lunes a miércoles, desde cero hasta avanzado).
+
 ## Una advertencia sobre las canciones nuevas
 
 Ojo con dar por hecho que todas las bachatas siguen la misma plantilla. Los músicos de hoy juegan mucho más: cambian patrones, meten sintetizadores, alargan o acortan las secciones. Y **suena bien**, porque respetan la base.
@@ -59,4 +61,4 @@ Si bajas el volumen mentalmente y lo que estás haciendo con el cuerpo ya no enc
 
 ---
 
-Profundizamos en esto en la [guía de la bachata](/bachata-dominicana/) y en el módulo de musicalidad del [máster de enseñanza](/profesora-bachata-dominicana/).
+Profundizamos en esto en la [guía de la bachata](/bachata-dominicana/), en las [clases presenciales](/clases-presenciales/) de Barcelona e Ibiza y en el módulo de musicalidad del [máster de enseñanza](/profesora-bachata-dominicana/).

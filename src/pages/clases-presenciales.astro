@@ -24,7 +24,7 @@ const ciudades: Ciudad[] = [
     flip: false,
     intro: "Evelyn «La Negra» —DJ, organizadora, periodista y maestra— lleva más de dos décadas enseñando salsa y bachata tradicional en Barcelona. Aprende a bailar desde la raíz, divirtiéndote.",
     academy: "BS Dance Center",
-    address: "Carrer de Josep Royo 26 · Santa Adrià de Besòs",
+    address: "Carrer de Josep Royo 26 · Sant Adrià de Besòs",
     price: "Consultar por WhatsApp",
     dias: [
       { dia: "Jueves", clases: [{ hora: "20:30", estilo: "Bachata Tradicional", nivel: "todos los niveles" }] },
@@ -78,8 +78,8 @@ const mapsUrl = (c: Ciudad) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.academy}, ${c.address.replace(/ · /g, ", ")}`)}`;
 ---
 <Base
-  title="Clases presenciales de salsa y bachata en Barcelona e Ibiza · La Negra"
-  description="Clases presenciales de salsa y bachata dominicana con Evelyn «La Negra»: los jueves en Barcelona (BS Dance Center) y de lunes a miércoles en Ibiza."
+  title="Clases de bachata dominicana y salsa en Barcelona e Ibiza · La Negra"
+  description="Clases de bachata dominicana (tradicional) y salsa con Evelyn «La Negra»: los jueves en Barcelona (BS Dance Center) y de lunes a miércoles en Ibiza, desde cero."
   transparentHeader={true}
 >
   <PageIntro

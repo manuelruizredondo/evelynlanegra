@@ -1,6 +1,7 @@
 ---
 title: "Los instrumentos de la bachata: requinto, güira, bongó, segunda y bajo"
-description: "Qué instrumentos suenan en una bachata y qué hace cada uno. Aprende a identificarlos para bailar con musicalidad, explicado por Evelyn «La Negra»."
+seoTitle: "Instrumentos de la bachata: los 5 y qué hace cada uno"
+description: "La bachata tiene cinco instrumentos: requinto, segunda, bajo, güira y bongó. Qué hace cada uno, cómo reconocerlos al oído y cómo bailarlos. Por Evelyn «La Negra»."
 date: 2026-07-18
 tags: ["bachata dominicana", "musicalidad", "instrumentos"]
 cover: "/media/clases-barcelona.jpg"
@@ -55,6 +56,8 @@ Un ejercicio que mando siempre a mis alumnos:
 
 Diez minutos de esto valen más que una hora repitiendo figuras.
 
+Y si quieres hacerlo en la pista, con alguien que te corrija, ven a mis [clases de bachata tradicional en Barcelona](/clases-presenciales/#barcelona) (los jueves) o a las de [salsa y bachata en Ibiza](/clases-presenciales/#ibiza) (de lunes a miércoles).
+
 ## Y una cosa más: la música también evoluciona
 
 Los músicos de hoy no tocan como en los noventa. La guitarra ya no se queda en un patrón estático: hay gente joven metiendo sintetizadores, cambiando los patrones, jugando con los arreglos, y **suena bien**. Respetan la base y construyen encima.
@@ -63,4 +66,4 @@ Me gustaría que los bailarines tuviéramos esa misma cabeza abierta.
 
 ---
 
-Todo esto lo trabajamos a fondo en la [guía de la bachata](/bachata-dominicana/) y en el [máster de enseñanza](/profesora-bachata-dominicana/), donde la musicalidad es un módulo entero.
+Todo esto lo trabajamos a fondo en la [guía de la bachata](/bachata-dominicana/) y en el [máster de enseñanza](/profesora-bachata-dominicana/), donde la musicalidad es un módulo entero. Y para bailarlo, te espero en las [clases presenciales](/clases-presenciales/) de Barcelona e Ibiza.

@@ -45,12 +45,12 @@ const schema = {
         name: "Bachata tradicional",
         alternateName: ["Bachata dominicana", "Bachata de la República Dominicana", "Bachata típica"],
         description: "Estilo original de baile de la bachata, la música tradicional de la República Dominicana.",
+        sameAs: "https://es.wikipedia.org/wiki/Bachata",
       },
       author: { "@type": "Person", name: "Evelyn Viana Lovera", url: new URL("/evelyn-la-negra/", Astro.site).href },
       publisher: { "@type": "Organization", name: "La Negra Salsa" },
       inLanguage: "es",
       mainEntityOfPage: new URL("/bachata-dominicana/", Astro.site).href,
-      about: { "@type": "Thing", name: "Bachata", sameAs: "https://es.wikipedia.org/wiki/Bachata" },
     },
     {
       "@type": "BreadcrumbList",
@@ -120,6 +120,13 @@ const schema = {
         <a href="#empezar">Cómo empezar</a>
       </nav>
 
+      <p class="pilar__clases">
+        <strong>¿Quieres aprenderla en persona?</strong> Doy clases de bachata tradicional en
+        <a href="/clases-presenciales/#barcelona">Barcelona</a> (los jueves) y de salsa y bachata en
+        <a href="/clases-presenciales/#ibiza">Ibiza</a> (de lunes a miércoles).
+        <a href="/clases-presenciales/">Ver horarios y niveles</a>.
+      </p>
+
       <h2 id="que-es">Qué es la bachata dominicana</h2>
       <p>Cuando alguien dice «bachata dominicana» está hablando de la bachata a secas: la que se
         baila en la República Dominicana, la de siempre. El apellido se lo hemos puesto fuera, para
@@ -170,7 +177,8 @@ const schema = {
         y el bailarín.</p>
       <p>Y como es un baile cuerpo a cuerpo, conviene tener criterio sobre los límites:
         <a href="/blog/limites-y-respeto-al-bailar/">respeto y límites al bailar</a>.</p>
-      <p>Lo importante no es memorizar figuras, sino que el pie responda a lo que oyes. Si quieres
+      <p>Lo importante no es memorizar figuras, sino que el pie responda a lo que oyes. Eso es lo que
+        trabajamos en las <a href="/clases-presenciales/">clases presenciales</a>. Si quieres
         profundizar, lo explico en detalle en
         <a href="/blog/pisada-bachata-dominicana/">la pisada de la bachata</a>.
         Y para no tropezar dos veces, mira <a href="/blog/errores-comunes-al-bailar-bachata/">los errores
@@ -274,6 +282,9 @@ const schema = {
   .pilar__nota p{color:var(--text);margin:0 0 12px;line-height:1.6}
   .pilar__nota p:last-child{margin-bottom:0}
   .pilar__nota strong{color:#fff}
+  .pilar__clases{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
+    margin:18px 0 6px;color:var(--text)!important;line-height:1.6}
+  .pilar__clases strong{color:#fff}
   .pilar__cta{max-width:var(--read);margin:20px auto 80px;padding:34px;border:1px solid var(--line);
     border-radius:18px;background:var(--bg2)}
   .pilar__cta h2{margin:0 0 .3em}
