@@ -1,0 +1,37 @@
+public/llms.txt
+  s_8304ed19a1f5d8::t_67e5606bc997d2 1-38
+src/content/blog/historia-de-la-bachata.md
+  s_8304ed19a1f5d8::t_d0a4bc9335001d 3-4,44
+src/content/blog/instrumentos-de-la-bachata.md
+  s_8304ed19a1f5d8::t_d292340a6598e6 3-4,59-60,69
+src/content/blog/que-es-el-mambo-en-la-bachata.md
+  s_8304ed19a1f5d8::t_01d2705962558f 50-51,64
+src/content/config.ts
+  s_8304ed19a1f5d8::t_e94530826c584a 7-8
+src/pages/bachata-dominicana.astro
+  s_8304ed19a1f5d8::t_27873599129ede 48,123-129,180-181,285-287
+src/pages/blog/[slug].astro
+  s_8304ed19a1f5d8::t_fdf085e709f00d 14,27-28,43,81-84,86-87,137
+src/pages/clases-presenciales.astro
+  s_8304ed19a1f5d8::t_2ff0466ae502ef 27,81-82
+src/pages/it/clases-presenciales.astro
+  s_8304ed19a1f5d8::t_4d433cb804a74d 25
+src/pages/logotipos.astro
+  s_8304ed19a1f5d8::t_89ac4cd17a72fd 12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8cd917736dd676878bb1d8697a2660a8b59d7b5",
+  "prompts": {},
+  "sessions": {
+    "s_8304ed19a1f5d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "297b5d65-c479-42f5-98f2-1490da4f7289",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
