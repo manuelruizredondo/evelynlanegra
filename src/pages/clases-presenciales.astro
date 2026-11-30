@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import PageIntro from "../components/PageIntro.astro";
 import ContactForm from "../components/ContactForm.astro";
+import AnswerBlock from "../components/AnswerBlock.astro";
+import Faq from "../components/Faq.astro";
 import { site } from "../data/site";
 
 type Clase = { hora: string; estilo: string; nivel?: string };
@@ -73,6 +75,61 @@ const ciudades: Ciudad[] = [
   },
 ];
 
+const faqs = [
+  { q: "¿Dónde son las clases de bachata en Barcelona?", a: "En BS Dance Center, Carrer de Josep Royo 26, en Sant Adrià de Besòs. Son los jueves a las 20:30: bachata tradicional para todos los niveles." },
+  { q: "¿Qué días hay clases de salsa y bachata en Ibiza?", a: "De lunes a miércoles por la tarde, desde las 18:30, en Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Hay salsa, bachata, rueda de casino y expresión corporal, en niveles desde cero hasta avanzado. Tienes el horario completo más arriba." },
+  { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona la clase es para todos los niveles. En Ibiza, los miércoles hay grupos desde cero: salsa a las 20:30 y bachata a las 21:30." },
+  { q: "¿Necesito venir con pareja?", a: "No. En las clases se va rotando, así que puedes apuntarte sola o solo sin problema." },
+  { q: "¿Cuánto cuestan las clases?", a: "En Ibiza, 40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar. En Barcelona, pregúntame el precio por WhatsApp." },
+  { q: "¿Qué se aprende en las clases de bachata tradicional?", a: `La bachata de raíz, la dominicana: la pisada, el conteo y la musicalidad, para que el pie responda a lo que oyes. Si quieres saber de dónde viene y cómo suena, lee la <a href="/bachata-dominicana/">guía de la bachata dominicana</a>.` },
+  { q: "¿Cómo reservo mi plaza?", a: `Escríbeme por <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp al 659 09 06 96</a> o rellena el formulario de esta página con tu ciudad y tu nivel. Te confirmo horario, precio y plaza disponible.` },
+  { q: "¿Hay clases online?", a: `El <a href="/curso-online-bachata-dominicana/">curso online de bachata tradicional</a> está en preparación: deja tu email en la lista de espera y te aviso cuando abra. Si ya enseñas danza, tienes el <a href="/profesora-bachata-dominicana/">máster de bachata tradicional</a> por Zoom.` },
+];
+
+// Datos estructurados: un Course por ciudad, generado con los mismos datos de la página
+// (horario semanal, local y tarifas publicadas). Sin fechas de inicio: son clases regulares.
+const diaSchema: Record<string, string> = {
+  Lunes: "https://schema.org/Monday", Martes: "https://schema.org/Tuesday",
+  Miércoles: "https://schema.org/Wednesday", Jueves: "https://schema.org/Thursday",
+};
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@graph": ciudades.map((c) => ({
+    "@type": "Course",
+    "@id": new URL(`/clases-presenciales/#curso-${c.id}`, Astro.site).href,
+    name: c.id === "barcelona" ? "Clases de bachata tradicional en Barcelona" : "Clases de salsa y bachata en Ibiza",
+    description: `${c.sub}. ${c.intro}`,
+    url: new URL(`/clases-presenciales/#${c.id}`, Astro.site).href,
+    inLanguage: "es",
+    provider: { "@id": new URL("#lanegrasalsa", Astro.site).href },
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "Onsite",
+      instructor: { "@id": new URL("#evelyn", Astro.site).href },
+      location: {
+        "@type": "Place",
+        name: c.academy,
+        address: { "@type": "PostalAddress", streetAddress: c.address.split(" · ")[0], addressLocality: c.address.split(" · ")[1], addressCountry: "ES" },
+      },
+      courseSchedule: {
+        "@type": "Schedule",
+        repeatFrequency: "P1W",
+        byDay: c.dias.map((d) => diaSchema[d.dia]),
+        startTime: c.dias.flatMap((d) => d.clases.map((cl) => cl.hora)).sort()[0],
+      },
+    },
+    ...(c.tarifas && {
+      offers: c.tarifas.filter((tf) => /^\d/.test(tf.precio)).map((tf) => ({
+        "@type": "Offer",
+        name: tf.detalle,
+        price: tf.precio.replace(/[^\d]/g, ""),
+        priceCurrency: "EUR",
+        category: "Mensual",
+      })),
+    }),
+  })),
+};
+
 // Enlace a Google Maps a partir del nombre del local + dirección.
 const mapsUrl = (c: Ciudad) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.academy}, ${c.address.replace(/ · /g, ", ")}`)}`;
@@ -91,6 +148,19 @@ const mapsUrl = (c: Ciudad) =>
     ]}
     cue="Barcelona e Ibiza"
   />
+
+  <AnswerBlock title="Clases de bachata dominicana y salsa en Barcelona e Ibiza">
+    <p><strong>Evelyn «La Negra» da clases presenciales de bachata dominicana —la tradicional— y de
+      salsa en Barcelona y en Ibiza.</strong> En <a href="#barcelona">Barcelona</a> enseña bachata
+      tradicional los jueves a las 20:30 en BS Dance Center (Sant Adrià de Besòs), en una clase
+      abierta a todos los niveles. En <a href="#ibiza">Ibiza</a> da clase de lunes a miércoles por la
+      tarde en Davinia Van Praag Dance Academy: salsa, bachata, rueda de casino y expresión corporal,
+      con grupos desde cero hasta avanzado.</p>
+    <p>No necesitas pareja, porque en clase se rota. Aprenderás la bachata desde la raíz: la pisada,
+      el conteo y la musicalidad. En Ibiza las tarifas empiezan en 40 € al mes; en Barcelona, consulta
+      el precio. Para reservar plaza, escribe por <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp
+      al 659 09 06 96</a> o rellena el formulario de abajo con tu ciudad y tu nivel.</p>
+  </AnswerBlock>
 
   {ciudades.map((c) => (
     <section id={c.id} class="city">
@@ -153,8 +223,12 @@ const mapsUrl = (c: Ciudad) =>
     </section>
   ))}
 
+  <Faq items={faqs} title="Preguntas sobre las clases presenciales" kicker="Dudas" />
+
   <ContactForm name="contacto-presencial" title="Reserva tu plaza"
     note="Dime ciudad y nivel y te confirmo horarios, precios y plaza disponible." />
+
+  <script type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
 </Base>
 
 <style>

@@ -2,6 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import ContactForm from "../../components/ContactForm.astro";
+import AnswerBlock from "../../components/AnswerBlock.astro";
+import Faq from "../../components/Faq.astro";
 import { site } from "../../data/site";
 
 type Clase = { hora: string; estilo: string; nivel?: string };
@@ -64,6 +66,16 @@ const ciudades: Ciudad[] = [
   },
 ];
 
+const faqs = [
+  { q: "Dove sono le lezioni di bachata a Barcellona?", a: "Al BS Dance Center, Carrer de Josep Royo 26, a Sant Adrià de Besòs. Sono il giovedì alle 20:30: bachata tradizionale per tutti i livelli." },
+  { q: "Quali giorni ci sono lezioni di salsa e bachata a Ibiza?", a: "Dal lunedì al mercoledì pomeriggio, dalle 18:30, alla Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Ci sono salsa, bachata, rueda de casino ed espressione corporea, con livelli da zero fino ad avanzato. Trovi l’orario completo più in alto." },
+  { q: "Posso iniziare da zero?", a: "Sì. A Barcellona la lezione è per tutti i livelli. A Ibiza, il mercoledì ci sono gruppi da zero: salsa alle 20:30 e bachata alle 21:30." },
+  { q: "Devo venire con un partner?", a: "No. A lezione si ruota, quindi puoi iscriverti da sola o da solo senza problemi." },
+  { q: "Quanto costano le lezioni?", a: "A Ibiza, 40 € al mese per 4 lezioni di un’ora, 60 € per 8 lezioni o 100 € la multilezione, con tutte le lezioni che vuoi. Il prezzo è lo stesso per salsa, bachata o espressione corporea; le lezioni private, su richiesta. A Barcellona, chiedimi il prezzo su WhatsApp." },
+  { q: "Come prenoto il mio posto?", a: `Scrivimi su <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp al +34 659 09 06 96</a> o compila il modulo di questa pagina con la tua città e il tuo livello. Ti confermo orario, prezzo e posti disponibili.` },
+  { q: "Ci sono lezioni online?", a: `Il <a href="/it/curso-online-bachata-dominicana/">corso online di bachata tradizionale</a> è in preparazione: lascia la tua email nella lista d’attesa e ti avviso quando apre. Se insegni già danza, c’è il <a href="/it/profesora-bachata-dominicana/">master di bachata tradizionale</a> su Zoom.` },
+];
+
 // Link a Google Maps a partire dal nome del locale + indirizzo.
 const mapsUrl = (c: any) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.academy}, ${c.address.replace(/ · /g, ", ")}`)}`;
@@ -82,6 +94,19 @@ const mapsUrl = (c: any) =>
     ]}
     cue="Barcelona e Ibiza"
   />
+
+  <AnswerBlock kicker="In breve" title="Lezioni di bachata dominicana e salsa a Barcellona e Ibiza">
+    <p><strong>Evelyn «La Negra» insegna in presenza bachata dominicana —quella tradizionale— e salsa
+      a Barcellona e a Ibiza.</strong> A <a href="#barcelona">Barcellona</a> insegna bachata
+      tradizionale il giovedì alle 20:30 al BS Dance Center (Sant Adrià de Besòs), in una lezione
+      aperta a tutti i livelli. A <a href="#ibiza">Ibiza</a> tiene lezioni dal lunedì al mercoledì
+      pomeriggio alla Davinia Van Praag Dance Academy: salsa, bachata, rueda de casino ed espressione
+      corporea, con gruppi da zero fino ad avanzato.</p>
+    <p>Non serve un partner, perché a lezione si ruota. Imparerai la bachata dalle radici: il passo,
+      il conteggio e la musicalità. A Ibiza le tariffe partono da 40 € al mese; a Barcellona, chiedi
+      il prezzo. Per prenotare il tuo posto scrivi su <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp
+      al +34 659 09 06 96</a> oppure compila il modulo qui sotto indicando città e livello.</p>
+  </AnswerBlock>
 
   {ciudades.map((c) => (
     <section id={c.id} class="city">
@@ -128,6 +153,8 @@ const mapsUrl = (c: any) =>
       </div>
     </section>
   ))}
+
+  <Faq items={faqs} title="Domande sulle lezioni in presenza" kicker="Dubbi" />
 
   <ContactForm name="contacto-presencial-it" title="Prenota il tuo posto"
     note="Dimmi città e livello e ti confermo orari, prezzi e disponibilità." />
