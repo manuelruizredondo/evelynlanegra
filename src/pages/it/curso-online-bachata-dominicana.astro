@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import PageIntro from "../../components/PageIntro.astro";
 import WaitlistForm from "../../components/WaitlistForm.astro";
 import Faq from "../../components/Faq.astro";
+import AnswerBlock from "../../components/AnswerBlock.astro";
 
 const faqs = [
   { q: "Quando sarà disponibile il corso online di bachata tradizionale?", a: "È in preparazione e aprirà prossimamente. Se lasci la tua email nella lista d’attesa, ti avviso appena ho una data, prima di annunciarlo pubblicamente." },
@@ -38,6 +39,19 @@ const courseSchema = {
     cue="Cosa sto preparando"
     narrow={true}
   />
+
+  <AnswerBlock kicker="In breve" title="Lezioni online di bachata tradizionale: cosa c’è oggi">
+    <p><strong>Il corso online di bachata tradizionale di Evelyn «La Negra» è in preparazione e non ha
+      ancora una data di inizio.</strong> Saranno lezioni in diretta su Zoom che resteranno registrate,
+      così potrai guardarle quando vuoi e ripassarle al tuo ritmo. Il corso lavorerà sulla base
+      individuale della bachata dominicana —passo, conteggio, musicalità e movimento del corpo—, quindi
+      non serve un partner. I primi contenuti saranno di livello medio, e se parti da zero ti orienterò
+      nella prima lezione.</p>
+    <p>Per riservare il tuo posto, lascia la tua email nella lista d’attesa: ti avviso prima di
+      annunciarlo. Se insegni già danza, la formazione online con una data è il
+      <a href="/it/profesora-bachata-dominicana/">master di bachata tradizionale</a>, su Zoom. E se vivi
+      a Barcellona o a Ibiza, puoi iniziare subito con le <a href="/it/clases-presenciales/">lezioni in presenza</a>.</p>
+  </AnswerBlock>
 
   <section class="section">
     <div class="container readcol">
