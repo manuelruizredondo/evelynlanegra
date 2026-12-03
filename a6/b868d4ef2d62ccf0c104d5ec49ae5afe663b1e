@@ -1,0 +1,19 @@
+public/53da5864ad133ed4140cf1eb84f7a6d1.txt
+  s_c8ccc56d24099f::t_f4819066f2d67e 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a6b868d4ef2d62ccf0c104d5ec49ae5afe663b1e",
+  "prompts": {},
+  "sessions": {
+    "s_c8ccc56d24099f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13dfdffa-9fbd-46fd-8d7f-105061fd01d2",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
