@@ -1,0 +1,25 @@
+src/pages/clases-presenciales.astro
+  s_606f43a662a13d::t_7878fbce5d3d17 45
+src/pages/index.astro
+  s_606f43a662a13d::t_49af73fdf2538d 501-507
+src/pages/it/clases-presenciales.astro
+  s_606f43a662a13d::t_23361eb07e13e7 43
+src/pages/it/index.astro
+  s_606f43a662a13d::t_d5436c015400c8 465-471
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "085b4835ac786b21cfacc32286027197853a2a6c",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
