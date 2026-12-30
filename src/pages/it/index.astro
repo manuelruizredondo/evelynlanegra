@@ -27,8 +27,8 @@ const presenciales = [
   { img: "/img/2024/12/clases-bcn-korke-y-judith-576x1024.jpeg", chip: "Lezioni regolari · giovedì", t: "Barcellona",
     d: "Bachata tradizionale al BS Dance Center. Lezioni regolari in diretta tutti i giovedì.",
     href: "/it/clases-presenciales/#barcelona", cta: "Vedi le lezioni" },
-  { img: "/img/2025/11/IBIZA-clases-nov-dic25-con-horarios-819x1024.png", chip: "Lezioni regolari · tutto l'anno", t: "Ibiza",
-    d: "Salsa e bachata alla Davinia Van Praag Dance Academy. Corsi regolari per trimestre.",
+  { cartel: true, img: "/media/clases-ibiza-enero-2027.jpg", chip: vigente("2027-01-31") ? "Lezioni regolari · inizio lunedì 11 gennaio" : "Lezioni regolari · lunedì – mercoledì", t: "Ibiza",
+    d: "Salsa e bachata dal lunedì al mercoledì alla Davinia Van Praag Dance Academy, da 40 € al mese.",
     href: "/it/clases-presenciales/#ibiza", cta: "Vedi le lezioni" },
 ];
 
@@ -42,47 +42,63 @@ const online = [
 ];
 
 const worldtour = [
+  { mes: "Gennaio", items: [
+    { place: "Santander", date: "8", event: "Amarrar-T SBK Festival" },
+    { place: "Svizzera · Basilea", date: "9 e 10", event: "Basel Latin Weekender" },
+    { place: "Barcellona", date: "10", event: "Porte aperte al BS Dance Center" },
+    { place: "Huelva", date: "13-18", event: "Bachata Sensual World Congress" },
+    { place: "Italia · Roma", date: "22-24", event: "Wild Divas Bachata Congress" },
+    { place: "Siviglia", date: "29", event: "Intensivo all’E-Motion Dance Studio" },
+    { place: "Minorca", date: "30", event: "Intensivo Lunafly Menorca" },
+    { place: "Alicante", date: "31", event: "Intensivo di Bachata a La Terreta" },
+  ]},
+  { mes: "Febbraio", items: [
+    { place: "Colombia · Bogotá", date: "5-7", event: "Formazione Bachata Tradizionale" },
+    { place: "Romania · Bucarest", date: "12-14", event: "Sensual Bachata Congress" },
+    { place: "Madrid", date: "20 e 21", event: "Intensivo Bachata Magic Dreamos" },
+    { place: "Calpe", date: "26-28", event: "Congreso La Escapada Calpe" },
+  ]},
+  { mes: "Marzo", items: [
+    { place: "Barcellona", date: "5", event: "Teacher Training by Korke y Judith" },
+    { place: "Jaén", date: "5-7", event: "Rumbón Congress" },
+    { place: "Paesi Bassi", date: "12-14", event: "Congreso Viva Cuba" },
+    { place: "Canarie e Marocco", date: "21-28", event: "El Crucero del Baile · Settimana Santa" },
+    { place: "Italia · Matera", date: "28 e 29", event: "La Verdad Latin Event" },
+  ]},
+  { mes: "Aprile", items: [
+    { place: "Germania · Stoccarda", date: "9-11", event: "Bachata Festival Germany" },
+    { place: "Serbia · Belgrado", date: "22 e 23", event: "Varijanta Dance Festival Belgrade" },
+    { place: "Gandia", date: "24 e 25", event: "Fever Bachata World Meeting" },
+    { place: "Guatemala · Antigua", date: "29", event: "Antigua Salsa y Bachata Festival" },
+  ]},
+  { mes: "Maggio", items: [
+    { place: "Guatemala · Antigua", date: "1 e 2", event: "Antigua Salsa y Bachata Festival" },
+    { place: "Argentina · Córdoba", date: "7-9", event: "Copa Campeones" },
+    { place: "Rep. Dominicana · Samaná", date: "10-19", event: "Bachata RootS" },
+    { place: "Paesi Bassi · Amsterdam", date: "21-23", event: "Adsm Bachata Xperience" },
+    { place: "Madrid", date: "28 e 29", event: "Formazione al Dancing Dreams" },
+    { place: "Palma di Maiorca", date: "30", event: "6º Seminario Anita Santos Rubín" },
+    { place: "Italia · Matera", date: "31-1 giu", event: "Salsitaly Summer Camp" },
+  ]},
+  { mes: "Giugno", items: [
+    { place: "Australia · Melbourne", date: "3-6", event: "World Bachata Festival Melbourne" },
+    { place: "Barcellona", date: "18", event: "Teacher Course di Korke y Judith" },
+    { place: "Murcia", date: "18-20", event: "Pirate Fest" },
+    { place: "Barcellona", date: "25", event: "Teacher Course di Korke y Judith" },
+  ]},
   { mes: "Luglio", items: [
-    { place: "Giappone · Tokyo", date: "2-5", event: "Bachata Media Japón Festival" },
-    { place: "Corea · Jeju Island", date: "10-12", event: "K-Sensual 10th Anniversary" },
-    { place: "Gran Canaria", date: "17-19", event: "Teacher Training e Intensivo Bachata Tradizionale I" },
-    { place: "Valencia", date: "26-27", event: "Teacher Training Bachata Tradizionale (I, II e III)" },
-    { place: "Italia · Roma", date: "31-2", event: "Meeteach Bachata Weekend" },
-  ]},
-  { mes: "Agosto", items: [
-    { place: "Italia · Roma", date: "1 e 2", event: "Meeteach Bachata Weekend" },
-    { place: "Romania · Bucarest", date: "7-9", event: "Formazione e Intensivo Bachata Tradizionale" },
-    { place: "Messico Tour", date: "19-30", event: "Varie città" },
-  ]},
-  { mes: "Settembre", items: [
-    { place: "Taiwan · Taipei", date: "5 e 6", event: "Freedom Bachata Weekender" },
-    { place: "Siviglia", date: "10-13", event: "DyD Be Unlike" },
-    { place: "Madrid", date: "17-20", event: "Vacílalo Madrid Congress" },
-    { place: "Quito · Ecuador", date: "24-28", event: "República Bachata" },
-  ]},
-  { mes: "Ottobre", items: [
-    { place: "Norvegia · Oslo", date: "2-4", event: "Intensivo Bachata Tradizionale" },
-    { place: "Ibiza", date: "4-9", event: "Dance4two Dance Holiday" },
-    { place: "Barcellona", date: "9-11", event: "Teacher Training Course by Korke y Judith" },
-    { place: "Calpe · Alicante", date: "21-25", event: "XV Mundial de Pasos Libres" },
-    { place: "Santa Susana", date: "30-31", event: "El Bloque Bachatero" },
-  ]},
-  { mes: "Novembre", items: [
-    { place: "Spagna · Italia · Francia", date: "1-8", event: "Crucero del Baile · Edición Delux Otoño" },
-    { place: "Italia", date: "14 e 15", event: "Formazione e intensivi" },
-    { place: "Polonia", date: "19-22", event: "Bachateando Afrolatin Dance Festival" },
-    { place: "Malaysia · Kuala Lumpur", date: "27-29", event: "World Bachata Festival Kuala Lumpur" },
-  ]},
-  { mes: "Dicembre", items: [
-    { place: "Cina", date: "4-6", event: "Bachata Congress" },
-    { place: "Italia · Treviso", date: "11-13", event: "Intensivo Bachata Tradizionale #Sinbarrio" },
-    { place: "Olanda", date: "18-20", event: "Biezenmortel Christmas Edition" },
+    { place: "Australia · Sydney", date: "2-4", event: "Formazione Bachata Tradizionale" },
+    { place: "Giappone · Tokyo", date: "9-11", event: "Bachata Media Japón" },
+    { place: "Corea · Jeju Island", date: "16-18", event: "K-Sensual 11th Anniversary" },
+    { place: "Valencia", date: "23-25", event: "Teacher Training Bachata Tradizionale al Magic Dance" },
+    { place: "Malaga", date: "26-30", event: "Bachata Sensual Training Week" },
+    { place: "Italia · Roma", date: "30 e 31", event: "Meeteach Bachata Weekend" },
   ]},
 ];
 
-// Attenua (in build) i mesi del tour già passati. Tour 2026.
+// Attenua (in build) i mesi del tour già passati. Tour 2027.
 const MES_NUM = { Gennaio:0, Febbraio:1, Marzo:2, Aprile:3, Maggio:4, Giugno:5, Luglio:6, Agosto:7, Settembre:8, Ottobre:9, Novembre:10, Dicembre:11 };
-const TOUR_YEAR = 2026;
+const TOUR_YEAR = 2027;
 const _now = new Date();
 const _curYM = _now.getFullYear() * 12 + _now.getMonth();
 const isPastMonth = (mes) => TOUR_YEAR * 12 + (MES_NUM[mes] ?? 0) < _curYM;
@@ -188,7 +204,7 @@ const schemaEventos = [
         <h2 class="ev__title">Formazione in presenza</h2>
         <div class="ev__grid">
           {presenciales.map((c) => (
-            <a class="evcard" href={c.href}>
+            <a class:list={["evcard", { "evcard--cartel": c.cartel }]} href={c.href}>
               <img class="evcard__img" src={c.img} alt={c.t} loading="lazy" />
               <span class="evcard__chip">{c.chip}</span>
               <div class="evcard__body">
@@ -225,8 +241,8 @@ const schemaEventos = [
     <!-- 4 · WORLD TOUR -->
     <section class="tour" id="world-tour">
       <div class="container">
-        <h2 class="ev__title">World Tour 2026</h2>
-        <p class="tour__sub">Rotta La Negra · lug – dic 2026. Trovami in tutto il mondo.</p>
+        <h2 class="ev__title">World Tour 2027</h2>
+        <p class="tour__sub">Rotta La Negra · gen – lug 2027. Trovami in tutto il mondo.</p>
       </div>
       <div class="tour__cols">
         {worldtour.map((m) => (
@@ -258,8 +274,14 @@ const schemaEventos = [
           <a class="btn btn--red btn--lg" href={site.shop} target="_blank" rel="noopener">Vai allo shop</a>
         </div>
         <div class="ln-merch__imgs">
-          <img src="/img/2021/02/CAMISETA-BACHATA-TRADICIONAL-CHICAS.jpg" alt="Maglietta donna" loading="lazy" />
-          <img src="/img/2021/02/CAMISETA-BACHATA-TRADICIONAL-CHICOS.jpg" alt="Maglietta uomo" loading="lazy" />
+          <a class="ln-merch__item" href={site.shopChica} target="_blank" rel="noopener">
+            <img src="/media/camiseta-bachata-tradicional-chica.jpg" width="650" height="975" alt="Maglietta ufficiale bianca del Metodo Bachata Tradizionale di La Negra, modello da donna" loading="lazy" />
+            <span>Maglietta donna <span class="arrow">→</span></span>
+          </a>
+          <a class="ln-merch__item" href={site.shopChico} target="_blank" rel="noopener">
+            <img src="/media/camiseta-bachata-tradicional-chico.jpg" width="650" height="975" alt="Maglietta ufficiale bianca del Metodo Bachata Tradizionale di La Negra, modello da uomo" loading="lazy" />
+            <span>Maglietta uomo <span class="arrow">→</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -407,7 +429,10 @@ const schemaEventos = [
   .ln-merch__lead{color:var(--muted);max-width:42ch;margin:16px 0 26px}
   .ln-merch__lead strong{color:#fff;letter-spacing:.1em}
   .ln-merch__imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .ln-merch__imgs img{width:100%;border-radius:12px;object-fit:cover;aspect-ratio:3/4}
+  .ln-merch__imgs img{width:100%;height:auto;border-radius:12px;object-fit:cover;aspect-ratio:3/4}
+  .ln-merch__item{display:block;color:#fff;font-size:.9rem;font-weight:700}
+  .ln-merch__item:hover{color:var(--acc);text-decoration:none}
+  .ln-merch__item > span{display:block;margin-top:10px}
 
   /* EVENTOS — tarjetas editoriales (diseño oscuro, flow de la página) */
   .ev{background:#0a0a0a;color:#c9c9cc;padding:96px 0;border-top:1px solid var(--line)}
@@ -423,6 +448,10 @@ const schemaEventos = [
   .evcard:hover .evcard__img{transform:scale(1.05)}
   .evcard::after{content:"";position:absolute;inset:0;z-index:1;
     background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.05) 32%,rgba(0,0,0,.78) 100%)}
+  /* Carteles con texto: degradado más denso abajo para que se lea la tarjeta */
+  .evcard--cartel::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.93) 62%)}
+  .evcard--cartel .evcard__img{object-position:center top}
+  .evcard--cartel .evcard__chip{background:rgba(10,10,10,.78)}
   .evcard__chip{position:absolute;top:24px;left:24px;z-index:2;
     background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid rgba(255,255,255,.32);padding:9px 18px;border-radius:999px;
@@ -439,7 +468,7 @@ const schemaEventos = [
   @media (max-width:760px){.ev__grid{grid-template-columns:1fr}.evcard{min-height:440px}}
 
   /* WORLD TOUR */
-  .tour{padding:96px 0;border-top:1px solid var(--line);background:#0f0f10;text-align:left}
+  .tour{scroll-margin-top:50px;padding:96px 0;border-top:1px solid var(--line);background:#0f0f10;text-align:left}
   .tour .ev__title{margin-bottom:14px}
   .tour__sub{color:var(--muted);max-width:52ch;margin:0 0 42px;font-size:1.05rem}
   .tour__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 48px;text-align:left;

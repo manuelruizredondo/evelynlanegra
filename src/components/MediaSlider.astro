@@ -2,6 +2,7 @@
 // Slider horizontal de vídeos y fotos (scroll-snap + flechas).
 // Los vídeos se reproducen solos, en bucle y sin sonido cuando entran en pantalla.
 import { slides } from "../data/slider";
+import { getLocale, localize } from "../i18n";
 
 interface Props { title?: string; prevLabel?: string; nextLabel?: string; soundLabel?: string; playLabel?: string }
 const {
@@ -11,6 +12,8 @@ const {
   soundLabel = "Activar o silenciar el sonido",
   playLabel = "Reproducir o pausar el vídeo",
 } = Astro.props;
+const locale = getLocale(Astro.url);
+const historico = localize("/la-negra-en-accion/", locale);
 ---
 {slides.length > 0 && (
   <section class="mslider" aria-label={title}>
@@ -82,6 +85,7 @@ const {
       <button class="mslider__btn" data-ms-prev aria-label={prevLabel}>←</button>
       <button class="mslider__btn" data-ms-next aria-label={nextLabel}>→</button>
     </div>
+    <p class="mslider__mas"><a href={historico}>{locale === "it" ? "Vedi tutto l’archivio" : "Ver todo el histórico"} →</a></p>
   </section>
 )}
 
@@ -133,6 +137,9 @@ const {
   .mslide__btn[aria-pressed="true"] .ico-play,.mslide__btn[aria-pressed="true"] .ico-off{display:none}
 
   .mslider__nav{display:flex;gap:12px;justify-content:center;margin-top:34px}
+  .mslider__mas{margin:22px 0 0;text-align:center;font-size:.9rem;font-weight:700}
+  .mslider__mas a{color:#fff}
+  .mslider__mas a:hover{color:var(--acc)}
   .mslider__btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;
     color:#fff;font-size:1.1rem;cursor:pointer;transition:background .2s,border-color .2s}
   .mslider__btn:hover{background:var(--acc);border-color:var(--acc)}

@@ -1,0 +1,82 @@
+---
+// Histórico de «La Negra en acción»: todo lo que ha pasado por el carrusel de la portada,
+// agrupado por año y de lo más reciente a lo más antiguo. Se alimenta de src/data/slider.ts.
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import { todas, enPortada } from "../data/slider";
+import { getLocale, localize } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const t = {
+  es: {
+    title: "La Negra en acción: histórico de carteles y vídeos",
+    description: "Todos los carteles y vídeos de Evelyn «La Negra» que han pasado por la portada: clases, formaciones, eventos y giras, ordenados por año.",
+    inicio: "Inicio", h1: "La Negra en acción", kicker: "Histórico",
+    lead: "Clases, formaciones, eventos y giras: todo lo que ha pasado por la portada, año a año.",
+    activo: "Ahora en portada", ver: "Ver cartel completo:",
+  },
+  it: {
+    title: "La Negra in azione: archivio di locandine e video",
+    description: "Tutte le locandine e i video di Evelyn «La Negra» passati dalla home: lezioni, formazioni, eventi e tour, ordinati per anno.",
+    inicio: "Home", h1: "La Negra in azione", kicker: "Archivio",
+    lead: "Lezioni, formazioni, eventi e tour: tutto quello che è passato dalla home, anno per anno.",
+    activo: "Ora in home", ver: "Vedi la locandina completa:",
+  },
+}[locale];
+
+const piezas = [...todas].sort((a, b) => b.fecha.localeCompare(a.fecha));
+const anios = [...new Set(piezas.map((p) => p.fecha.slice(0, 4)))];
+---
+<Base title={t.title} description={t.description}>
+  <section class="hist">
+    <div class="container">
+      <Breadcrumbs items={[{ label: t.inicio, href: localize("/", locale) }, { label: t.h1 }]} />
+      <p class="hist__kicker">{t.kicker}</p>
+      <h1 class="hist__title">{t.h1}</h1>
+      <p class="hist__lead">{t.lead}</p>
+
+      {anios.map((anio) => (
+        <section class="hist__anio">
+          <h2>{anio}</h2>
+          <ul class="hist__grid">
+            {piezas.filter((p) => p.fecha.startsWith(anio)).map((p) => (
+              <li class="hist__item">
+                <div class="hist__media">
+                  {p.type === "video" ? (
+                    <video src={p.src} poster={p.poster} controls playsinline preload="none" aria-label={p.nombre[locale]}></video>
+                  ) : (
+                    <a href={p.src} target="_blank" rel="noopener" aria-label={`${t.ver} ${p.nombre[locale]}`}>
+                      <img src={p.src} alt={locale === "es" ? p.alt : `${p.nombre.it}, ${p.cuando.it}`} loading="lazy" decoding="async" />
+                    </a>
+                  )}
+                </div>
+                <h3>{p.nombre[locale]}</h3>
+                <p class="hist__cuando">{p.cuando[locale]}</p>
+                {enPortada(p) && <p class="hist__activo">{t.activo}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hist{padding:calc(var(--header-h) + 40px) 0 90px}
+  .hist__kicker{color:var(--acc);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 8px}
+  .hist__title{color:#fff;font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 16px}
+  .hist__lead{color:var(--text);font-size:1.05rem;line-height:1.6;margin:0;max-width:56ch}
+  .hist__anio{margin-top:56px}
+  .hist__anio h2{color:#fff;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .hist__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 22px}
+  .hist__item{margin:0}
+  .hist__media{aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .hist__media a{display:block;height:100%}
+  /* El cartel entero, sin recortar: aquí se viene a leerlo */
+  .hist__media img,.hist__media video{display:block;width:100%;height:100%;object-fit:contain}
+  .hist__item h3{color:#fff;font-size:1.02rem;margin:14px 0 4px}
+  .hist__cuando{color:var(--muted);font-size:.88rem;margin:0}
+  .hist__activo{color:var(--acc);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 0}
+  @media (max-width:600px){.hist__grid{grid-template-columns:1fr 1fr;gap:26px 14px}}
+</style>

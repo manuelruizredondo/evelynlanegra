@@ -25,6 +25,8 @@ export const site = {
     { label: "campeonatopasoslibres.com", href: "https://campeonatopasoslibres.com/" },
   ],
   shop: "https://camisetasbailongas.com/?s=la+negra&post_type=product",
+  shopChica: "https://camisetasbailongas.com/producto/camiseta-oficial-bachata-tradicional/",
+  shopChico: "https://camisetasbailongas.com/producto/camiseta-oficial-bachata-tradicional-2/",
 };
 
 // Menú principal — fiel al original

@@ -5,12 +5,14 @@ import ContactForm from "../components/ContactForm.astro";
 import AnswerBlock from "../components/AnswerBlock.astro";
 import Faq from "../components/Faq.astro";
 import { site } from "../data/site";
+import { vigente } from "../data/vigencia";
 
 type Clase = { hora: string; estilo: string; nivel?: string };
 type Tarifa = { precio: string; unidad?: string; detalle: string };
 type Ciudad = {
   id: string; name: string; sub: string; image: string; alt: string; flip: boolean;
   intro: string; academy: string; address: string; price: string;
+  inicio?: string; // aviso de comienzo de curso; se deja de poner cuando ya ha empezado
   tarifas?: Tarifa[]; tarifasNota?: string;
   dias: { dia: string; clases: Clase[] }[];
 };
@@ -39,10 +41,11 @@ const ciudades: Ciudad[] = [
     image: "/img/evelyn.png",
     alt: "Clases de salsa y bachata en Ibiza con Evelyn La Negra",
     flip: true,
-    intro: "Cinco niveles cada tarde, desde cero hasta avanzado. Y los domingos, DJ residente de la sesión Keeper en la isla.",
+    intro: "Grupos desde cero hasta avanzado. Y los domingos, DJ residente de la sesión Keeper en la isla.",
     academy: "Davinia Van Praag Dance Academy",
     address: "Calle Sa Real, 1 · Ibiza",
     price: "Desde 40 € al mes",
+    inicio: vigente("2027-01-31") ? "Lunes 11 de enero de 2027" : undefined,
     tarifas: [
       { precio: "40 €", unidad: "al mes", detalle: "4 clases de 1 hora" },
       { precio: "60 €", unidad: "al mes", detalle: "8 clases de 1 hora" },
@@ -52,24 +55,21 @@ const ciudades: Ciudad[] = [
     tarifasNota: "El precio es el mismo sea salsa, bachata o expresión corporal.",
     dias: [
       { dia: "Lunes", clases: [
-        { hora: "18:30", estilo: "Salsa", nivel: "medio" },
-        { hora: "19:30", estilo: "Bachata", nivel: "medio/bajo" },
-        { hora: "20:30", estilo: "Rueda de Casino", nivel: "medio/alto" },
-        { hora: "21:30", estilo: "Salsa", nivel: "medio/alto" },
-        { hora: "22:30", estilo: "Bachata", nivel: "medio" },
+        { hora: "19:30", estilo: "Bachata", nivel: "medio-alto" },
+        { hora: "20:30", estilo: "Salsa Cubana y Rueda", nivel: "medio-alto" },
+        { hora: "21:30", estilo: "Bachata", nivel: "básico 2" },
+        { hora: "22:15", estilo: "Salsa", nivel: "básico 2" },
       ]},
       { dia: "Martes", clases: [
-        { hora: "18:30", estilo: "Salsa", nivel: "avanzado" },
-        { hora: "19:30", estilo: "Bachata", nivel: "medio" },
-        { hora: "20:30", estilo: "Expresión Corporal" },
-        { hora: "21:30", estilo: "Salsa", nivel: "medio/bajo" },
-        { hora: "22:30", estilo: "Bachata", nivel: "medio/bajo" },
+        { hora: "18:30", estilo: "Salsa", nivel: "avanzado · lleno" },
+        { hora: "19:30", estilo: "Expresión Corporal", nivel: "abierto" },
+        { hora: "20:30", estilo: "Bachata", nivel: "inicio" },
+        { hora: "21:30", estilo: "Salsa", nivel: "inicio" },
       ]},
       { dia: "Miércoles", clases: [
-        { hora: "18:30", estilo: "Salsa", nivel: "básico II" },
-        { hora: "19:30", estilo: "Bachata", nivel: "básico II" },
-        { hora: "20:30", estilo: "Salsa", nivel: "desde cero" },
-        { hora: "21:30", estilo: "Bachata", nivel: "desde cero" },
+        { hora: "19:30", estilo: "Bachata", nivel: "medio" },
+        { hora: "20:30", estilo: "Salsa", nivel: "medio" },
+        { hora: "21:30", estilo: "Mix Salsa + Bachata", nivel: "inicio" },
       ]},
     ],
   },
@@ -78,7 +78,7 @@ const ciudades: Ciudad[] = [
 const faqs = [
   { q: "¿Dónde son las clases de bachata en Barcelona?", a: "En BS Dance Center, Carrer de Josep Royo 26, en Sant Adrià de Besòs. Son los jueves a las 20:30: bachata tradicional para todos los niveles." },
   { q: "¿Qué días hay clases de salsa y bachata en Ibiza?", a: "De lunes a miércoles por la tarde, desde las 18:30, en Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Hay salsa, bachata, rueda de casino y expresión corporal, en niveles desde cero hasta avanzado. Tienes el horario completo más arriba." },
-  { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona la clase es para todos los niveles. En Ibiza, los miércoles hay grupos desde cero: salsa a las 20:30 y bachata a las 21:30." },
+  { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona la clase es para todos los niveles. En Ibiza hay grupos de inicio los martes, bachata a las 20:30 y salsa a las 21:30, y los miércoles a las 21:30 una clase que mezcla salsa y bachata." },
   { q: "¿Necesito venir con pareja?", a: "No. En las clases se va rotando, así que puedes apuntarte sola o solo sin problema." },
   { q: "¿Cuánto cuestan las clases?", a: "En Ibiza, 40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar. En Barcelona, pregúntame el precio por WhatsApp." },
   { q: "¿Qué se aprende en las clases de bachata tradicional?", a: `La bachata de raíz, la dominicana: la pisada, el conteo y la musicalidad, para que el pie responda a lo que oyes. Si quieres saber de dónde viene y cómo suena, lee la <a href="/bachata-dominicana/">guía de la bachata dominicana</a>.` },
@@ -182,6 +182,7 @@ const mapsUrl = (c: Ciudad) =>
                   </span>
                 </a>
               </dd></div>
+              {c.inicio && <div><dt>Inicio</dt><dd>{c.inicio}</dd></div>}
               <div><dt>Precio</dt><dd>{c.price}</dd></div>
             </dl>
             <a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Reservar plaza</a>
