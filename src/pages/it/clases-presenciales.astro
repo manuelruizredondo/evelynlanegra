@@ -20,16 +20,20 @@ const ciudades: Ciudad[] = [
   {
     id: "barcelona",
     name: "Barcelona",
-    sub: "Bachata tradizionale, il giovedì",
-    image: "/img/2024/12/clases-bcn-korke-y-judith-576x1024.jpeg",
-    alt: "Lezioni di bachata a Barcelona",
+    sub: "Salsa cubana e bachata tradizionale, il giovedì",
+    image: "/media/clases-barcelona-jueves.jpg",
+    alt: "Lezioni di salsa e bachata a Barcelona",
     flip: false,
     intro: "Evelyn «La Negra» —DJ, organizzatrice, giornalista e maestra— insegna salsa e bachata tradizionale a Barcelona da più di due decenni. Impara a ballare dalle radici, divertendoti.",
     academy: "BS Dance Center",
     address: "Carrer de Josep Royo 26 · Sant Adrià de Besòs",
     price: "Chiedimi su WhatsApp",
     dias: [
-      { dia: "Giovedì", clases: [{ hora: "20:30", estilo: "Bachata Tradizionale", nivel: "tutti i livelli" }] },
+      { dia: "Giovedì", clases: [
+        { hora: "18:20", estilo: "Salsa Cubana", nivel: "livello 0" },
+        { hora: "19:25", estilo: "Bachata Tradizionale", nivel: "fondamenti livello 3" },
+        { hora: "20:30", estilo: "Bachata Tradizionale", nivel: "livello 4" },
+      ]},
     ],
   },
   {
@@ -67,9 +71,9 @@ const ciudades: Ciudad[] = [
 ];
 
 const faqs = [
-  { q: "Dove sono le lezioni di bachata a Barcellona?", a: "Al BS Dance Center, Carrer de Josep Royo 26, a Sant Adrià de Besòs. Sono il giovedì alle 20:30: bachata tradizionale per tutti i livelli." },
+  { q: "Dove sono le lezioni di salsa e bachata a Barcellona?", a: "Al BS Dance Center, Carrer de Josep Royo 26, a Sant Adrià de Besòs. Sono il giovedì: salsa cubana livello 0 alle 18:20, bachata tradizionale fondamenti livello 3 alle 19:25 e bachata tradizionale livello 4 alle 20:30." },
   { q: "Quali giorni ci sono lezioni di salsa e bachata a Ibiza?", a: "Dal lunedì al mercoledì pomeriggio, dalle 18:30, alla Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Ci sono salsa, bachata, rueda de casino ed espressione corporea, con livelli da zero fino ad avanzato. Trovi l’orario completo più in alto." },
-  { q: "Posso iniziare da zero?", a: "Sì. A Barcellona la lezione è per tutti i livelli. A Ibiza ci sono gruppi per iniziare il martedì, bachata alle 20:30 e salsa alle 21:30, e il mercoledì alle 21:30 una lezione che mescola salsa e bachata." },
+  { q: "Posso iniziare da zero?", a: "Sì. A Barcellona puoi iniziare con la salsa cubana livello 0, il giovedì alle 18:20; i gruppi di bachata sono di livello 3 e 4, quindi se hai dubbi sul tuo livello, scrivimi. A Ibiza ci sono gruppi per iniziare il martedì, bachata alle 20:30 e salsa alle 21:30, e il mercoledì alle 21:30 una lezione che mescola salsa e bachata." },
   { q: "Devo venire con un partner?", a: "No. A lezione si ruota, quindi puoi iscriverti da sola o da solo senza problemi." },
   { q: "Quanto costano le lezioni?", a: "A Ibiza, 40 € al mese per 4 lezioni di un’ora, 60 € per 8 lezioni o 100 € la multilezione, con tutte le lezioni che vuoi. Il prezzo è lo stesso per salsa, bachata o espressione corporea; le lezioni private, su richiesta. A Barcellona, chiedimi il prezzo su WhatsApp." },
   { q: "Come prenoto il mio posto?", a: `Scrivimi su <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp al +34 659 09 06 96</a> o compila il modulo di questa pagina con la tua città e il tuo livello. Ti confermo orario, prezzo e posti disponibili.` },
@@ -97,9 +101,9 @@ const mapsUrl = (c: any) =>
 
   <AnswerBlock kicker="In breve" title="Lezioni di bachata dominicana e salsa a Barcellona e Ibiza">
     <p><strong>Evelyn «La Negra» insegna in presenza bachata dominicana —quella tradizionale— e salsa
-      a Barcellona e a Ibiza.</strong> A <a href="#barcelona">Barcellona</a> insegna bachata
-      tradizionale il giovedì alle 20:30 al BS Dance Center (Sant Adrià de Besòs), in una lezione
-      aperta a tutti i livelli. A <a href="#ibiza">Ibiza</a> tiene lezioni dal lunedì al mercoledì
+      a Barcellona e a Ibiza.</strong> A <a href="#barcelona">Barcellona</a> insegna il
+      giovedì al BS Dance Center (Sant Adrià de Besòs): salsa cubana livello 0 alle 18:20 e bachata
+      tradizionale alle 19:25 (fondamenti livello 3) e alle 20:30 (livello 4). A <a href="#ibiza">Ibiza</a> tiene lezioni dal lunedì al mercoledì
       pomeriggio alla Davinia Van Praag Dance Academy: salsa, bachata, rueda de casino ed espressione
       corporea, con gruppi da zero fino ad avanzato.</p>
     <p>Non serve un partner, perché a lezione si ruota. Imparerai la bachata dalle radici: il passo,

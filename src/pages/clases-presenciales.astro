@@ -22,16 +22,20 @@ const ciudades: Ciudad[] = [
   {
     id: "barcelona",
     name: "Barcelona",
-    sub: "Bachata tradicional, los jueves",
-    image: "/img/2024/12/clases-bcn-korke-y-judith-576x1024.jpeg",
-    alt: "Clases de bachata en Barcelona",
+    sub: "Salsa cubana y bachata tradicional, los jueves",
+    image: "/media/clases-barcelona-jueves.jpg",
+    alt: "Clases de salsa y bachata en Barcelona",
     flip: false,
     intro: "Evelyn «La Negra» —DJ, organizadora, periodista y maestra— lleva más de dos décadas enseñando salsa y bachata tradicional en Barcelona. Aprende a bailar desde la raíz, divirtiéndote.",
     academy: "BS Dance Center",
     address: "Carrer de Josep Royo 26 · Sant Adrià de Besòs",
     price: "Consultar por WhatsApp",
     dias: [
-      { dia: "Jueves", clases: [{ hora: "20:30", estilo: "Bachata Tradicional", nivel: "todos los niveles" }] },
+      { dia: "Jueves", clases: [
+        { hora: "18:20", estilo: "Salsa Cubana", nivel: "nivel 0" },
+        { hora: "19:25", estilo: "Bachata Tradicional", nivel: "fundamentos nivel 3" },
+        { hora: "20:30", estilo: "Bachata Tradicional", nivel: "nivel 4" },
+      ]},
     ],
   },
   {
@@ -76,9 +80,9 @@ const ciudades: Ciudad[] = [
 ];
 
 const faqs = [
-  { q: "¿Dónde son las clases de bachata en Barcelona?", a: "En BS Dance Center, Carrer de Josep Royo 26, en Sant Adrià de Besòs. Son los jueves a las 20:30: bachata tradicional para todos los niveles." },
+  { q: "¿Dónde son las clases de salsa y bachata en Barcelona?", a: "En BS Dance Center, Carrer de Josep Royo 26, en Sant Adrià de Besòs. Son los jueves: salsa cubana nivel 0 a las 18:20, bachata tradicional fundamentos nivel 3 a las 19:25 y bachata tradicional nivel 4 a las 20:30." },
   { q: "¿Qué días hay clases de salsa y bachata en Ibiza?", a: "De lunes a miércoles por la tarde, desde las 18:30, en Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Hay salsa, bachata, rueda de casino y expresión corporal, en niveles desde cero hasta avanzado. Tienes el horario completo más arriba." },
-  { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona la clase es para todos los niveles. En Ibiza hay grupos de inicio los martes, bachata a las 20:30 y salsa a las 21:30, y los miércoles a las 21:30 una clase que mezcla salsa y bachata." },
+  { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona puedes empezar con la salsa cubana nivel 0, los jueves a las 18:20; los grupos de bachata son de nivel 3 y 4, así que si tienes dudas con tu nivel, escríbeme. En Ibiza hay grupos de inicio los martes, bachata a las 20:30 y salsa a las 21:30, y los miércoles a las 21:30 una clase que mezcla salsa y bachata." },
   { q: "¿Necesito venir con pareja?", a: "No. En las clases se va rotando, así que puedes apuntarte sola o solo sin problema." },
   { q: "¿Cuánto cuestan las clases?", a: "En Ibiza, 40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar. En Barcelona, pregúntame el precio por WhatsApp." },
   { q: "¿Qué se aprende en las clases de bachata tradicional?", a: `La bachata de raíz, la dominicana: la pisada, el conteo y la musicalidad, para que el pie responda a lo que oyes. Si quieres saber de dónde viene y cómo suena, lee la <a href="/bachata-dominicana/">guía de la bachata dominicana</a>.` },
@@ -97,7 +101,7 @@ const courseSchema = {
   "@graph": ciudades.map((c) => ({
     "@type": "Course",
     "@id": new URL(`/clases-presenciales/#curso-${c.id}`, Astro.site).href,
-    name: c.id === "barcelona" ? "Clases de bachata tradicional en Barcelona" : "Clases de salsa y bachata en Ibiza",
+    name: c.id === "barcelona" ? "Clases de salsa cubana y bachata tradicional en Barcelona" : "Clases de salsa y bachata en Ibiza",
     description: `${c.sub}. ${c.intro}`,
     url: new URL(`/clases-presenciales/#${c.id}`, Astro.site).href,
     inLanguage: "es",
@@ -151,9 +155,9 @@ const mapsUrl = (c: Ciudad) =>
 
   <AnswerBlock title="Clases de bachata dominicana y salsa en Barcelona e Ibiza">
     <p><strong>Evelyn «La Negra» da clases presenciales de bachata dominicana —la tradicional— y de
-      salsa en Barcelona y en Ibiza.</strong> En <a href="#barcelona">Barcelona</a> enseña bachata
-      tradicional los jueves a las 20:30 en BS Dance Center (Sant Adrià de Besòs), en una clase
-      abierta a todos los niveles. En <a href="#ibiza">Ibiza</a> da clase de lunes a miércoles por la
+      salsa en Barcelona y en Ibiza.</strong> En <a href="#barcelona">Barcelona</a> enseña los
+      jueves en BS Dance Center (Sant Adrià de Besòs): salsa cubana nivel 0 a las 18:20 y bachata
+      tradicional a las 19:25 (fundamentos nivel 3) y a las 20:30 (nivel 4). En <a href="#ibiza">Ibiza</a> da clase de lunes a miércoles por la
       tarde en Davinia Van Praag Dance Academy: salsa, bachata, rueda de casino y expresión corporal,
       con grupos desde cero hasta avanzado.</p>
     <p>No necesitas pareja, porque en clase se rota. Aprenderás la bachata desde la raíz: la pisada,
