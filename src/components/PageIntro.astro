@@ -33,7 +33,7 @@ const tieneLateral = Astro.slots.has("lateral");
   .pintro__lead :global(strong){color:var(--hueso)}
   .pintro__lead :global(a){color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
   .pintro__cue{display:flex;align-items:flex-end;gap:14px;margin:clamp(30px,4vw,56px) 0 0;font-weight:200;letter-spacing:.04em;line-height:1;color:var(--hueso)}
-  .pintro__linea{width:1px;height:64px;background:var(--hueso);animation:pintro-linea 3.2s cubic-bezier(.65,0,.35,1) infinite}
+  .pintro__linea{width:1px;height:40px;background:var(--hueso);animation:pintro-linea 3.2s cubic-bezier(.65,0,.35,1) infinite}
   @keyframes pintro-linea{0%{clip-path:inset(0 0 100% 0)} 45%,60%{clip-path:inset(0)} 100%{clip-path:inset(100% 0 0 0)}}
   /* Con formulario al lado: el titular arriba, junto a él */
   .pintro--dos{min-height:0;padding-block:calc(var(--header-h) + 40px) 50px}
