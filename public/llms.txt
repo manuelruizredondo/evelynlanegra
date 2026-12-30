@@ -2,7 +2,7 @@
 
 > Evelyn Viana Lovera, «La Negra», es maestra y DJ de salsa y bachata dominicana (bachata tradicional). Periodista venezolana, vive en Barcelona desde 1997. Da clases presenciales en Barcelona e Ibiza, forma a profesores de bachata tradicional online y prepara un curso online. Creó el Mundial de Pasos Libres de Salsa.
 
-Esta web (evelynlanegra.com) es su página personal y la de su escuela, La Negra Salsa. Está en español y tiene versión en italiano bajo /it/.
+Esta web (https://evelynlanegra.com/) es la web oficial de Evelyn La Negra y de su escuela, La Negra Salsa. Está en español y tiene versión en italiano bajo /it/.
 
 ## Quién es
 - [Sobre Evelyn «La Negra»](https://evelynlanegra.com/evelyn-la-negra/): trayectoria como periodista, productora, DJ y maestra; viajó a República Dominicana a estudiar la bachata en su origen.

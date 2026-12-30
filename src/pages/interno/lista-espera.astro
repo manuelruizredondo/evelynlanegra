@@ -4,7 +4,7 @@ import InternoNav from "../../components/InternoNav.astro";
 // Uso interno: no se indexa y /interno/ está bloqueado en robots.txt.
 // Los datos no viajan al navegador hasta que el servidor valida la contraseña.
 ---
-<Base title="Lista de espera · uso interno" description="Listado interno de formularios recibidos." noindex={true}>
+<Base hasAlternates={false} title="Lista de espera · uso interno" description="Listado interno de formularios recibidos." noindex={true}>
   <InternoNav actual="/interno/lista-espera/" />
 
   <section class="li">

@@ -2,10 +2,13 @@
 import { site } from "../data/site";
 import { getLocale, localize, altUrls, ui, langNames } from "../i18n";
 
+// Sin equivalente en italiano, «Italiano» lleva a la portada italiana en vez de a un 404.
+const { hasAlternates = true } = Astro.props;
 const locale = getLocale(Astro.url);
 const t = ui[locale];
 const nav = t.nav.map((n) => ({ label: n.label, href: localize(n.href, locale) }));
 const alts = altUrls(Astro.url);
+const itHref = hasAlternates ? alts.it : localize("/", "it");
 const home = localize("/", locale);
 ---
 <header class="site-header" data-header>
@@ -25,7 +28,7 @@ const home = localize("/", locale);
         </button>
         <ul class="lang__menu">
           <li><a href={alts.es} {...(locale === "es" ? { "aria-current": "true" } : {})}>{langNames.es}</a></li>
-          <li><a href={alts.it} {...(locale === "it" ? { "aria-current": "true" } : {})}>{langNames.it}</a></li>
+          <li><a href={itHref} {...(locale === "it" ? { "aria-current": "true" } : {})}>{langNames.it}</a></li>
           <li><a href={alts.en} target="_blank" rel="noopener">{langNames.en}</a></li>
         </ul>
       </div>

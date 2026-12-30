@@ -24,7 +24,7 @@ const schema = {
       description,
       datePublished: date.toISOString(),
       image: cover ? new URL(cover, Astro.site).href : undefined,
-      author: { "@type": "Person", "@id": new URL("#evelyn", Astro.site).href, name: "Evelyn Viana Lovera", alternateName: "La Negra", url: new URL("/evelyn-la-negra/", Astro.site).href },
+      author: { "@type": "Person", "@id": new URL("#evelyn", Astro.site).href, name: "Evelyn La Negra", alternateName: ["Evelyn Viana Lovera", "La Negra"], url: new URL("/evelyn-la-negra/", Astro.site).href },
       publisher: { "@type": "Organization", "@id": new URL("#lanegrasalsa", Astro.site).href, name: "La Negra Salsa", url: new URL("/", Astro.site).href },
       mainEntityOfPage: url,
       inLanguage: "es",

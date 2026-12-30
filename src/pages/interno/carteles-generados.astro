@@ -6,7 +6,7 @@ import { CARTEL, PODIO, TOP10, HOJA, FASES } from "../../data/carteles";
 import { BANDERAS, ES_EN } from "../../data/banderas";
 const datos = JSON.stringify({ aro: CARTEL.aro, PODIO, TOP10, HOJA, FASES, BANDERAS, ES_EN });
 ---
-<Base title="Carteles generados · uso interno" description="Genera los carteles de podio y top 10 leyendo la hoja." noindex={true}>
+<Base hasAlternates={false} title="Carteles generados · uso interno" description="Genera los carteles de podio y top 10 leyendo la hoja." noindex={true}>
   <InternoNav actual="/interno/carteles/" />
 
   <section class="li">

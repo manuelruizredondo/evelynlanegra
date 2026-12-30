@@ -4,7 +4,7 @@ import InternoNav from "../../components/InternoNav.astro";
 import { CHYRON } from "../../data/chyrons";
 const datos = JSON.stringify({ CHYRON });
 ---
-<Base title="Chyrons · uso interno" description="Rótulos de directo del campeonato." noindex={true}>
+<Base hasAlternates={false} title="Chyrons · uso interno" description="Rótulos de directo del campeonato." noindex={true}>
   <InternoNav actual="/interno/chyrons/" />
 
   <section class="li">

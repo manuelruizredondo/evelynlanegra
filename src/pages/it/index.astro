@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
 import MediaSlider from "../../components/MediaSlider.astro";
 import { site } from "../../data/site";
+import { vigente } from "../../data/vigencia";
 
 const faqs = [
   { q: "Devo venire in coppia?", a: "No. Durante le lezioni si ruota, quindi puoi iscriverti da solo o da sola senza problemi." },
@@ -12,14 +13,15 @@ const faqs = [
   { q: "Il master abilita a insegnare bachata tradizionale?", a: `È una formazione per insegnanti con metodologia propria e diploma accreditato. Trovi il programma nella <a href="/it/profesora-bachata-dominicana/">pagina del master</a>.` },
 ];
 
+// "hasta" es el último día del evento: al publicar después de esa fecha, desaparece solo.
 const eventos = [
-  { img: "/img/campeonato.webp", chip: "Calpe · Alicante · 21–25 ott", t: "Il campionato mondiale",
+  { hasta: "2026-10-25", img: "/img/campeonato.webp", chip: "Calpe · Alicante · 21–25 ott", t: "Il campionato mondiale",
     d: "Il Mundial de Pasos Libres di Salsa: la competizione pioniera al mondo, creata da La Negra. Ballerini da tutto il pianeta su un'unica pista.",
     href: site.festival, external: true, cta: "Prenota il tuo posto" },
-  { img: "/img/crucero.jpg", chip: "Spagna · Italia · Francia · 1–8 nov", t: "Crociera del ballo",
+  { hasta: "2026-11-08", img: "/img/crucero.jpg", chip: "Spagna · Italia · Francia · 1–8 nov", t: "Crociera del ballo",
     d: "Più di un viaggio — giorni di salsa, bachata e buona compagnia a bordo. Lezioni, sessioni e mare aperto.",
     href: site.whatsapp, external: true, cta: "Prenota il tuo posto" },
-];
+].filter((e) => vigente(e.hasta));
 
 const presenciales = [
   { img: "/img/2024/12/clases-bcn-korke-y-judith-576x1024.jpeg", chip: "Lezioni regolari · giovedì", t: "Barcellona",
@@ -84,6 +86,40 @@ const TOUR_YEAR = 2026;
 const _now = new Date();
 const _curYM = _now.getFullYear() * 12 + _now.getMonth();
 const isPastMonth = (mes) => TOUR_YEAR * 12 + (MES_NUM[mes] ?? 0) < _curYM;
+
+// Datos estructurados de los eventos que siguen por celebrar.
+const schemaEventos = [
+  {
+    "@type": "Event",
+    name: "Mundial de Pasos Libres de Salsa",
+    description: "La competizione pioniera di salsa al mondo, creata da La Negra.",
+    startDate: "2026-10-21",
+    endDate: "2026-10-25",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: "Calpe", address: "Calpe, Alicante, Spagna" },
+    image: [new URL("/img/campeonato.webp", Astro.site).href],
+    performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
+    organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
+    offers: { "@type": "Offer", url: site.festival, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
+    url: site.festival,
+  },
+  {
+    "@type": "Event",
+    name: "Crucero del Baile · Edición Delux Otoño",
+    description: "Giorni di salsa, bachata e buona compagnia a bordo: lezioni, sessioni e mare aperto.",
+    startDate: "2026-11-01",
+    endDate: "2026-11-08",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: "Mediterraneo", address: "Spagna · Italia · Francia" },
+    image: [new URL("/img/crucero.jpg", Astro.site).href],
+    performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
+    organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
+    offers: { "@type": "Offer", url: site.whatsapp, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
+    url: site.whatsapp,
+  },
+].filter((e) => vigente(e.endDate ?? e.startDate));
 ---
 <Base
   title="Evelyn «La Negra» — Maestra & DJ di salsa e bachata dominicana"
@@ -124,25 +160,27 @@ const isPastMonth = (mes) => TOUR_YEAR * 12 + (MES_NUM[mes] ?? 0) < _curYM;
     <!-- SLIDER DI VIDEO E FOTO -->
     <MediaSlider title="La Negra in azione" prevLabel="Precedente" nextLabel="Successivo" />
 
-    <!-- 1 · EVENTOS -->
-    <section class="ev" id="eventos">
-      <div class="container">
-        <h2 class="ev__title">Prossimi eventi</h2>
-        <div class="ev__grid">
-          {eventos.map((c) => (
-            <a class="evcard" href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
-              <img class="evcard__img" src={c.img} alt={c.t} loading="lazy" />
-              <span class="evcard__chip">{c.chip}</span>
-              <div class="evcard__body">
-                <h3>{c.t}</h3>
-                <p>{c.d}</p>
-                <span class="evcard__link">{c.cta} <span class="arrow">→</span></span>
-              </div>
-            </a>
-          ))}
+    <!-- 1 · EVENTOS (la sección se oculta si no queda ninguno) -->
+    {eventos.length > 0 && (
+      <section class="ev" id="eventos">
+        <div class="container">
+          <h2 class="ev__title">Prossimi eventi</h2>
+          <div class="ev__grid">
+            {eventos.map((c) => (
+              <a class="evcard" href={c.href} {...(c.external ? { target: "_blank", rel: "noopener" } : {})}>
+                <img class="evcard__img" src={c.img} alt={c.t} loading="lazy" />
+                <span class="evcard__chip">{c.chip}</span>
+                <div class="evcard__body">
+                  <h3>{c.t}</h3>
+                  <p>{c.d}</p>
+                  <span class="evcard__link">{c.cta} <span class="arrow">→</span></span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <!-- 2 · FORMACIÓN PRESENCIAL -->
     <section class="ev" id="formacion-presencial">
@@ -265,41 +303,9 @@ const isPastMonth = (mes) => TOUR_YEAR * 12 + (MES_NUM[mes] ?? 0) < _curYM;
   </div>
 </Base>
 
-<script type="application/ld+json" set:html={JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Event",
-      name: "Mundial de Pasos Libres de Salsa",
-      description: "La competizione pioniera di salsa al mondo, creata da La Negra.",
-      startDate: "2026-10-21",
-      endDate: "2026-10-25",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@type": "Place", name: "Calpe", address: "Calpe, Alicante, Spagna" },
-      image: [new URL("/img/campeonato.webp", Astro.site).href],
-      performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
-      organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
-      offers: { "@type": "Offer", url: site.festival, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
-      url: site.festival,
-    },
-    {
-      "@type": "Event",
-      name: "Crucero del Baile · Edición Delux Otoño",
-      description: "Giorni di salsa, bachata e buona compagnia a bordo: lezioni, sessioni e mare aperto.",
-      startDate: "2026-11-01",
-      endDate: "2026-11-08",
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      location: { "@type": "Place", name: "Mediterraneo", address: "Spagna · Italia · Francia" },
-      image: [new URL("/img/crucero.jpg", Astro.site).href],
-      performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
-      organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/it/evelyn-la-negra/", Astro.site).href },
-      offers: { "@type": "Offer", url: site.whatsapp, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
-      url: site.whatsapp,
-    },
-  ],
-})} />
+{schemaEventos.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schemaEventos })} />
+)}
 
 <style is:global>
   body:has(.ln){background:#0a0a0a;color:#c9c9cc}

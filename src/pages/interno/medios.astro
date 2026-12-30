@@ -5,7 +5,7 @@ import InternoNav from "../../components/InternoNav.astro";
 // Los archivos van directos al servidor de medios, sin pasar por Netlify
 // (sus funciones no admiten más de 6 MB por petición).
 ---
-<Base title="Fotos y vídeos · uso interno" description="Subida y listado de material." noindex={true}>
+<Base hasAlternates={false} title="Fotos y vídeos · uso interno" description="Subida y listado de material." noindex={true}>
   <InternoNav actual="/interno/medios/" />
 
   <section class="li">

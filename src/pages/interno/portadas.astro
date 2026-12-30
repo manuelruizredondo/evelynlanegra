@@ -4,7 +4,7 @@ import InternoNav from "../../components/InternoNav.astro";
 import { LIENZO, CAJA, LINEAS, REGLA, LOGOS, FIJOS, DESTELLOS, PROGRAMA, PARTICULAS } from "../../data/portadas";
 const datos = JSON.stringify({ LIENZO, CAJA, LINEAS, REGLA, LOGOS, FIJOS, DESTELLOS, PROGRAMA, PARTICULAS });
 ---
-<Base title="Creador de portadas · uso interno" description="Generador de portadas del campeonato." noindex={true}>
+<Base hasAlternates={false} title="Creador de portadas · uso interno" description="Generador de portadas del campeonato." noindex={true}>
   <InternoNav actual="/interno/portadas/" />
 
   <section class="li">
