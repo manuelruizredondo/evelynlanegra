@@ -484,10 +484,6 @@ const schemaEventos = [
   .evcard:hover .evcard__img{transform:scale(1.05)}
   .evcard::after{content:"";position:absolute;inset:0;z-index:1;
     background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.05) 32%,rgba(0,0,0,.78) 100%)}
-  /* Carteles con texto: degradado más denso abajo para que se lea la tarjeta */
-  .evcard--cartel::after{background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.93) 62%)}
-  .evcard--cartel .evcard__img{object-position:center top}
-  .evcard--cartel .evcard__chip{background:rgba(10,10,10,.78)}
   .evcard__chip{position:absolute;top:24px;left:24px;z-index:2;
     background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid rgba(255,255,255,.32);padding:9px 18px;border-radius:999px;
@@ -502,6 +498,13 @@ const schemaEventos = [
     border:1px solid rgba(255,255,255,.5);border-radius:9px;transition:background .2s,transform .2s}
   .evcard:hover .arrow{background:rgba(255,255,255,.22);transform:translateX(3px)}
   @media (max-width:760px){.ev__grid{grid-template-columns:1fr}.evcard{min-height:440px}}
+  /* Carteles con texto: se ven enteros (4:5) y sin oscurecer; el rótulo va debajo */
+  .evcard--cartel{min-height:0;padding:0;justify-content:flex-start;background:#161617;border:1px solid var(--line)}
+  .evcard--cartel::after{content:none}
+  .evcard--cartel .evcard__img{position:static;height:auto;aspect-ratio:4/5}
+  .evcard--cartel:hover .evcard__img{transform:none}
+  .evcard--cartel .evcard__chip{position:static;align-self:flex-start;margin:26px 28px 0;background:rgba(255,255,255,.08)}
+  .evcard--cartel .evcard__body{padding:18px 28px 30px}
 
   /* WORLD TOUR */
   .tour{scroll-margin-top:50px;padding:96px 0;border-top:1px solid var(--line);background:#0f0f10;text-align:left}
