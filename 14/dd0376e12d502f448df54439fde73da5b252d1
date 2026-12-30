@@ -1,0 +1,59 @@
+public/llms.txt
+  s_606f43a662a13d::t_df5c8199e39200 5
+src/components/Header.astro
+  s_606f43a662a13d::t_3136b604e8d210 5-6,11,31
+src/data/slider.ts
+  s_606f43a662a13d::t_1fbcfdf21ca5bc 7-8,18,21,25,29,36,38-39
+src/layouts/Base.astro
+  s_606f43a662a13d::t_80124e12814341 30-39,43-45,146
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_bde21898ec2610 27
+src/pages/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_83d23f12f437cd 24
+src/pages/index.astro
+  s_606f43a662a13d::t_c85a184402eb62 6,17,19,22,25,28,31,96-158,199-216,218-219,342-344
+src/pages/interno/carteles-ganadores.astro
+  s_606f43a662a13d::t_7a04977babef33 9
+src/pages/interno/carteles-generados.astro
+  s_606f43a662a13d::t_979b2253961b53 9
+src/pages/interno/carteles.astro
+  s_606f43a662a13d::t_de8f757ea17bd5 9
+src/pages/interno/chyrons.astro
+  s_606f43a662a13d::t_9ac226f833ef68 7
+src/pages/interno/evento.astro
+  s_606f43a662a13d::t_f05b0eebf9a4ea 277
+src/pages/interno/galeria.astro
+  s_606f43a662a13d::t_101ec4660c3c79 9
+src/pages/interno/ideas-contenido.astro
+  s_606f43a662a13d::t_2b11f36f16ae0f 122
+src/pages/interno/lista-espera.astro
+  s_606f43a662a13d::t_1268a2815ffb5b 7
+src/pages/interno/medios.astro
+  s_606f43a662a13d::t_7e642d8af2a42b 8
+src/pages/interno/portadas.astro
+  s_606f43a662a13d::t_f7794d719294a7 7
+src/pages/it/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_25beafd6fc5273 24
+src/pages/it/index.astro
+  s_606f43a662a13d::t_a092804f6c1625 6,16,18,21,24,89-122,163-180,182-183,306-308
+src/pages/profesora-bachata-dominicana.astro
+  s_606f43a662a13d::t_b2a15f27cb37ab 141
+src/data/vigencia.ts
+  s_606f43a662a13d::t_a924f9ba32eca0 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "14dd0376e12d502f448df54439fde73da5b252d1",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
