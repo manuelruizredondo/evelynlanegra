@@ -1,0 +1,145 @@
+public/_redirects
+  s_606f43a662a13d::t_b6d9cc0d3705e6 11-17,19
+public/llms.txt
+  s_606f43a662a13d::t_a9acc18a7ae5f1 12
+public/media/mapa-gira.json
+  s_606f43a662a13d::t_828ab946834341 1
+scripts/gen-mapa.py
+  s_606f43a662a13d::t_ba0c6f766d2924 1-59
+scripts/gen-sitemap.mjs
+  s_606f43a662a13d::t_27a2aa5675e6a3 17,19
+src/components/AnswerBlock.astro
+  s_606f43a662a13d::t_3f625ad15c5cb6 9-13,19-23,25-26
+src/components/Breadcrumbs.astro
+  s_606f43a662a13d::t_b61e698cc8ad14 25-31
+src/components/ContactForm.astro
+  s_606f43a662a13d::t_991ac53ec9c9ee 6,11-15,22-29,41-49
+src/components/Faq.astro
+  s_606f43a662a13d::t_a1799215caf6d1 5-6,39-41,44,46-47,49-51
+src/components/Footer.astro
+  s_606f43a662a13d::t_cecb896ba21801 72,78-90,92-94,96,99,107
+src/components/GalleryNav.astro
+  s_606f43a662a13d::t_f6a9507909f6ca 8-9,19,24-25,32-39
+src/components/Header.astro
+  s_606f43a662a13d::t_ad9a33d2e439d1 10-11,18-22,40-43,50-51,76-87,91,94,96-99,101-104,106-116,119-128,130-133,135,138-143,145-147,152-165
+src/components/Historico.astro
+  s_606f43a662a13d::t_6faad23bf3db31 66-72,74,78-80
+src/components/MapaGira.astro
+  s_606f43a662a13d::t_60cb8d382c58c4 1-350
+src/components/MediaSlider.astro
+  s_606f43a662a13d::t_b6fc5a08f5b374 25,30,35,92,94,96-98,105,119,126,133-134,136,138,246-250,262,278,291-294
+src/components/Medicion.astro
+  s_606f43a662a13d::t_70d716a052f027 1-116
+src/components/PageIntro.astro
+  s_606f43a662a13d::t_ca3134c22765d0 17,24-42,44-46
+src/components/Portada.astro
+  s_606f43a662a13d::t_dbdc0e6ef01a27 1-629
+src/components/WaitlistForm.astro
+  s_606f43a662a13d::t_ee8d92992e8f4f 90-94,96-101,103,105-112
+src/content/blog/artistas-bachata-dominicana.md
+  s_606f43a662a13d::t_c92337a6491c7b 3
+src/content/blog/bachata-tradicional-moderna-sensual.md
+  s_606f43a662a13d::t_8e4e548531e352 3
+src/content/blog/errores-comunes-al-bailar-bachata.md
+  s_606f43a662a13d::t_2199fd8ed84064 3
+src/content/blog/limites-y-respeto-al-bailar.md
+  s_606f43a662a13d::t_e5108587fff115 3
+src/content/blog/pisada-bachata-dominicana.md
+  s_606f43a662a13d::t_38479686d9d90a 3
+src/content/blog/por-que-todo-suena-a-cuba.md
+  s_606f43a662a13d::t_90591d17cf96c3 3
+src/content/blog/que-es-el-mambo-en-la-bachata.md
+  s_606f43a662a13d::t_f99b77c794e22e 3
+src/content/blog/salsa-bachata-escenario-social.md
+  s_606f43a662a13d::t_adc504725cfba7 3
+src/data/gira.ts
+  s_606f43a662a13d::t_cdf984394f9d3f 1-158
+src/data/master.ts
+  s_606f43a662a13d::t_934e14f4e115a9 1-14
+src/data/relacionados.ts
+  s_606f43a662a13d::t_177e5e16eb1911 1-24
+src/data/site.ts
+  s_606f43a662a13d::t_a9555c92e95dc8 18-19
+src/i18n.ts
+  s_606f43a662a13d::t_9fc5c69a09062d 50-59,66,152-159,165
+src/layouts/Base.astro
+  s_606f43a662a13d::t_79d1f79318cb8b 3,7,21-22,146,149,156
+src/pages/404.astro
+  s_606f43a662a13d::t_24b3fd48ae2041 5-7,9
+src/pages/aviso-legal.astro
+  s_606f43a662a13d::t_742c19f3f57b00 53-55,58
+src/pages/bachata-dominicana.astro
+  s_606f43a662a13d::t_80a302aa7a986d 249-258,260-262,265-272
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_90ae139d99f2a5 6,15,45,58-62,78-82,101-110,112-114,119-134
+src/pages/blog/index.astro
+  s_606f43a662a13d::t_e29da8f8b40ff9 46-49,51-56
+src/pages/clases-presenciales.astro
+  s_606f43a662a13d::t_9f35d7fd7edda8 32-33,88,143,165-166,213-227,234,241-243,245-246,248-257,259-262,264-276,279,281
+src/pages/convivencia-merenguera.astro
+  s_606f43a662a13d::t_9cf165cac7b44e 5,44,85,89-102
+src/pages/cookies.astro
+  s_606f43a662a13d::t_75bb4ad426f9a9 3,16-22,35,41-43,46
+src/pages/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_4fe15b86a10164 28,102-108
+src/pages/evelyn-la-negra.astro
+  s_606f43a662a13d::t_977d6eb0c5866e 6,99-122,125-134,136-140
+src/pages/gracias.astro
+  s_606f43a662a13d::t_616d388ca109be 4-6,10
+src/pages/index.astro
+  s_606f43a662a13d::t_e6dc086755924e 3,80,83,85
+src/pages/it/404.astro
+  s_606f43a662a13d::t_28c482df7f295a 5-7,9
+src/pages/it/aviso-legal.astro
+  s_606f43a662a13d::t_71cb966f9f98f2 52-54,57
+src/pages/it/clases-presenciales.astro
+  s_606f43a662a13d::t_d9e047d22a283d 30,78,88,110-111,164,169-171,173-174,176-185,187-190,192-204,207,209-210
+src/pages/it/cookies.astro
+  s_606f43a662a13d::t_cbff18ab215c63 3,16-22,35,41-43,46
+src/pages/it/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_71559041d2687b 28,99-105
+src/pages/it/evelyn-la-negra.astro
+  s_606f43a662a13d::t_3a874a15ed36fb 6,78-87,89-92,94-101,104-113,115-119
+src/pages/it/gracias.astro
+  s_606f43a662a13d::t_9e4189936ed101 4-6,10
+src/pages/it/index.astro
+  s_606f43a662a13d::t_a84be223c74c81 3,50,53,55
+src/pages/it/logotipos.astro
+  s_606f43a662a13d::t_d33f4895b2c990 26,43,57-67
+src/pages/it/privacidad.astro
+  s_606f43a662a13d::t_f65bf207766f84 37-39,52-54,57
+src/pages/it/profesora-bachata-dominicana.astro
+  s_606f43a662a13d::t_e2a5d4b07d2ca4 6,26,65-74,88-89,117-124,126,130-137,139-143,146-147,149-152,154-155,157-162
+src/pages/it/spotify.astro
+  s_606f43a662a13d::t_5513df198e203e 26,69-85,90
+src/pages/keeper-opening.astro
+  s_606f43a662a13d::t_ba58c32f33cc77 5,44,86,90-103
+src/pages/logotipos.astro
+  s_606f43a662a13d::t_48cae9edb05780 26,43,57-67
+src/pages/privacidad.astro
+  s_606f43a662a13d::t_dd6aa9c7fe5dd8 37-39,53-55,58
+src/pages/profesora-bachata-dominicana.astro
+  s_606f43a662a13d::t_4f631454d878a8 7,19-20,35,74,76-83,110-113,146-147,152,156-163,165-169,172-173,175-178,180-181,183-188
+src/pages/spotify.astro
+  s_606f43a662a13d::t_2353497ce1a7f6 69-85,90
+src/styles/global.css
+  s_606f43a662a13d::t_a4ddab083a6ca1 44-49
+src/styles/tema.css
+  s_606f43a662a13d::t_26706d61537f3d 1-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f2d954dc753285cd09dcbef188cff3f7f3772747",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
