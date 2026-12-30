@@ -47,7 +47,7 @@ export const ui = {
     ogLocale: "es_ES",
     tagline: "Salsa y bachata dominicana, desde la raíz",
     credit: "Diseño y desarrollo a partir del sitio original",
-    cta: "Ven a bailar",
+    idioma: "Idioma",
     menu: "Menú", abrir: "Abrir menú", cerrar: "Cerrar menú",
     // Enlaces a la vista en ordenador; el resto, en el menú
     top: [
@@ -149,7 +149,7 @@ export const ui = {
     ogLocale: "it_IT",
     tagline: "Salsa e bachata dominicana, dalla radice",
     credit: "Design e sviluppo a partire dal sito originale",
-    cta: "Vieni a ballare",
+    idioma: "Lingua",
     menu: "Menu", abrir: "Apri il menu", cerrar: "Chiudi il menu",
     top: [
       { href: "/clases-presenciales/", label: "Lezioni" },

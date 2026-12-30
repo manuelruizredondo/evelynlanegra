@@ -190,25 +190,24 @@ const mapsUrl = (c: Ciudad) =>
               {c.inicio && <div><dt>Inicio</dt><dd>{c.inicio}</dd></div>}
               <div><dt>Precio</dt><dd>{c.price}</dd></div>
             </dl>
+            <div class="city__sched">
+              {c.dias.map(({ dia, clases }) => (
+                <div class="day-card">
+                  <h3 class="day-card__name">{dia}</h3>
+                  <ul class="day-card__list">
+                    {clases.map((cl) => (
+                      <li>
+                        <span class="day-card__time">{cl.hora}h</span>
+                        <span class="day-card__style">{cl.estilo}</span>
+                        {cl.nivel && <span class="day-card__level">{cl.nivel}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
             <a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Reservar plaza</a>
           </div>
-        </div>
-
-        <div class="city__sched">
-          {c.dias.map(({ dia, clases }) => (
-            <div class="day-card">
-              <h3 class="day-card__name">{dia}</h3>
-              <ul class="day-card__list">
-                {clases.map((cl) => (
-                  <li>
-                    <span class="day-card__time">{cl.hora}h</span>
-                    <span class="day-card__style">{cl.estilo}</span>
-                    {cl.nivel && <span class="day-card__level">{cl.nivel}</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
 
         {c.tarifas && c.tarifas.length > 1 && (
@@ -247,7 +246,7 @@ const mapsUrl = (c: Ciudad) =>
   .city__lead--flip .city__media{order:2}
   .city__media img{display:block;width:100%;height:auto}
   .city__intro{color:var(--hueso);font-size:clamp(1.2rem,1.9vw,1.65rem);font-weight:500;line-height:1.35;letter-spacing:-.01em;margin:0 0 34px;max-width:36ch}
-  .city__facts{margin:0 0 34px;border-top:1px solid var(--line)}
+  .city__facts{margin:0;border-top:1px solid var(--line)}
   .city__facts > div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
   .city__facts dt{color:var(--gris)}
   .city__facts dd{margin:0;color:var(--hueso);line-height:1.45}
@@ -256,15 +255,15 @@ const mapsUrl = (c: Ciudad) =>
   .maps-link__cta{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
   .maps-link__cta svg{color:var(--rojo)}
 
-  /* Horario: un día por tarjeta */
-  .city__sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .day-card{background:#151516;padding:26px 24px 16px}
-  .day-card__name{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,3vw,2.8rem);line-height:1;color:var(--rojo);margin:0 0 16px}
-  .day-card__list{list-style:none;margin:0;padding:0}
-  .day-card__list li{display:grid;grid-template-columns:76px 1fr;gap:2px 12px;align-items:baseline;padding:14px 0;border-top:1px solid #333336}
+  /* Horario: un día por fila, en la misma rejilla que «Dónde» y «Precio» */
+  .city__sched{margin:0 0 34px}
+  .day-card{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .day-card__name{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:1.5rem;line-height:1.05;color:var(--rojo);margin:0}
+  .day-card__list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .day-card__list li{display:grid;grid-template-columns:62px 1fr auto;gap:2px 12px;align-items:baseline;line-height:1.35}
   .day-card__time{color:var(--hueso);font-weight:700;font-variant-numeric:tabular-nums}
   .day-card__style{color:var(--hueso);font-weight:600}
-  .day-card__level{grid-column:2;color:var(--gris);font-size:.92rem}
+  .day-card__level{color:var(--gris);font-size:.92rem;text-align:right}
 
   .tarifas{margin-top:clamp(40px,5vw,70px)}
   .tarifas__title{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,3vw,2.8rem);line-height:1;margin:0 0 20px}
@@ -279,6 +278,7 @@ const mapsUrl = (c: Ciudad) =>
     .city__lead,.city__lead--flip{grid-template-columns:1fr}
     .city__lead--flip .city__media{order:0}
     .city__facts > div{grid-template-columns:80px 1fr}
+    .day-card{grid-template-columns:1fr;gap:12px}
     .tarifas__grid{grid-template-columns:1fr 1fr}
   }
 </style>
