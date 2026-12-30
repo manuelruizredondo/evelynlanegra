@@ -1,0 +1,116 @@
+---
+// Google Analytics 4 con aviso de cookies. No hace nada mientras `site.ga4` esté vacío.
+// Google no se carga hasta que la persona acepta; rechazar cuesta lo mismo que aceptar.
+import { site } from "../data/site";
+import { getLocale, localize } from "../i18n";
+const locale = getLocale(Astro.url);
+const t = {
+  es: { label: "Aviso de cookies", txt: "Uso cookies de Google Analytics para saber cuántas visitas recibe la web y qué clases interesan más. Solo se activan si las aceptas.", mas: "Más información", si: "Aceptar", no: "Rechazar" },
+  it: { label: "Avviso sui cookie", txt: "Uso i cookie di Google Analytics per sapere quante visite riceve il sito e quali lezioni interessano di più. Si attivano solo se li accetti.", mas: "Maggiori informazioni", si: "Accetta", no: "Rifiuta" },
+}[locale];
+---
+{site.ga4 && (
+  <section class="cookies" id="aviso-cookies" data-ga={site.ga4} aria-label={t.label} hidden>
+    <p>{t.txt} <a href={localize("/cookies/", locale)}>{t.mas}</a></p>
+    <div class="cookies__btns">
+      <button type="button" data-cookies="no">{t.no}</button>
+      <button type="button" data-cookies="si">{t.si}</button>
+    </div>
+  </section>
+)}
+
+<script>
+  const aviso = document.getElementById("aviso-cookies");
+  const id = aviso?.dataset.ga;
+  if (aviso && id) {
+    const CLAVE = "cookies-analitica";
+    const leer = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+    const w = window as any;
+    let activa = false;
+
+    const activar = () => {
+      if (activa) return;
+      activa = true;
+      w[`ga-disable-${id}`] = false;
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+      w.gtag("js", new Date());
+      w.gtag("config", id);
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.append(s);
+    };
+    const desactivar = () => {
+      activa = false;
+      w[`ga-disable-${id}`] = true;
+      const host = location.hostname.replace(/^www\./, "");
+      document.cookie.split(";").map((c) => c.split("=")[0].trim()).filter((n) => n.startsWith("_ga")).forEach((n) => {
+        for (const d of ["", `;domain=.${host}`]) document.cookie = `${n}=;path=/;max-age=0${d}`;
+      });
+    };
+    const evento = (nombre: string, datos: Record<string, string>) => { if (activa) w.gtag("event", nombre, datos); };
+
+    aviso.addEventListener("click", (e) => {
+      const r = (e.target as HTMLElement).closest<HTMLElement>("[data-cookies]")?.dataset.cookies;
+      if (!r) return;
+      try { localStorage.setItem(CLAVE, r); } catch {}
+      aviso.hidden = true;
+      if (r === "si") activar(); else desactivar();
+    });
+    // «Configurar cookies» del pie: vuelve a enseñar el aviso
+    document.querySelectorAll("[data-cookies-abrir]").forEach((b) => b.addEventListener("click", () => {
+      aviso.hidden = false;
+      aviso.querySelector<HTMLElement>("button")?.focus();
+    }));
+
+    const elegido = leer();
+    if (elegido === "si") activar(); else if (elegido !== "no") aviso.hidden = false;
+
+    // De qué servicio viene el contacto: Barcelona, Ibiza, máster, curso online o general
+    const linea = (el: Element) => {
+      const ciudad = el.closest("#barcelona, #ibiza")?.id;
+      if (ciudad) return ciudad;
+      if (location.pathname.includes("/profesora-bachata-dominicana/")) return "master";
+      if (location.pathname.includes("/curso-online-bachata-dominicana/")) return "curso_online";
+      return "general";
+    };
+    document.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>("a[href]");
+      if (!a) return;
+      if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(a.href)) evento("contacto_whatsapp", { linea: linea(a) });
+      else if (a.href.startsWith("tel:")) evento("contacto_llamada", { linea: linea(a) });
+    });
+
+    // Los formularios se cuentan al llegar a la página de gracias: así solo suman los enviados de verdad
+    const PEND = "formulario-enviado";
+    document.addEventListener("submit", (e) => {
+      const f = e.target as HTMLFormElement;
+      if (!f.matches("form[data-netlify], form[name]")) return;
+      const nombre = f.getAttribute("name") ?? "";
+      const ciudad = (f.querySelector<HTMLSelectElement>("select[name=ciudad]")?.value ?? "").toLowerCase();
+      try { sessionStorage.setItem(PEND, JSON.stringify({ formulario: nombre, linea: ciudad || linea(f) })); } catch {}
+    });
+    if (location.pathname.endsWith("/gracias/")) {
+      try {
+        const d = sessionStorage.getItem(PEND);
+        sessionStorage.removeItem(PEND);
+        if (d) {
+          const datos = JSON.parse(d);
+          evento(datos.formulario.startsWith("lista-espera") ? "lista_espera" : "generate_lead", datos);
+        }
+      } catch {}
+    }
+  }
+</script>
+
+<style>
+  .cookies{position:fixed;left:16px;bottom:16px;z-index:950;width:min(440px,calc(100vw - 32px));background:#1d1d1f;padding:22px 24px}
+  .cookies[hidden]{display:none}
+  .cookies p{margin:0 0 16px;color:#fff;font-size:.95rem;line-height:1.5}
+  .cookies a{color:#fff;text-decoration:underline}
+  .cookies__btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cookies button{font:inherit;font-weight:700;font-size:.95rem;padding:12px;border-radius:99px;cursor:pointer;border:0;background:var(--hueso);color:#0a0a0a}
+  .cookies button:hover{background:#fff}
+</style>

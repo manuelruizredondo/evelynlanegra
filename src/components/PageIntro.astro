@@ -14,39 +14,34 @@ const tieneLateral = Astro.slots.has("lateral");
     <div class="pintro__lead">
       {lead.map((l) => <p set:html={l} />)}
     </div>
-    <p class="pintro__cue">{cue}<span class="pintro__arrow">↓</span></p>
+    <p class="pintro__cue">{cue}<span class="pintro__linea" aria-hidden="true"></span></p>
     </div>
     {tieneLateral && <div class="pintro__lateral"><slot name="lateral" /></div>}
   </div>
 </section>
 
 <style>
-  .pintro{min-height:74vh;display:flex;align-items:center;
-    padding:calc(var(--header-h) + 48px) 0 56px;border-bottom:1px solid var(--line)}
-  .pintro__kicker{font-size:2rem;font-weight:700;letter-spacing:0;text-transform:uppercase;
-    color:var(--acc);margin:0 0 0}
-  .pintro__title{font-family:var(--font);font-style:normal;font-weight:800;color:#fff;
-    font-size:clamp(2.1rem,5.6vw,4.2rem);line-height:1;max-width:16ch;margin:0 0 26px;
-    text-transform:uppercase;letter-spacing:-.015em}
-  .pintro__title em{font-style:normal;color:var(--acc)}
-  .pintro__lead p{color:var(--text);font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.5;
-    max-width:52ch;margin:0 0 6px}
-  .pintro__lead a{color:#fff;border-bottom:2px solid var(--acc);padding-bottom:1px}
-  .pintro__lead a:hover{color:var(--acc);text-decoration:none}
-  .pintro__cue{margin-top:46px;font-size:.72rem;font-weight:700;letter-spacing:.24em;
-    text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px}
-  .pintro__arrow{display:inline-block;animation:pintro-bob 1.8s ease-in-out infinite}
-  @keyframes pintro-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-  /* En dos columnas manda el contenido: forzar 74vh dejaría hueco muerto */
-  .pintro--dos{min-height:0;padding-block:calc(var(--header-h) + 20px) 40px}
-  .pintro__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
-    gap:clamp(30px,4vw,60px);align-items:start;width:100%}
-  /* El titular arriba: centrarlo contra un formulario tan alto lo hundía
-     fuera de la primera pantalla */
+  .pintro{min-height:min(86vh,860px);display:flex;align-items:flex-end;padding:calc(var(--header-h) + 60px) 0 clamp(36px,4.5vw,64px)}
+  .pintro .container{width:100%}
+  .pintro .readcol{max-width:none;margin:0}
+  .pintro__kicker{font-size:1rem;color:var(--gris);margin:0 0 18px}
+  .pintro__title{font-size:clamp(3.1rem,8.8vw,8.6rem);line-height:1;letter-spacing:-.02em;max-width:13em;margin:0}
+  .pintro__title :global(em){font-style:normal;color:var(--rojo)}
+  .pintro__lead{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(24px,4vw,64px);max-width:1080px;margin-top:clamp(28px,3.4vw,48px)}
+  .pintro__lead p{color:var(--text);font-size:clamp(1.05rem,1.35vw,1.2rem);line-height:1.5;margin:0;max-width:50ch}
+  .pintro__lead p:only-child{grid-column:1/-1}
+  .pintro__lead :global(strong){color:var(--hueso)}
+  .pintro__lead :global(a){color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
+  .pintro__cue{display:flex;align-items:flex-end;gap:14px;margin:clamp(30px,4vw,56px) 0 0;font-weight:200;letter-spacing:.04em;line-height:1;color:var(--hueso)}
+  .pintro__linea{width:1px;height:64px;background:var(--hueso);animation:pintro-linea 3.2s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes pintro-linea{0%{clip-path:inset(0 0 100% 0)} 45%,60%{clip-path:inset(0)} 100%{clip-path:inset(100% 0 0 0)}}
+  /* Con formulario al lado: el titular arriba, junto a él */
+  .pintro--dos{min-height:0;padding-block:calc(var(--header-h) + 40px) 50px}
+  .pintro__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:start}
+  .pintro--dos .pintro__title{font-size:clamp(3rem,6vw,6rem)}
+  .pintro--dos .pintro__lead{grid-template-columns:1fr}
   .pintro--dos .pintro__cue{display:none}
-  @media (max-width:960px){
-    .pintro__grid{grid-template-columns:1fr;gap:30px}
-    .pintro--dos{padding-block:calc(var(--header-h) + 16px) 30px}
-  }
-  @media (max-width:600px){.pintro{min-height:64vh}}
+  @media (max-width:960px){.pintro__grid{grid-template-columns:1fr}}
+  @media (max-width:700px){.pintro{min-height:78svh}.pintro--dos{min-height:0}.pintro__lead{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.pintro__linea{animation:none}}
 </style>

@@ -34,7 +34,9 @@ import { site } from "../data/site";
 
       <h2>5. Destinatarios</h2>
       <p>Los datos se gestionan a través de <strong>Netlify</strong> (alojamiento y gestión de
-        formularios), proveedor que actúa como encargado del tratamiento. No se ceden datos a terceros
+        formularios), proveedor que actúa como encargado del tratamiento.
+        {site.ga4 && "Si aceptas las cookies de analítica, Google Ireland Ltd. trata datos de navegación para medir las visitas. "}
+        No se ceden datos a terceros
         salvo obligación legal.</p>
 
       <h2>6. Tus derechos</h2>
@@ -48,8 +50,10 @@ import { site } from "../data/site";
 </Base>
 
 <style>
-  .legal h2{margin-top:1.6em}
+  .legal{padding-top:calc(var(--header-h) + 20px)}
+  .legal h1{margin:0 0 .6em}
+  .legal h2{margin:1.8em 0 .5em}
   .legal ul{padding-left:1.2em}
   .legal li{margin-bottom:.4em}
-  .legal__note{margin-top:2em;color:var(--muted);font-size:.9rem}
+  .legal__note{margin-top:2.4em;color:var(--gris);font-size:.95rem}
 </style>

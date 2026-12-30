@@ -22,18 +22,17 @@ const historico = localize("/la-negra-en-accion/", locale);
     </div>
 
     <div class="mslider__track" data-ms-track>
-      {slides.map((s, i) => (
+      {slides.map((s) => (
         <figure class:list={["mslide", { "mslide--link": s.href }]}>
           {s.type === "video" ? (
             <video
               class="mslide__media"
-              src={s.src}
+              data-src={s.src}
               poster={s.poster}
               muted
               loop
               playsinline
-              autoplay={i === 0 ? true : undefined}
-              preload={i === 0 ? "auto" : "metadata"}
+              preload="none"
               aria-label={s.alt}
               draggable="false"
               data-ms-video
@@ -90,30 +89,25 @@ const historico = localize("/la-negra-en-accion/", locale);
 )}
 
 <style>
-  .mslider{padding:96px 0;border-top:1px solid var(--line)}
+  .mslider{padding:clamp(70px,9vw,130px) 0}
   /* Mismo titular que el resto de secciones de la web */
-  .mslider__title{font-family:var(--font)!important;font-style:normal!important;font-weight:800;
-    font-size:clamp(1.9rem,4.6vw,3.2rem);color:#fff!important;text-align:left;text-transform:uppercase;
-    line-height:1;margin:0 0 42px;letter-spacing:-.01em}
+.mslider__title{font-size:clamp(2.8rem,7vw,7rem);margin:0 0 clamp(26px,3.4vw,48px)}
 
-  .mslider__track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:4px clamp(20px,calc((100vw - var(--maxw)) / 2 + 20px),400px);
-    scroll-padding-inline:clamp(20px,calc((100vw - var(--maxw)) / 2 + 20px),400px);
+  .mslider__track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:4px var(--borde);
+    scroll-padding-inline:var(--borde);
     scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
     cursor:grab;overscroll-behavior-x:contain;will-change:scroll-position}
   .mslider__track::-webkit-scrollbar{display:none}
   .mslider__track.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
   .mslider__track.is-dragging .mslide__media{pointer-events:none}
 
-  .mslide{margin:0;flex:0 0 auto;width:min(78vw,560px);scroll-snap-align:start;position:relative;
-    border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  .mslide{margin:0;flex:0 0 auto;width:min(78vw,500px);scroll-snap-align:start;position:relative;overflow:hidden}
   .mslide__media{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg2);
     -webkit-user-drag:none;user-select:none}
 
   /* Rótulo inferior sobre degradado */
   .mslide__link{position:absolute;inset:0;z-index:2;border-radius:inherit}
-  .mslide--link{transition:transform .3s ease}
-  .mslide--link:hover{transform:translateY(-4px)}
   .mslide--link:focus-within{outline:2px solid var(--acc);outline-offset:3px}
   .mslide__cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;
     justify-content:space-between;gap:16px;padding:26px 24px 22px;
@@ -122,30 +116,28 @@ const historico = localize("/la-negra-en-accion/", locale);
   .mslide__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
   .mslide__t{color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;
     font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1}
-  .mslide__s{color:var(--acc);font-weight:800;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1}
+  .mslide__s{color:var(--acc-t);font-weight:800;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1}
   .mslide__ctrls{pointer-events:auto;display:flex;gap:10px;flex:0 0 auto}
   .mslide__ctrls{position:relative;z-index:3}
   .mslide__btn{width:42px;height:42px;border-radius:50%;
     border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;
     display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     transition:background .2s,border-color .2s;padding:0}
-  .mslide__btn:hover{background:var(--acc);border-color:var(--acc)}
+  .mslide__btn:hover{background:var(--rojo-boton);border-color:var(--rojo-boton)}
   .mslide__btn svg{grid-area:1/1}
   /* aria-pressed=true significa "reproduciendo" -> se muestra el icono de pausa */
   .mslide__btn .ico-pause,.mslide__btn .ico-on{display:none}
   .mslide__btn[aria-pressed="true"] .ico-pause,.mslide__btn[aria-pressed="true"] .ico-on{display:block}
   .mslide__btn[aria-pressed="true"] .ico-play,.mslide__btn[aria-pressed="true"] .ico-off{display:none}
 
-  .mslider__nav{display:flex;gap:12px;justify-content:center;margin-top:34px}
-  .mslider__mas{margin:22px 0 0;text-align:center;font-size:.9rem;font-weight:700}
+  .mslider__nav{display:flex;gap:12px;padding-inline:var(--borde);margin-top:26px}
+  .mslider__mas{margin:-36px var(--borde) 0;text-align:right;font-weight:600}
   .mslider__mas a{color:#fff}
-  .mslider__mas a:hover{color:var(--acc)}
-  .mslider__btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  .mslider__btn{width:46px;height:46px;border-radius:50%;border:1px solid #6d6d72;background:transparent;
     color:#fff;font-size:1.1rem;cursor:pointer;transition:background .2s,border-color .2s}
-  .mslider__btn:hover{background:var(--acc);border-color:var(--acc)}
+  .mslider__btn:hover{background:var(--rojo-boton);border-color:var(--rojo-boton)}
 
   @media (max-width:600px){
-    .mslider{padding:64px 0}
     .mslide{width:84vw}
   }
 </style>
@@ -251,6 +243,11 @@ const historico = localize("/la-negra-en-accion/", locale);
     track.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
     track.addEventListener("dragstart", (e) => e.preventDefault());
 
+    // El vídeo pesa: en pantallas grandes se descarga al acercarse; en el móvil (o con ahorro
+    // de datos) se queda la portada y solo se descarga si se pulsa reproducir.
+    const cargaSola = window.matchMedia("(min-width: 761px)").matches && !(navigator as any).connection?.saveData;
+    const cargar = (v: HTMLVideoElement) => { if (!v.src && v.dataset.src) v.src = v.dataset.src; };
+
     // Botón play/pausa. `paused` marca los vídeos que el usuario ha pausado a mano
     const userPaused = new WeakSet<HTMLVideoElement>();
     track.querySelectorAll<HTMLButtonElement>("[data-ms-play]").forEach((btn) => {
@@ -262,7 +259,7 @@ const historico = localize("/la-negra-en-accion/", locale);
       sync();
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (v.paused) { userPaused.delete(v); v.play().catch(() => {}); }
+        if (v.paused) { cargar(v); userPaused.delete(v); v.play().catch(() => {}); }
         else { userPaused.add(v); v.pause(); }
       });
     });
@@ -278,7 +275,7 @@ const historico = localize("/la-negra-en-accion/", locale);
         track.querySelectorAll<HTMLButtonElement>("[data-ms-sound]").forEach((b) => b.setAttribute("aria-pressed", "false"));
         v.muted = !turnOn;
         btn.setAttribute("aria-pressed", String(turnOn));
-        if (turnOn) v.play().catch(() => {});
+        if (turnOn) { cargar(v); v.play().catch(() => {}); }
       });
     });
 
@@ -291,7 +288,10 @@ const historico = localize("/la-negra-en-accion/", locale);
           const r = v.getBoundingClientRect();
           const visible = r.width > 0 && r.right > 0 && r.left < vw &&
             r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
-          if (visible) { if (!userPaused.has(v)) v.play().catch(() => {}); }
+          if (visible) {
+            if (cargaSola) cargar(v);
+            if (v.src && !userPaused.has(v)) v.play().catch(() => {});
+          }
           else {
             v.pause();
             // Al salir de pantalla, corta el audio y resetea el botón

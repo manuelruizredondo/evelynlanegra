@@ -1,0 +1,62 @@
+/* ===== Diseño 2027 de las páginas públicas (body.nv) =====
+   Negro, blanco hueso y un rojo; titulares de Mona Sans condensada a gran tamaño; esquinas rectas.
+   :where() deja estas reglas por debajo de los estilos propios de cada página. */
+:where(body.nv){
+  --bg:#0a0a0a;--ink:#0a0a0a;--bg2:#151516;--text:#c9c9cc;--muted:var(--gris);--line:#2b2b2e;
+  --acc:var(--rojo);--red:var(--rojo-boton);--red-bright:var(--rojo);--link:var(--hueso);
+  --serif:var(--font);--script:var(--font);--maxw:1440px;--header-h:76px;
+}
+:where(.nv) :is(h1,h2){font-weight:900;font-stretch:75%;text-transform:uppercase;color:var(--hueso);letter-spacing:-.018em;line-height:1;text-wrap:balance}
+:where(.nv) h1{font-size:clamp(2.9rem,7.4vw,6.6rem)}
+:where(.nv) h2{font-size:clamp(2.3rem,4.6vw,4.2rem)}
+:where(.nv) h3{font-size:1.4rem;font-weight:700;line-height:1.2;color:var(--hueso)}
+/* Barras de desplazamiento y controles del navegador, en oscuro */
+:root:has(> .nv){color-scheme:dark}
+.nv ::selection{background:var(--rojo-boton);color:#fff}
+.nv .container{max-width:none;padding-inline:var(--borde)}
+.nv .section{padding-block:clamp(56px,7vw,104px)}
+.nv .eyebrow{font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--gris);margin-bottom:14px}
+
+/* Rejilla de dos columnas: titular a la izquierda y contenido a partir de --lat.
+   Los textos largos empiezan en esa misma línea, para que todo quede alineado. */
+.nv{--lat:max(0px,min(36vw,100vw - var(--read) - 2*var(--borde)))}
+.nv .container:is(.readcol,.prose){padding-left:calc(var(--borde) + var(--lat));padding-right:var(--borde)}
+.nv .container:is(.readcol,.prose) > *{max-width:var(--read)}
+.nv .container > .prose{margin-inline:var(--lat) auto}
+.nv .prose :is(h1,h2,h3){color:var(--hueso)}
+.nv .btn-grid{justify-content:flex-start}
+
+/* Campos de formulario */
+.nv form label,.nv form legend{font-size:.95rem;font-weight:600;color:var(--hueso);text-transform:none;letter-spacing:0}
+.nv form :is(input:not([type=checkbox]),textarea,select){background:#151516;border:1px solid #6d6d72;border-radius:0;color:#fff;font:inherit;font-weight:400;padding:14px 16px;width:100%}
+.nv form :is(input,textarea,select):focus{outline:2px solid #fff;outline-offset:1px;border-color:#6d6d72}
+.nv form input[type=checkbox]{accent-color:var(--rojo);flex:none;width:18px;height:18px;margin:2px 0 0}
+
+/* Botones */
+.nv .btn{background:var(--rojo-boton);color:#fff;text-transform:none;letter-spacing:0;font-size:1rem;font-weight:700;padding:16px 28px;line-height:1.1;transition:background .2s}
+.nv .btn:hover{background:#ef2320;filter:none;transform:none}
+.nv .btn--ghost{background:none;border:0;box-shadow:inset 0 0 0 2px var(--hueso)}
+.nv .btn--ghost:hover{background:var(--hueso);color:#0a0a0a}
+.nv :is(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* Enlaces dentro de un texto: hueso con subrayado rojo */
+.nv main :is(p,li,dd) a:not(.btn,[class],nav a){color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
+.nv main :is(p,li,dd) a:not(.btn,[class],nav a):hover{color:#fff;text-decoration-color:#fff}
+
+/* Textos largos */
+.nv .prose{font-size:1.06rem;line-height:1.7}
+.nv .prose h1{font-size:clamp(2.6rem,6vw,5rem)}
+.nv .prose h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.05}
+.nv .prose iframe{border-radius:0}
+.nv .prose blockquote{border:0;margin:1.6em 0;padding:0;color:var(--hueso);font-style:normal;font-size:clamp(1.4rem,2.2vw,1.9rem);font-weight:600;line-height:1.25;letter-spacing:-.012em}
+.nv .prose blockquote p{margin:0}
+.nv .img-grid img{border:0;border-radius:0;box-shadow:none}
+.nv .contact-band{border-color:var(--line)}
+
+/* En la primera pantalla de la portada, el botón de WhatsApp espera a que se empiece a bajar */
+.nv:has(.ph-hero):has(.site-header:not(.is-scrolled)) .wa-fab{visibility:hidden}
+
+/* Páginas de un solo mensaje (404, gracias) */
+.nv .suelta{min-height:78svh;display:flex;align-items:flex-end;padding-top:calc(var(--header-h) + 40px)}
+.nv .suelta h1{font-size:clamp(3.4rem,11vw,10.5rem);margin:0 0 .2em}
+.nv .suelta .container > p{font-size:1.15rem;margin-bottom:24px}

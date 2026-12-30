@@ -25,7 +25,7 @@ const courseSchema = {
 };
 ---
 <Base
-  title="Curso online de bachata dominicana · Próximamente con La Negra"
+  title="Curso online de bachata dominicana con Evelyn La Negra"
   description="Curso online de bachata tradicional (la dominicana) con Evelyn «La Negra», en preparación. Déjame tu email y te aviso en cuanto abra: pisada, musicalidad y sabor desde la raíz."
   transparentHeader={true}
 >
@@ -99,13 +99,12 @@ const courseSchema = {
 </Base>
 
 <style>
-  .courses{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0 8px}
-  .course{background:#0f0f10;border:1px solid var(--line);border-radius:12px;padding:26px}
-  .course h3{color:#fff;font-weight:700;margin:0 0 .3em}
-  .course p{margin:0}
-  .feats{padding-left:1.2em;line-height:1.7;color:var(--text)}
-  .feats li{margin-bottom:.5em}
-  .feats strong{color:#fff}
-  .feats a{color:var(--acc)}
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 8px}
+  .course{background:#151516;padding:26px 24px}
+  .course h3{margin:0 0 .3em}
+  .course p{margin:0;color:var(--gris)}
+  .feats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);line-height:1.6;color:var(--text)}
+  .feats li{padding:16px 0;border-bottom:1px solid var(--line)}
+  .feats strong{color:var(--hueso)}
   @media (max-width:600px){.courses{grid-template-columns:1fr}}
 </style>

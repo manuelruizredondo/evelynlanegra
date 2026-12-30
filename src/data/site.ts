@@ -15,6 +15,8 @@ export const site = {
     pais: "España",
     email: "info@lanegrasalsa.com",
   },
+  // Google Analytics 4: pega aquí el ID de medición ("G-XXXXXXXXXX"). Vacío = sin medición ni aviso de cookies.
+  ga4: "",
   instagram: "https://www.instagram.com/evelynlanegrasalsa/",
   spotify: "https://open.spotify.com/user/1165580333",
   festival: "https://www.campeonatopasoslibres.com/",

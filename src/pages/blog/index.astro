@@ -43,18 +43,15 @@ const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long"
 </Base>
 
 <style>
-  .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
-  .postcard{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);
-    border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}
-  .postcard:hover{transform:translateY(-4px);border-color:var(--acc);text-decoration:none}
-  .postcard__img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px}
+  .postcard{display:flex;flex-direction:column;background:#151516;color:var(--hueso);transition:background .25s}
+  .postcard:hover{background:#1f1f21;text-decoration:none}
+  .postcard__img{width:100%;aspect-ratio:4/5;object-fit:cover}
   .postcard__body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
-  .postcard__date{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
-  .postcard__title{font-family:var(--serif);font-style:italic;font-weight:500;color:#fff;
-    font-size:1.4rem;line-height:1.2;margin:10px 0 12px}
-  .postcard__desc{color:#fff;font-size:.95rem;line-height:1.55;margin:0 0 18px;flex:1}
-  .postcard__link{color:#fff;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
-  .postcard:hover .postcard__link{color:var(--acc)}
-  .postcard__link .arrow{transition:transform .2s}
-  .postcard:hover .arrow{transform:translateX(4px);display:inline-block}
+  .postcard__date{font-size:.92rem;color:var(--gris)}
+  .postcard__title{font-size:clamp(1.8rem,2.5vw,2.3rem);line-height:1.02;letter-spacing:-.01em;margin:14px 0 14px}
+  .postcard__desc{color:var(--text);line-height:1.5;margin:0 0 22px;flex:1}
+  .postcard__link{font-weight:600}
+  .postcard__link .arrow{display:inline-block;color:var(--rojo);transition:transform .2s}
+  .postcard:hover .arrow{transform:translateX(5px)}
 </style>

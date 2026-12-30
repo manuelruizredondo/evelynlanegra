@@ -87,50 +87,27 @@ const disciplinas = ["Bachata", "Salsa", "Ball room"];
 </section>
 
 <style>
-  /* Franja a todo el ancho: el texto explica a la izquierda,
-     el formulario ocupa el resto a la derecha */
-  .wait{display:grid;grid-template-columns:minmax(250px,340px) 1fr;
-    gap:clamp(28px,4vw,60px);align-items:start}
-  /* Encajado dentro de otra rejilla: pierde franja, contenedor y sus dos columnas.
-     Va después de .wait a propósito: si no, esa regla lo dejaba en 340px. */
-  .wait-sec--solo{padding:0}
-  .wait--solo{display:block;max-width:none;padding:0;margin:0}
-  .wait__txt{position:sticky;top:calc(var(--header-h) + 24px)}
-  .wait__title{color:#fff;margin:0 0 .4em}
+  .wait{display:grid;grid-template-columns:calc(36vw - 40px) 1fr;gap:34px 40px;align-items:start}
+  /* Encajado dentro de otra rejilla: pierde franja, contenedor y columnas */
+  .wait-sec.wait-sec--solo{padding:0}
+  .wait-sec .wait--solo{display:block;padding:0}
+  .wait__title{margin:0 0 .4em}
   .wait__note{color:var(--text);margin:0 0 18px}
-  .wait__form{display:grid;gap:16px;border:1px solid var(--line);border-radius:18px;
-    background:var(--bg2);padding:clamp(24px,3vw,38px)}
-  /* Con más sitio caben más campos por línea; si no, bajan solos */
-  .wait__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-  .wait__field{display:flex;flex-direction:column;gap:6px;font-weight:700;color:#fff;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.05em}
-  .wait__hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-style:normal}
-  .wait__field input,.wait__field textarea{font:inherit;font-weight:400;text-transform:none;letter-spacing:0;
-    padding:13px 16px;border:1px solid var(--line);border-radius:10px;width:100%;
-    background:var(--bg);color:#fff}
-  .wait__field input:focus,.wait__field textarea:focus{outline:none;border-color:var(--acc)}
-  .wait__field input::placeholder,.wait__field textarea::placeholder{color:var(--muted)}
-  .wait__help{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.78rem}
+  .wait__form{display:grid;gap:18px;background:#1d1d1f;padding:clamp(20px,2.6vw,38px)}
+  .wait__row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;align-items:start}
+  .wait__field{display:flex;flex-direction:column;gap:8px}
+  .wait__hint{font-weight:400;color:var(--gris);font-style:normal}
+  .wait__form :is(input:not([type=checkbox]),textarea){background:#0a0a0a!important}
+  .wait__help{font-weight:400;color:var(--gris);font-size:.85rem}
   .wait__fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
-  .wait__fieldset legend{padding:0;font-weight:700;color:#fff;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+  .wait__fieldset legend{padding:0;margin-bottom:8px}
   .wait__checks{display:flex;flex-wrap:wrap;gap:10px}
-  .wait__check{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);
-    border-radius:999px;background:var(--bg);color:var(--text);font-size:.9rem;cursor:pointer}
-  .wait__check input{width:auto;accent-color:var(--acc);margin:0}
-  .wait__check:has(input:checked){border-color:var(--acc);color:#fff}
-  .wait__otras{font:inherit;padding:13px 16px;border:1px solid var(--line);border-radius:10px;width:100%;
-    background:var(--bg);color:#fff}
-  .wait__otras:focus{outline:none;border-color:var(--acc)}
-  .wait__otras::placeholder{color:var(--muted)}
-  .wait__consent{display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--text)}
-  .wait__consent input{width:auto;margin-top:2px;accent-color:var(--acc)}
-  .wait__consent a{color:var(--acc)}
-  .wait__form button{justify-self:start;border:0}
-  .wait__promise{margin:0;color:var(--muted);font-size:.82rem}
-  @media (max-width:900px){
-    .wait{grid-template-columns:1fr;gap:26px}
-    .wait__txt{position:static}
-    .wait__row{grid-template-columns:1fr}
-  }
+  .wait__form label.wait__check{display:flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #6d6d72;border-radius:99px;font-weight:400;cursor:pointer}
+  .wait__check input{margin:0!important}
+  .wait__check:has(input:checked){border-color:var(--rojo)}
+  .wait__form label.wait__consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;color:var(--gris)}
+  .wait__consent a{color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px}
+  .wait__form button{justify-self:start}
+  .wait__promise{margin:0;color:var(--gris);font-size:.92rem}
+  @media (max-width:899px){.wait{grid-template-columns:1fr}.wait__row{grid-template-columns:1fr}}
 </style>

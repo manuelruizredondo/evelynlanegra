@@ -41,6 +41,12 @@
   --muted:#c9c9cc;
   --line:rgba(255,255,255,.1);
   --link:#ce0306;
+  --hueso:#eceae4;        /* texto principal del diseño nuevo */
+  --gris:#a3a3a8;
+  --rojo:#e4100f;         /* titulares y acentos grandes */
+  --rojo-boton:#cf0a0a;   /* fondos con texto blanco */
+  --acc-t:#ff5148;        /* rojo para texto pequeño: se lee bien sobre negro */
+  --borde:clamp(20px,3.4vw,48px); /* margen lateral de la página */
   --white:#ffffff;
   --black:#000000;
   --maxw:1200px;

@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { site } from "../data/site";
+import { vigente } from "../data/vigencia";
 
 const lugar = "Keeper";
 const direccion = "Passeig Joan Carles I, s/n · Ibiza";
@@ -40,7 +41,7 @@ const schema = {
 };
 ---
 <Base
-  title="Keeper Opening en Ibiza · 20 de septiembre con La Negra a los platos"
+  title="Keeper Opening en Ibiza · 20 de septiembre de 2026"
   description="Social de salsa y bachata en Keeper (Ibiza) con Evelyn «La Negra» y LissJ. Domingo 20 de septiembre desde las 20:30 h. 10 € con consumición antes de las 21:30."
   hasAlternates={false}
 >
@@ -82,30 +83,23 @@ const schema = {
       </div>
     </div>
   </article>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {vigente("2026-09-20") && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 </Base>
 
 <style>
-  .evt{padding:calc(var(--header-h) + 40px) 0 90px}
-  .evt__col{max-width:var(--read);margin-inline:auto}
-  .evt__kicker{color:var(--acc);font-size:.75rem;font-weight:700;text-transform:uppercase;
-    letter-spacing:.08em;margin:22px 0 8px}
-  .evt__title{font-family:var(--serif);font-style:italic;font-weight:500;color:#fff;
-    font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:0 0 18px;text-transform:none}
-  .evt__lead{color:var(--text);font-size:1.05rem;line-height:1.6;margin:0 0 34px;max-width:56ch}
-  .evt__facts{margin:0;border-top:1px solid var(--line)}
-  .evt__fact{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 2px;
-    border-bottom:1px solid var(--line)}
-  .evt__fact dt{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-  .evt__fact dd{margin:0;color:#fff;line-height:1.5}
-  .evt__fact dd a{color:#fff;text-decoration:none}
-  .evt__fact dd a:hover{color:var(--acc)}
-  .evt__extra{color:var(--muted);font-size:.9rem}
-  .evt__cta{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 0}
-  .evt__cartel{margin:40px 0 0}
-  .evt__cartel img{width:100%;max-width:420px;height:auto;display:block;margin-inline:auto;
-    border-radius:14px;border:1px solid var(--line)}
-  .evt__nota{margin:30px 0 0;color:var(--muted);font-size:.9rem}
-  .evt__nota a{color:var(--acc)}
+  .evt{padding:calc(var(--header-h) + 40px) 0 100px}
+  .evt__kicker{color:var(--gris);margin:44px 0 14px}
+  .evt__title{font-size:clamp(3.1rem,8.8vw,8.6rem);max-width:11em;margin:0 0 26px}
+  .evt__lead{color:var(--text);font-size:1.15rem;line-height:1.5;margin:0 0 44px;max-width:50ch}
+  .evt__facts,.evt__cta,.evt__cartel,.evt__nota{margin-left:var(--lat);max-width:var(--read)}
+  .evt__facts{margin-block:0;border-top:1px solid var(--line)}
+  .evt__fact{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .evt__fact dt{color:var(--gris)}
+  .evt__fact dd{margin:0;color:var(--hueso);line-height:1.5}
+  .evt__extra{color:var(--gris);font-size:.95rem}
+  .evt__cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .evt__cartel{margin-block:50px 0}
+  .evt__cartel img{display:block;width:100%;max-width:520px;height:auto}
+  .evt__nota{margin-block:30px 0;color:var(--gris)}
   @media (max-width:600px){.evt__fact{grid-template-columns:1fr;gap:4px}}
 </style>

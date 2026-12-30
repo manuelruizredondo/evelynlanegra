@@ -4,6 +4,7 @@ import PageIntro from "../components/PageIntro.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Faq from "../components/Faq.astro";
 import { site } from "../data/site";
+import { master } from "../data/master";
 const wa = "https://api.whatsapp.com/send?phone=34659090696&text=Hola%20Evelyn,%20quiero%20info%20de%20la%20formacion%20de%20Bachata%20Tradicional";
 
 const clases = [
@@ -15,7 +16,8 @@ const clases = [
 ];
 
 const faqs = [
-  { q: "¿Cuándo empieza la formación?", a: "El curso arranca el jueves 7 de enero de 2027. Son 5 semanas, con dos horas semanales continuas por Zoom." },
+  { q: "¿Cuándo empieza la formación?", a: "El curso arranca el jueves 7 de enero de 2027. Son 5 sesiones de dos horas, una por semana, por Zoom: los jueves de 12:00 a 14:00 (hora de España), con un segundo turno de 15:00 a 17:00 según demanda." },
+  { q: "¿Cuánto cuesta el máster?", a: "600&nbsp;€. Incluye las 10 horas de clase en directo, las correcciones individuales, el dossier de 50 páginas y el Certificado de Capacitación si apruebas las evaluaciones. Las parejas con la misma economía familiar tienen 100&nbsp;€ de descuento por persona." },
   { q: "¿Cómo puedo reservar mi plaza?", a: "Con una reserva en firme: una paga y señal de 100&nbsp;€ no reembolsables. Las plazas son muy limitadas y solo trabajo con reservas en firme. El resto puedes abonarlo en 2 o 3 cuotas, siendo la última antes del 1 de enero de 2027." },
   { q: "¿Por qué esta formación se distingue de otras?", a: "Por las correcciones individuales. Terminadas las 10 horas de clase en directo, presentas tres tareas y cada una se corrige de forma individualizada sobre el material del curso. Y por el dossier: 50 páginas de contenido teórico y práctico —historia, musicalidad, manual de pasos para enseñar— incluidas sin coste adicional." },
   { q: "¿De dónde sale el contenido del dossier?", a: "De treinta años de oficio. Evelyn Viana es periodista investigadora y lleva tres décadas en el sector: el material no es producto de la IA, sino de fuentes contrastadas y acumuladas a lo largo de todos esos años dedicados a la enseñanza de la bachata tradicional." },
@@ -30,7 +32,7 @@ const testimonios = [
 ];
 ---
 <Base
-  title="Profesores de bachata tradicional: formación para profesionales"
+  title="Máster de bachata tradicional para profesores de baile"
   description="Formación en la enseñanza de la bachata tradicional (dominicana) para bailarines profesionales y profesores de danza. Metodología propia, correcciones individuales, material original y diploma, con Evelyn «La Negra»."
   transparentHeader={true}
 >
@@ -69,10 +71,16 @@ const testimonios = [
         ))}
       </ol>
 
-      <h3>Horario</h3>
+      <h3>Fechas, horario y precio</h3>
       <p><strong>La próxima edición empieza el jueves 7 de enero de 2027.</strong>
-        5 semanas: dos horas semanales continuas. Mañanas o mediodías a escoger entre miércoles,
-        jueves o domingos (según demanda). Podrían abrirse otros horarios según demanda.</p>
+        Son 5 sesiones de dos horas seguidas, una por semana.</p>
+      <dl class="ficha">
+        <div><dt>Fechas</dt><dd><ul>{master.fechas.es.map((f) => <li>{f}</li>)}</ul></dd></div>
+        <div><dt>Horario</dt><dd>De 12:00 a 14:00 (hora de España)<br />Segundo turno, según demanda: de 15:00 a 17:00</dd></div>
+        <div><dt>Precio</dt><dd><strong>{master.precio}&nbsp;€</strong><br />Parejas con la misma economía familiar: 100&nbsp;€ menos por persona</dd></div>
+        <div><dt>Reserva</dt><dd>Paga y señal de 100&nbsp;€, no reembolsable. El resto, en 2 o 3 cuotas</dd></div>
+      </dl>
+      <p class="ficha__cta"><a class="btn btn--red btn--lg" href={wa} target="_blank" rel="noopener">Reservar plaza por WhatsApp</a></p>
 
       <h3>Cómo enseño</h3>
       <p>Un consejo que doy siempre a los profesores: <strong>no puedes darlo todo tan técnico</strong>.
@@ -99,10 +107,10 @@ const testimonios = [
     </div>
   </section>
 
-  <section class="section" style="background:#0f0f10;color:#fff">
-    <div class="container readcol">
-      <h2 style="color:#fff">Testimonios</h2>
-      <p style="opacity:.8">Lee lo que dicen de mí</p>
+  <section class="section voces">
+    <div class="container">
+      <h2>Testimonios</h2>
+      <p class="voces__sub">Lee lo que dicen de mí</p>
     </div>
     <div class="tswiper" data-tswiper>
       <div class="tswiper__track">
@@ -135,59 +143,49 @@ const testimonios = [
   hasCourseInstance: {
     "@type": "CourseInstance",
     courseMode: "Online",
-    startDate: "2027-01-07",
+    startDate: master.inicio,
+    endDate: master.fin,
     courseWorkload: "PT10H",
     location: { "@type": "VirtualLocation", url: "https://zoom.us" },
     instructor: { "@type": "Person", name: "Evelyn La Negra", alternateName: ["Evelyn Viana Lovera", "La Negra"], url: new URL("/evelyn-la-negra/", Astro.site).href },
   },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5",
-    reviewCount: String(testimonios.length),
-    bestRating: "5",
-  },
-  review: testimonios.map((t) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: t.name },
-    reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-    reviewBody: t.text,
-  })),
+  offers: { "@type": "Offer", price: String(master.precio), priceCurrency: "EUR", category: "Paid", url: new URL("/profesora-bachata-dominicana/", Astro.site).href },
 })} />
 
 <style>
+  .readcol h2{margin:0 0 .5em}
+  .readcol h3{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1;margin:2em 0 .6em}
+  .ficha__cta{margin:0 0 44px}
+  .ficha{margin:18px 0 28px;border-top:1px solid var(--line)}
+  .ficha > div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .ficha dt{color:var(--gris)}
+  .ficha dd{margin:0;color:var(--hueso);line-height:1.6}
+  .ficha ul{list-style:none;margin:0;padding:0}
   .syllabus{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
-  .syllabus__item{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:26px 4px;
-    border-bottom:1px solid var(--line);align-items:start;transition:background .2s}
-  .syllabus__item:hover{background:rgba(255,255,255,.02)}
-  .syllabus__num{font-family:var(--serif);font-style:italic;font-weight:500;font-size:2.6rem;
-    line-height:.9;color:var(--acc);min-width:1.4em}
-  .syllabus__head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:7px}
-  .syllabus__head h4{margin:0;font-size:1.3rem;color:#fff;font-weight:700}
-  .syllabus__meta{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--muted);border:1px solid var(--line);padding:4px 11px;border-radius:999px;white-space:nowrap}
+  .syllabus__item{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .syllabus__num{font-weight:900;font-stretch:75%;font-size:3.4rem;line-height:.82;color:var(--rojo);min-width:1.1em}
+  .syllabus__head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+  .syllabus__head h4{margin:0;font-size:1.3rem;color:var(--hueso);font-weight:700}
+  .syllabus__meta{font-size:.85rem;color:var(--hueso);background:#29292c;padding:4px 12px;border-radius:99px;white-space:nowrap}
   .syllabus__body p{margin:0;color:var(--text);max-width:62ch;line-height:1.55}
   @media (max-width:600px){
-    .syllabus__item{grid-template-columns:1fr;gap:6px;padding:22px 4px}
-    .syllabus__num{font-size:1.9rem}
+    .ficha > div{grid-template-columns:1fr;gap:4px}
+    .syllabus__item{grid-template-columns:1fr;gap:14px}
   }
-  /* Swiper de testimonios (scroll-snap nativo + autoavance lento) */
+  /* Testimonios: franja clara, como en la portada (scroll-snap nativo + autoavance lento) */
+  .voces{background:var(--hueso);color:#0a0a0a}
+  .voces h2{color:#0a0a0a;margin:0}
+  .voces__sub{color:#55555a;margin:10px 0 0}
   .tswiper{margin-top:38px;overflow:hidden}
-  .tswiper__track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;
-    padding:6px clamp(20px,8vw,140px);scroll-padding-inline:clamp(20px,8vw,140px);
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+  .tswiper__track{display:flex;gap:clamp(30px,5vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--borde);scroll-padding-inline:var(--borde);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .tswiper__track::-webkit-scrollbar{display:none}
-  .tcard{margin:0;flex:0 0 clamp(300px,72vw,640px);scroll-snap-align:center;
-    display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;text-align:left;
-    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:30px 34px}
-  .tcard__img{width:116px;height:116px;border-radius:50%;object-fit:cover;flex-shrink:0}
-  .tcard__body{min-width:0}
-  .tcard blockquote{margin:0 0 14px;font-style:italic;color:#c9c9cc;font-size:1.02rem;line-height:1.5}
-  .tcard figcaption{color:var(--acc);font-size:.9rem;font-weight:700}
-  .tcard figcaption span{color:#c9c9cc;font-weight:400}
-  @media (max-width:600px){
-    .tcard{grid-template-columns:1fr;gap:16px;text-align:center;padding:26px 22px}
-    .tcard__img{margin:0 auto}
-  }
+  .tcard{margin:0;flex:0 0 min(80vw,560px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+  .tcard__img{width:64px;height:64px;border-radius:50%;object-fit:cover;order:2}
+  .tcard__body{display:contents}
+  .tcard blockquote{margin:0;font-size:clamp(1.25rem,1.9vw,1.65rem);line-height:1.25;font-weight:700;letter-spacing:-.012em}
+  .tcard figcaption{order:3;margin-top:-12px;color:#55555a}
+  .tcard figcaption strong{color:#0a0a0a}
 </style>
 
 <script>

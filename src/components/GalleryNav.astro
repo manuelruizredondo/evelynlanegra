@@ -5,8 +5,8 @@ const eyebrow = getLocale(Astro.url) === "it" ? "Galleria Keeper" : "Galería Ke
 const { heading, intro, buttons = [], back } = Astro.props;
 ---
 <section class="gallery-hero">
-  <div class="container text-center">
-    <p class="eyebrow" style="color:var(--red-bright)">{eyebrow}</p>
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
     <h1>{heading}</h1>
     {intro && <p class="gallery-hero__intro">{intro}</p>}
   </div>
@@ -16,20 +16,25 @@ const { heading, intro, buttons = [], back } = Astro.props;
   <div class="container">
     <div class="btn-grid">
       {buttons.map((b) => (
-        <a class="btn btn--red btn--lg" href={b.href}
+        <a class="gal" href={b.href}
           {...(b.external ? { target: "_blank", rel: "noopener" } : {})}>{b.label}</a>
       ))}
     </div>
     {back && (
-      <p class="text-center" style="margin-top:34px">
-        <a class="btn" href={back.href}>{back.label}</a>
+      <p style="margin-top:40px">
+        <a class="btn btn--ghost" href={back.href}>{back.label}</a>
       </p>
     )}
   </div>
 </section>
 
 <style>
-  .gallery-hero{background:#0f0f10;color:#fff;padding:90px 0 50px}
-  .gallery-hero h1{color:#fff;font-size:2.6rem}
-  .gallery-hero__intro{max-width:620px;margin:10px auto 0;opacity:.85}
+  .gallery-hero{padding:calc(var(--header-h) + 90px) 0 0}
+  .gallery-hero h1{font-size:clamp(3.1rem,8.8vw,8.6rem);margin:0}
+  .gallery-hero__intro{color:var(--text);font-size:1.15rem;margin:26px 0 0;max-width:50ch}
+  .btn-grid{display:block;border-top:1px solid var(--line)}
+  .gal{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--hueso);
+    font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(1.7rem,3.6vw,3.4rem);line-height:1.05;transition:color .2s}
+  .gal::after{content:"→";color:var(--rojo);font-weight:500;font-stretch:100%;font-size:.7em}
+  .gal:hover{color:var(--rojo);text-decoration:none}
 </style>

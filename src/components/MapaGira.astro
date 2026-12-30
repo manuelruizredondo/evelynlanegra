@@ -1,0 +1,350 @@
+---
+// Mapa interactivo de la gira, dibujado con puntos (sin Google Maps ni servicios externos).
+// Fechas y coordenadas: src/data/gira.ts · contornos: public/media/mapa-gira.json (scripts/gen-mapa.py)
+import { giraPorMeses } from "../data/gira";
+import { getLocale } from "../i18n";
+
+const locale = getLocale(Astro.url);
+const meses = giraPorMeses(locale);
+const fechas = meses.flatMap((m) => m.fechas);
+const t = {
+  es: {
+    titulo: "La gira en el mapa", grupo: "Ver las fechas de un mes", todas: "Todas", acercar: "Acercar", alejar: "Alejar", todo: "Ver todo",
+    antes: "Fecha anterior", despues: "Fecha siguiente",
+    js: { fechas: "fechas", ayuda: "Toca una ciudad, elige un mes o recorre la gira con las flechas.", ayudaMes: "Toca una ciudad o recorre el mes con las flechas.",
+      tambien: "También el ", coma: ", el ", y: " y el ", de: "de", zona: "fechas en esta zona: acercar", ver: "ver fecha" },
+  },
+  it: {
+    titulo: "Il tour sulla mappa", grupo: "Vedi le date di un mese", todas: "Tutte", acercar: "Ingrandisci", alejar: "Riduci", todo: "Vedi tutto",
+    antes: "Data precedente", despues: "Data successiva",
+    js: { fechas: "date", ayuda: "Tocca una città, scegli un mese o percorri il tour con le frecce.", ayudaMes: "Tocca una città o percorri il mese con le frecce.",
+      tambien: "Anche: ", coma: ", ", y: " e ", de: "di", zona: "date in questa zona: ingrandisci", ver: "vedi la data" },
+  },
+}[locale];
+---
+<div class="mapa" data-mapa data-t={JSON.stringify(t.js)}>
+  <h3 class="mapa__t">{t.titulo}</h3>
+  <div class="mapa__meses" role="group" aria-label={t.grupo}>
+    <button type="button" data-mes="-1" aria-pressed="true">{t.todas}</button>
+    {meses.map((m, i) => <button type="button" data-mes={i} aria-pressed="false">{m.mes}</button>)}
+  </div>
+  <div class="mapa__caja">
+    <div class="mapa__vista" data-vista>
+      <canvas data-lienzo aria-hidden="true"></canvas>
+      <div data-pines></div>
+      <div class="mapa__zoom">
+        <button type="button" data-zoom="1.8" aria-label={t.acercar}>+</button>
+        <button type="button" data-zoom="0.555" aria-label={t.alejar}>−</button>
+        <button type="button" data-todo>{t.todo}</button>
+      </div>
+    </div>
+    <div class="mapa__ficha">
+      <div aria-live="polite" data-ficha></div>
+      <div class="mapa__pasos">
+        <button type="button" data-paso="-1" aria-label={t.antes}>←</button>
+        <button type="button" data-paso="1" aria-label={t.despues}>→</button>
+        <span data-cuenta></span>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-fechas set:html={JSON.stringify(fechas).replace(/</g, "\\u003c")} />
+</div>
+
+<script>
+  type Fecha = { mes: number; ciudad: string; pais: string; cuando: string; evento: string; lat: number; lon: number };
+  type Lugar = { x: number; y: number; ciudad: string; ids: number[]; el: HTMLButtonElement; ancho: number };
+  type Vista = [number, number, number]; // centro x, centro y, píxeles por grado
+
+  const raiz = document.querySelector<HTMLElement>("[data-mapa]")!;
+  const q = <T extends HTMLElement>(s: string) => raiz.querySelector<T>(s)!;
+  const T: Record<string, string> = JSON.parse(raiz.dataset.t!);
+  const vista = q("[data-vista]"), lienzo = q<HTMLCanvasElement>("[data-lienzo]"), cajaPines = q("[data-pines]");
+  const ficha = q("[data-ficha]"), cuenta = q("[data-cuenta]");
+  const ctx = lienzo.getContext("2d")!;
+  const rejilla = document.createElement("canvas"), rctx = rejilla.getContext("2d", { willReadFrequently: true })!;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fechas: Fecha[] = JSON.parse(raiz.querySelector("[data-fechas]")!.textContent!);
+  const meses = [...raiz.querySelectorAll<HTMLButtonElement>("[data-mes]")];
+  const CELDA = 6, MIN = 1.1, MAX = 110;
+  const limita = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
+  const merc = (lat: number) => (-Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
+
+  // Un pin por lugar, aunque tenga varias fechas
+  const lugares: Lugar[] = [];
+  fechas.forEach((f, i) => {
+    const y = merc(f.lat), ya = lugares.find((l) => l.x === f.lon && l.y === y);
+    if (ya) { ya.ids.push(i); return; }
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "pin";
+    el.innerHTML = '<i></i><span></span>';
+    cajaPines.append(el);
+    lugares.push({ x: f.lon, y, ciudad: f.ciudad, ids: [i], el, ancho: 0 });
+  });
+  const lugarDe = (i: number) => lugares.find((l) => l.ids.includes(i))!;
+
+  let mes = -1, actual: number | null = null, W = 0, H = 0, fx = 0, fy = 0;
+  let v: Vista = [20, 0, 3], tierra: Path2D | null = null, gira: Path2D | null = null, vuelo = 0, pedido = 0;
+  let grupos = new Map<HTMLElement, Lugar[]>();
+  const enMes = () => fechas.map((_, i) => i).filter((i) => mes < 0 || fechas[i].mes === mes);
+  const visibles = () => lugares.filter((l) => l.ids.some((i) => mes < 0 || fechas[i].mes === mes));
+  const aPantalla = (x: number, y: number) => [(x - v[0]) * v[2] + fx, (y - v[1]) * v[2] + fy];
+
+  const dibujar = () => {
+    pedido = 0;
+    ctx.clearRect(0, 0, W, H);
+    // ——— tierra: se pinta en pequeño (un píxel por punto) y cada píxel lleno es un punto ———
+    if (tierra && gira) {
+      const c = rejilla.width, r = rejilla.height, k = v[2] / CELDA;
+      const leer = (p: Path2D) => {
+        rctx.setTransform(1, 0, 0, 1, 0, 0); rctx.clearRect(0, 0, c, r);
+        rctx.setTransform(k, 0, 0, k, fx / CELDA - v[0] * k, fy / CELDA - v[1] * k);
+        rctx.fill(p, "evenodd");
+        return rctx.getImageData(0, 0, c, r).data;
+      };
+      const a = leer(tierra), b = leer(gira);
+      for (const [color, prueba] of [["#3d3d41", (i: number) => a[i] > 105 && b[i] <= 105], ["#8d8d92", (i: number) => b[i] > 105]] as const) {
+        ctx.fillStyle = color; ctx.beginPath();
+        for (let y = 0, i = 3; y < r; y++) for (let x = 0; x < c; x++, i += 4) if (prueba(i)) {
+          const px = (x + 0.5) * CELDA, py = (y + 0.5) * CELDA;
+          ctx.moveTo(px + 1.7, py); ctx.arc(px, py, 1.7, 0, 6.2832);
+        }
+        ctx.fill();
+      }
+    }
+    // ——— recorrido del mes elegido, en orden de fechas ———
+    if (mes >= 0) {
+      ctx.strokeStyle = "rgba(228,16,15,.75)"; ctx.lineWidth = 1.5; ctx.setLineDash([2, 6]); ctx.lineCap = "round"; ctx.beginPath();
+      enMes().forEach((i, n) => { const l = lugarDe(i), [x, y] = aPantalla(l.x, l.y); n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    // ——— pines: los que se pisarían se juntan en un círculo con el número de fechas ———
+    const sel = actual === null ? null : lugarDe(actual);
+    const orden = visibles().sort((a, b) => Number(b === sel) - Number(a === sel));
+    const juntos: { l: Lugar; x: number; y: number; m: Lugar[] }[] = [];
+    for (const l of orden) {
+      const [x, y] = aPantalla(l.x, l.y);
+      const g = juntos.find((o) => o.l !== sel && Math.hypot(o.x - x, o.y - y) < 32);
+      if (g) g.m.push(l); else juntos.push({ l, x, y, m: [l] });
+    }
+    grupos = new Map(juntos.map((g) => [g.l.el, g.m]));
+    const ocupado = juntos.map((g) => ({ a: g.x - 13, b: g.x + 13, c: g.y - 10, d: g.y + 10, g }));
+    for (const l of lugares) l.el.hidden = !grupos.has(l.el);
+    for (const g of juntos) {
+      const el = g.l.el, varios = g.m.length > 1;
+      const n = g.m.reduce((t, l) => t + l.ids.filter((i) => mes < 0 || fechas[i].mes === mes).length, 0);
+      const fuera = g.x < -20 || g.y < -20 || g.x > W + 20 || g.y > H + 20;
+      el.style.transform = `translate(${g.x}px,${g.y}px)`;
+      el.style.visibility = fuera ? "hidden" : "";
+      el.classList.toggle("pin--grupo", varios);
+      el.classList.toggle("pin--sel", g.l === sel);
+      const texto = varios ? "" : g.l.ciudad, num = varios ? String(n) : "";
+      if (el.lastChild!.textContent !== texto) { el.lastChild!.textContent = texto; g.l.ancho = 0; }
+      if (el.firstChild!.textContent !== num) el.firstChild!.textContent = num;
+      const aria = varios ? `${n} ${T.zona}` : `${g.l.ciudad}, ${T.ver}`;
+      if (el.getAttribute("aria-label") !== aria) el.setAttribute("aria-label", aria);
+      if (varios) continue;
+      g.l.ancho ||= (el.lastChild as HTMLElement).offsetWidth;
+      const caja = { a: g.x + 12, b: g.x + 18 + g.l.ancho, c: g.y - 10, d: g.y + 10, g };
+      const choca = g.l !== sel && ocupado.some((o) => o.g !== g && caja.a < o.b && caja.b > o.a && caja.c < o.d && caja.d > o.c);
+      el.classList.toggle("pin--mudo", choca);
+      if (!choca) ocupado.push(caja);
+    }
+  };
+  const pedir = () => { pedido ||= requestAnimationFrame(dibujar); };
+  const poner = (n: Vista) => { v = [limita(n[0], -170, 175), limita(n[1], -75, 60), limita(n[2], MIN, MAX)]; pedir(); };
+
+  // ——— vuelo suave: se aleja lo justo y vuelve a acercarse (van Wijk y Nuij) ———
+  const volar = (fin: Vista) => {
+    cancelAnimationFrame(vuelo);
+    if (quieto) return poner(fin);
+    const [x0, y0, s0] = v, [x1, y1, s1] = fin, w0 = W / s0, w1 = W / s1, dx = x1 - x0, dy = y1 - y0;
+    const d = Math.hypot(dx, dy), rho = 1.4; let S: number, en: (s: number) => Vista;
+    if (d < 1e-4) { S = Math.log(w1 / w0) / rho; en = (s) => [x1, y1, W / (w0 * Math.exp(rho * s))]; }
+    else {
+      const b0 = (w1 * w1 - w0 * w0 + rho ** 4 * d * d) / (2 * w0 * rho * rho * d), b1 = (w1 * w1 - w0 * w0 - rho ** 4 * d * d) / (2 * w1 * rho * rho * d);
+      const r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1); S = (r1 - r0) / rho;
+      en = (s) => {
+        const u = (w0 / (rho * rho * d)) * (Math.cosh(r0) * Math.tanh(rho * s + r0) - Math.sinh(r0));
+        return [x0 + u * dx, y0 + u * dy, W / ((w0 * Math.cosh(r0)) / Math.cosh(rho * s + r0))];
+      };
+    }
+    const dura = limita(Math.abs(S) * 650, 450, 2000), ini = performance.now();
+    const paso = (t: number) => {
+      const p = limita((t - ini) / dura, 0, 1), e = p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2;
+      poner(p < 1 ? en(e * S) : fin); if (p < 1) vuelo = requestAnimationFrame(paso);
+    };
+    vuelo = requestAnimationFrame(paso);
+  };
+  const encuadre = (ls: Lugar[], tope = 45): Vista => {
+    const xs = ls.map((l) => l.x), ys = ls.map((l) => l.y);
+    const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
+    const s = Math.min((2 * Math.min(fx, W - fx) - 130) / Math.max(b - a, 0.01), (H - 130) / Math.max(d - c, 0.01), tope);
+    return [(a + b) / 2, (c + d) / 2, s];
+  };
+
+  const mostrar = () => {
+    const lista = enMes();
+    ficha.replaceChildren();
+    const p = (clase: string, texto: string) => { const e = document.createElement("p"); e.className = clase; e.textContent = texto; ficha.append(e); };
+    if (actual === null) {
+      p("mapa__ciudad", `${lista.length} ${T.fechas}`);
+      p("mapa__evento", mes < 0 ? T.ayuda : T.ayudaMes);
+      cuenta.textContent = "";
+    } else {
+      const f = fechas[actual];
+      p("mapa__cuando", f.cuando); p("mapa__ciudad", f.ciudad);
+      p("mapa__evento", f.pais ? `${f.evento}. ${f.pais}` : f.evento);
+      const otras = lugarDe(actual).ids.filter((i) => i !== actual);
+      if (otras.length) {
+        const caja = document.createElement("div"); caja.className = "mapa__otras"; caja.append(T.tambien);
+        otras.forEach((i, n) => {
+          const b = document.createElement("button"); b.type = "button"; b.textContent = fechas[i].cuando;
+          b.onclick = () => { if (mes >= 0 && fechas[i].mes !== mes) marcarMes(-1); elegir(i); };
+          caja.append(n ? (n === otras.length - 1 ? T.y : T.coma) : "", b);
+        });
+        ficha.append(caja);
+      }
+      cuenta.textContent = `${lista.indexOf(actual) + 1} ${T.de} ${lista.length}`;
+    }
+    pedir();
+  };
+  const marcarMes = (m: number) => { mes = m; meses.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.mes) === m))); };
+  const verTodo = () => { actual = null; mostrar(); volar(encuadre(visibles())); };
+  const elegir = (i: number) => {
+    actual = i; mostrar();
+    const l = lugarDe(i);
+    const cerca = Math.min(...lugares.filter((o) => o !== l).map((o) => Math.hypot(o.x - l.x, o.y - l.y)));
+    volar([l.x, l.y, limita(42 / cerca, 8, 80)]);
+  };
+
+  meses.forEach((b) => b.addEventListener("click", () => { marcarMes(Number(b.dataset.mes)); verTodo(); }));
+  raiz.querySelectorAll<HTMLElement>("[data-paso]").forEach((b) => b.addEventListener("click", () => {
+    const lista = enMes(), d = Number(b.dataset.paso), n = actual === null ? (d > 0 ? 0 : lista.length - 1) : (lista.indexOf(actual) + d + lista.length) % lista.length;
+    elegir(lista[n]);
+  }));
+  cajaPines.addEventListener("click", (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>(".pin"), g = el && grupos.get(el);
+    if (!g) return;
+    if (g.length > 1) { actual = null; mostrar(); volar(encuadre(g, 95)); }
+    else elegir(g[0].ids.find((i) => mes < 0 || fechas[i].mes === mes)!);
+  });
+
+  // ——— arrastrar, pellizcar y botones de zoom ———
+  const acercar = (k: number, x = fx, y = fy): Vista => {
+    const s = limita(v[2] * k, MIN, MAX), mx = (x - fx) / v[2] + v[0], my = (y - fy) / v[2] + v[1];
+    return [mx - (x - fx) / s, my - (y - fy) / s, s];
+  };
+  raiz.querySelectorAll<HTMLElement>("[data-zoom]").forEach((b) => b.addEventListener("click", () => volar(acercar(Number(b.dataset.zoom)))));
+  q("[data-todo]").addEventListener("click", () => { marcarMes(-1); verTodo(); });
+  const dedos = new Map<number, [number, number]>();
+  const punto = (e: PointerEvent): [number, number] => { const r = vista.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  vista.addEventListener("pointerdown", (e) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    cancelAnimationFrame(vuelo); dedos.set(e.pointerId, punto(e)); vista.setPointerCapture(e.pointerId);
+  });
+  vista.addEventListener("pointermove", (e) => {
+    const antes = dedos.get(e.pointerId); if (!antes) return;
+    const ahora = punto(e), otro = [...dedos].find(([id]) => id !== e.pointerId)?.[1];
+    if (otro) {
+      const d0 = Math.hypot(antes[0] - otro[0], antes[1] - otro[1]), d1 = Math.hypot(ahora[0] - otro[0], ahora[1] - otro[1]);
+      poner(acercar(d1 / (d0 || 1), (ahora[0] + otro[0]) / 2, (ahora[1] + otro[1]) / 2));
+    }
+    const k = otro ? 0.5 : 1;
+    poner([v[0] - ((ahora[0] - antes[0]) * k) / v[2], v[1] - ((ahora[1] - antes[1]) * k) / v[2], v[2]]);
+    dedos.set(e.pointerId, ahora);
+  });
+  for (const fin of ["pointerup", "pointercancel"] as const) vista.addEventListener(fin, (e) => dedos.delete(e.pointerId));
+  // La rueda sola sigue bajando la página; con Ctrl o Cmd (o pellizco en el trackpad) acerca el mapa
+  vista.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault(); cancelAnimationFrame(vuelo); poner(acercar(Math.exp(-limita(e.deltaY, -60, 60) * 0.012), ...punto(e)));
+  }, { passive: false });
+
+  const medir = () => {
+    const w = vista.clientWidth, h = vista.clientHeight; if (!w || (w === W && h === H)) return;
+    const primera = !W; W = w; H = h;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = W * dpr; lienzo.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rejilla.width = Math.ceil(W / CELDA); rejilla.height = Math.ceil(H / CELDA);
+    // en ordenador la ficha tapa la izquierda: el centro útil se corre a la derecha
+    fx = matchMedia("(min-width: 900px)").matches ? W / 2 + 130 : W / 2; fy = H / 2;
+    if (primera || actual === null) poner(encuadre(visibles())); else pedir();
+  };
+  new ResizeObserver(medir).observe(vista);
+  mostrar();
+
+  // Los contornos se piden cuando el mapa está cerca de verse
+  const ojo = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    ojo.disconnect();
+    try {
+      const datos = await (await fetch("/media/mapa-gira.json")).json();
+      const trazo = (anillos: number[][]) => {
+        const p = new Path2D();
+        for (const r of anillos) {
+          let x = 0, y = 0;
+          for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; i ? p.lineTo(x / 50, y / 50) : p.moveTo(x / 50, y / 50); }
+          p.closePath();
+        }
+        return p;
+      };
+      tierra = trazo(datos.tierra); gira = trazo(datos.gira); pedir();
+    } catch { /* sin contornos, los pines siguen funcionando */ }
+  }, { rootMargin: "800px" });
+  ojo.observe(raiz);
+</script>
+
+<style is:global>
+  .mapa{display:none}
+  .js .mapa{display:block;margin-top:clamp(60px,8vw,110px)}
+  .mapa .mapa__t{font-weight:900;font-stretch:75%;text-transform:uppercase;color:var(--hueso);margin:0;font-size:clamp(2.4rem,6vw,5.6rem);line-height:1;letter-spacing:-.02em}
+  .mapa button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .mapa button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .mapa__meses{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 20px}
+  .mapa__meses button{min-height:42px;padding:0 18px;border-radius:99px;background:#1d1d1f;font-size:.92rem;font-weight:600;transition:background .2s}
+  .mapa__meses button:hover{background:#333336}
+  .mapa__meses button[aria-pressed="true"]{background:#cf0a0a;color:#fff}
+  .mapa__caja{position:relative}
+  .mapa__vista{position:relative;height:clamp(480px,78vh,760px);overflow:hidden;background:#101011;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .mapa__vista:active{cursor:grabbing}
+  .mapa__vista canvas{position:absolute;inset:0;width:100%;height:100%}
+  .mapa__zoom{position:absolute;right:16px;top:16px;z-index:4;display:flex;gap:6px}
+  .mapa__zoom button{min-width:44px;height:44px;padding:0 14px;background:#1d1d1f;font-size:.92rem;font-weight:600}
+  .mapa__zoom button[data-zoom]{font-size:1.4rem;line-height:1}
+  .mapa__zoom button:hover{background:#333336}
+
+  .mapa .pin{position:absolute;left:0;top:0;width:0;height:0;padding:0;z-index:1}
+  .mapa .pin[hidden]{display:none}
+  .pin i{position:absolute;left:-16px;top:-16px;width:32px;height:32px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.86rem;color:#fff}
+  .pin i::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--rojo);z-index:-1;transition:inset .2s}
+  .pin:hover i::before{inset:7px}
+  .pin--grupo i::before{inset:0;background:#cf0a0a}
+  .pin--grupo:hover i::before{inset:-4px}
+  .pin span{position:absolute;left:12px;top:-10px;line-height:20px;padding:0 4px;white-space:nowrap;font-size:.84rem;font-weight:600;color:#fff;background:rgba(10,10,10,.72)}
+  .pin--grupo span{display:none}
+  .pin--mudo span{opacity:0;pointer-events:none}
+  .pin--mudo:hover span,.pin--mudo:focus-visible span{opacity:1}
+  .mapa .pin:hover,.mapa .pin:focus-visible{z-index:3}
+  .mapa .pin--sel{z-index:2}
+  .pin--sel i::before{inset:7px;box-shadow:0 0 0 4px #0a0a0a,0 0 0 6px #fff}
+  .pin--sel span{left:18px}
+
+  .mapa__ficha{position:absolute;left:16px;bottom:16px;z-index:5;width:310px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:#1a1a1c;padding:22px}
+  .mapa__ficha p{margin:0}
+  .mapa__cuando{color:#ff5148;font-weight:700}
+  .mapa__ciudad{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:2.7rem;line-height:1;letter-spacing:-.01em;margin:4px 0 10px!important;overflow-wrap:anywhere}
+  .mapa__evento,.mapa__otras{line-height:1.4}
+  .mapa__otras{color:var(--gris);font-size:.88rem;margin-top:12px}
+  .mapa .mapa__otras button{padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--hueso)}
+  .mapa__pasos{display:flex;align-items:center;gap:6px;color:var(--gris);font-size:.9rem;font-variant-numeric:tabular-nums}
+  .mapa__pasos button{width:46px;height:46px;background:#2f2f33;color:#fff;font-size:1.2rem}
+  .mapa__pasos button:hover{background:#cf0a0a}
+  .mapa__pasos span{margin-left:10px}
+  @media (max-width:899px){
+    .mapa__meses{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--borde));padding-inline:var(--borde)}
+    .mapa__meses button{flex:none}
+    .mapa__vista{height:min(58vh,460px);margin-inline:calc(-1*var(--borde))}
+    .mapa__zoom{top:auto;bottom:12px;right:12px}
+    .mapa__ficha{position:static;width:auto;margin-inline:calc(-1*var(--borde));padding:22px var(--borde);min-height:270px}
+  }
+</style>

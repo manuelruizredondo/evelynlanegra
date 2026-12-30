@@ -14,9 +14,9 @@ function routes(dir, base = "") {
   return out;
 }
 
-// Fuera del sitemap: 404 y las páginas internas (/interno/*)
+// Fuera del sitemap: 404, gracias y las páginas internas (/interno/*)
 const all = routes(DIST)
-  .filter((r) => !r.includes("/404") && !r.startsWith("/interno/"))
+  .filter((r) => !r.includes("/404") && !r.endsWith("/gracias/") && !r.startsWith("/interno/"))
   .sort();
 const set = new Set(all);
 const canonical = (r) => (r === "/it/" ? "/" : r.replace(/^\/it\//, "/"));

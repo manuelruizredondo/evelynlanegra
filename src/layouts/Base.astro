@@ -1,8 +1,10 @@
 ---
 import "../styles/global.css";
+import "../styles/tema.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
+import Medicion from "../components/Medicion.astro";
 import { site } from "../data/site";
 import { getLocale, altUrls, ui } from "../i18n";
 
@@ -16,6 +18,8 @@ const {
   hasAlternates = true, // false en páginas sin equivalente en el otro idioma
 } = Astro.props;
 const locale = getLocale(Astro.url);
+// Las herramientas internas (/interno) conservan su estilo para no alterar los carteles que exportan
+const interno = Astro.url.pathname.startsWith("/interno");
 const t = ui[locale];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -135,19 +139,20 @@ const schema = {
 
     <!-- Rendimiento: precarga de fuentes críticas y del hero (mejora LCP) -->
     <link rel="preload" href="/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
     )}
 
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body>
+  <body class={interno ? undefined : "nv"}>
     <Header hasAlternates={hasAlternates} transparent={transparentHeader} />
     <main>
       <slot />
     </main>
     <Footer />
     <WhatsAppFab />
+    {!interno && <Medicion />}
   </body>
 </html>

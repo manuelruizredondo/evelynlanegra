@@ -69,49 +69,34 @@ const home = localize("/", locale);
     <p>© {new Date().getFullYear()} {site.name}</p>
     <nav class="site-footer__legal" aria-label="Legal">
       {legal.map((l) => <a href={l.href}>{l.label}</a>)}
+      {site.ga4 && <button type="button" class="site-footer__cookies" data-cookies-abrir>{getLocale(Astro.url) === "it" ? "Configura i cookie" : "Configurar cookies"}</button>}
     </nav>
   </div>
 </footer>
 
 <style>
-  .site-footer{background:#0d0d0d;color:#c9c9cc;padding:60px 0 26px;border-top:1px solid rgba(255,255,255,.08)}
-  .site-footer__grid{
-    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:40px;align-items:start;
-  }
-  .site-footer__brand img{height:156px;width:auto;margin-bottom:20px}
-  .site-footer__brand p{margin:0 0 16px;font-size:.9rem;max-width:30ch;line-height:1.5}
-  .site-footer__social{display:flex;gap:16px}
-  .site-footer__social a{color:#fff;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-  .site-footer__social a:hover{color:var(--red-bright);text-decoration:none}
-
-  .site-footer__col h3{
-    color:#fff;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:0 0 16px;
-  }
+  .site-footer__cookies{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .site-footer{background:#0a0a0a;color:var(--hueso);padding:70px 0 26px;border-top:1px solid #2b2b2e}
+  .site-footer .container{max-width:none;padding-inline:var(--borde)}
+  .site-footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:40px;align-items:start}
+  .site-footer__brand img{height:140px;width:auto;margin-bottom:20px}
+  .site-footer__brand p{margin:0 0 16px;font-size:.95rem;max-width:30ch;line-height:1.5}
+  .site-footer__social{display:flex;gap:18px}
+  .site-footer a{color:var(--hueso);font-size:.95rem;overflow-wrap:anywhere}
+  .site-footer__grid > *{min-width:0}
+  .site-footer a:hover,.site-footer__cookies:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:5px}
+  .site-footer a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  .site-footer__social a,.site-footer__sites-links a{font-weight:600}
+  .site-footer__col h3{color:var(--hueso);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:1.35rem;line-height:1;margin:0 0 20px}
   .site-footer__col ul{list-style:none;margin:0;padding:0}
-  .site-footer__col li{margin-bottom:10px}
-  .site-footer__col a{color:#fff;font-size:.88rem}
-  .site-footer__col a:hover{color:var(--acc);text-decoration:none}
-
-  /* Franja de webs del proyecto */
-  .site-footer__sites{
-    display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;
-    margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);
-  }
-  .site-footer__sites-label{font-size:.7rem;font-weight:700;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--acc)}
+  .site-footer__col li{margin-bottom:12px}
+  .site-footer .site-footer__sites{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin-top:46px;padding-top:26px;border-top:1px solid #2b2b2e}
+  .site-footer__sites-label{color:var(--gris)}
   .site-footer__sites-links{display:flex;flex-wrap:wrap;gap:10px 26px}
-  .site-footer__sites-links a{color:#fff;font-size:.9rem;font-weight:600}
-  .site-footer__sites-links a:hover{color:var(--acc);text-decoration:none}
-
-  .site-footer__bar{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);
-    font-size:.78rem;color:#76767a;
-  }
+  .site-footer .site-footer__bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:26px;padding:22px calc(var(--borde) + 76px) 0 var(--borde);border-top:1px solid #2b2b2e;font-size:.88rem;color:var(--gris)}
   .site-footer__bar p{margin:0}
   .site-footer__legal{display:flex;gap:18px;flex-wrap:wrap}
-  .site-footer__legal a{color:#9a9a9e;font-size:.78rem}
-  .site-footer__legal a:hover{color:var(--acc);text-decoration:none}
+  .site-footer .site-footer__legal a{color:var(--gris);font-size:.88rem}
 
   @media (max-width:900px){
     .site-footer__grid{grid-template-columns:1fr 1fr;gap:32px 28px}
@@ -119,6 +104,6 @@ const home = localize("/", locale);
   }
   @media (max-width:520px){
     .site-footer__grid{grid-template-columns:1fr 1fr}
-    .site-footer__bar{justify-content:center;text-align:center}
+    .site-footer .site-footer__bar{justify-content:flex-start}
   }
 </style>

@@ -246,47 +246,28 @@ const schema = {
 </Base>
 
 <style>
-  .pilar__head{padding:calc(var(--header-h) + 46px) 0 10px}
-  /* Columna de lectura centrada; el texto queda alineado a la izquierda */
-  .pilar__col{max-width:var(--read);margin-inline:auto}
-  .pilar__kicker{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--acc);margin:22px 0 14px}
-  .pilar__head h1{max-width:20ch}
-  .pilar__lead{color:var(--text);font-size:1.15rem;line-height:1.6;max-width:60ch;margin:18px 0 0}
+  .pilar__head{padding:calc(var(--header-h) + 40px) 0 clamp(40px,5vw,70px)}
+  .pilar__kicker{color:var(--gris);margin:44px 0 14px}
+  .pilar__head h1{font-size:clamp(3rem,7.6vw,7.4rem);max-width:13em;margin:0}
+  .pilar__lead{color:var(--text);font-size:1.15rem;line-height:1.5;max-width:56ch;margin:28px 0 0}
+  .pilar__body{padding:0 0 30px;color:var(--text)}
+  .pilar__body :global(strong){color:var(--hueso)}
+  .pilar__body p.pilar__answer{color:var(--hueso);font-size:clamp(1.25rem,1.8vw,1.55rem);font-weight:500;line-height:1.4;letter-spacing:-.01em;margin-top:0}
+  .pilar__note,.pilar__nota,.pilar__clases{background:#1d1d1f;padding:24px 26px;margin:28px 0}
+  .pilar__nota p{margin:0 0 12px}
+  .pilar__nota p:last-child{margin-bottom:0}
 
-  .pilar__body{padding:34px 0 20px;max-width:var(--read);margin-inline:auto;color:#fff}
-  .pilar__body :global(p),.pilar__body :global(li){color:#fff}
-  .pilar__answer{border-left:3px solid var(--acc);padding:4px 0 4px 20px;font-size:1.1rem;line-height:1.6}
-  .pilar__note{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
-    font-style:italic;color:var(--text)!important}
-
-  .pilar__toc{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 10px}
-  .pilar__toc a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.82rem;
-    color:#fff;font-weight:600}
-  .pilar__toc a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+  .pilar__toc{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0}
+  .pilar__toc a{background:#29292c;border-radius:99px;padding:10px 18px;font-size:.95rem;color:var(--hueso)}
+  .pilar__toc a:hover{background:var(--rojo-boton);color:#fff;text-decoration:none}
 
   .pilar__list{padding-left:1.2em;line-height:1.7}
-  .pilar__artists{list-style:none;padding:0;display:grid;gap:10px}
-  .pilar__artists li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-  .pilar__artists strong{display:block;color:#fff}
-  .pilar__artists span{color:var(--text);font-size:.94rem}
-
-  .pilar__cta-list{list-style:none;padding:0;display:grid;gap:12px}
-  .pilar__cta-list a{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:12px;
-    padding:16px 20px;color:var(--text)}
-  .pilar__cta-list a:hover{border-color:var(--acc);text-decoration:none}
-  .pilar__cta-list strong{color:#fff}
-
-  .pilar__nota{border-left:3px solid var(--acc);background:var(--bg2);border-radius:0 12px 12px 0;
-    padding:20px 24px;margin:26px 0}
-  .pilar__nota p{color:var(--text);margin:0 0 12px;line-height:1.6}
-  .pilar__nota p:last-child{margin-bottom:0}
-  .pilar__nota strong{color:#fff}
-  .pilar__clases{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 20px;
-    margin:18px 0 6px;color:var(--text)!important;line-height:1.6}
-  .pilar__clases strong{color:#fff}
-  .pilar__cta{max-width:var(--read);margin:20px auto 80px;padding:34px;border:1px solid var(--line);
-    border-radius:18px;background:var(--bg2)}
-  .pilar__cta h2{margin:0 0 .3em}
-  .pilar__cta p{color:var(--text);margin:0 0 22px}
+  .pilar__artists,.pilar__cta-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+  .pilar__artists li,.pilar__cta-list li{border-bottom:1px solid var(--line);padding:16px 0}
+  .pilar__artists strong{display:block;font-size:1.15rem}
+  .pilar__artists span{color:var(--gris)}
+  .pilar__body :global(h2){scroll-margin-top:calc(var(--header-h) + 20px)}
+  .pilar__cta{max-width:var(--read);margin:30px 0 100px var(--lat);padding:clamp(28px,4vw,46px);background:var(--hueso);color:#0a0a0a}
+  .pilar__cta h2{color:#0a0a0a;margin:0 0 .3em}
+  .pilar__cta p{margin:0 0 22px}
 </style>

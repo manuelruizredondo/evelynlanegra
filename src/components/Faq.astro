@@ -2,8 +2,8 @@
 // FAQ con acordeón nativo (<details>) + datos estructurados FAQPage.
 // Doble beneficio: resuelve dudas y puede salir como "preguntas frecuentes" en Google/IA.
 interface FaqItem { q: string; a: string }
-interface Props { title?: string; kicker?: string; items: FaqItem[] }
-const { title = "Preguntas frecuentes", kicker = "Dudas", items } = Astro.props;
+interface Props { title?: string; kicker?: string /* sin uso en el diseño actual */; items: FaqItem[] }
+const { title = "Preguntas frecuentes", items } = Astro.props;
 
 const schema = {
   "@context": "https://schema.org",
@@ -18,7 +18,6 @@ const schema = {
 <section class="faq section" id="faq">
   <div class="container">
     <div class="faq__head">
-      <p class="eyebrow">{kicker}</p>
       <h2>{title}</h2>
     </div>
     <div class="faq__list">
@@ -37,16 +36,17 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <style>
-  .faq__head{max-width:var(--read);margin-inline:auto}
-  .faq__list{max-width:var(--read);margin:28px auto 0;border-top:1px solid var(--line)}
+  .faq .container{display:grid;grid-template-columns:calc(36vw - 40px) 1fr;gap:34px 40px;align-items:start}
+  .faq__head h2{margin:0;font-size:clamp(2.6rem,5.4vw,5rem)}
+  .faq__list{border-top:1px solid var(--line)}
   .faq__item{border-bottom:1px solid var(--line)}
   .faq__item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-    gap:20px;padding:22px 4px;font-size:1.08rem;font-weight:600;color:#fff}
+    gap:20px;padding:24px 0;font-size:clamp(1.1rem,1.6vw,1.4rem);font-weight:600;line-height:1.25;color:var(--hueso)}
   .faq__item summary::-webkit-details-marker{display:none}
-  .faq__icon{flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;
-    border:1px solid var(--line);color:var(--acc);font-size:1.2rem;line-height:1;transition:transform .25s ease}
+  .faq__item summary:hover{color:#fff}
+  .faq__icon{flex:none;color:var(--rojo);font-size:1.9rem;font-weight:500;line-height:1;transition:transform .25s ease}
   .faq__item[open] .faq__icon{transform:rotate(45deg)}
-  .faq__answer{padding:0 4px 24px;color:var(--text);max-width:70ch}
-  .faq__answer p{margin:0;line-height:1.65}
-  .faq__answer a{color:var(--acc)}
+  .faq__answer{padding-bottom:28px;color:var(--gris);max-width:62ch}
+  .faq__answer p{margin:0;line-height:1.6}
+  @media (max-width:899px){.faq .container{grid-template-columns:1fr}}
 </style>

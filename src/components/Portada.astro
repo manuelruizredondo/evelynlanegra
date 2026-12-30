@@ -1,0 +1,629 @@
+---
+// Portada de la web, igual en español e italiano. Solo cambian los textos de "T".
+import { site } from "../data/site";
+import { giraPorMeses } from "../data/gira";
+import { vigente } from "../data/vigencia";
+import { getLocale, localize, ui } from "../i18n";
+import Faq from "./Faq.astro";
+import MapaGira from "./MapaGira.astro";
+import MediaSlider from "./MediaSlider.astro";
+
+interface Props { faqs: { q: string; a: string }[] }
+const { faqs } = Astro.props;
+const locale = getLocale(Astro.url);
+const ir = (p: string) => localize(p, locale);
+const wa = `${site.whatsapp}?text=${encodeURIComponent(ui[locale].wa)}`;
+const gira = giraPorMeses(locale);
+const total = gira.reduce((n, m) => n + m.fechas.length, 0);
+
+interface Tarjeta { tipo: string; t: string; d: string; tags: string[]; img: string; href: string; externo?: boolean; hasta?: string }
+
+// En las tarjetas, "hasta" es el último día: al publicar después de esa fecha, desaparecen solas.
+const T = {
+  es: {
+    alt: "Evelyn La Negra, con los ojos bajos y los auriculares de DJ junto a la cara, en blanco y negro",
+    h1: "Evelyn La Negra, maestra y DJ de salsa y bachata dominicana",
+    rol: "Maestra y DJ de<br /><em>bachata</em> dominicana",
+    dato1: "Treinta años en la pista. Enseño salsa y bachata tradicional desde la raíz: la pisada, la musicalidad y el sabor de su origen.",
+    dato2: "En Barcelona, en Ibiza y de gira por más de 40 países.",
+    lema: "Lleva la bachata dominicana a otro nivel",
+    tarjetas: [
+      { hasta: "2026-10-25", tipo: "Próximo evento", t: "Calpe", d: "El Mundial de Pasos Libres de Salsa, creado por La Negra: bailarines de todo el planeta en una sola pista.", tags: ["21 al 25 de octubre"], img: "/img/campeonato.webp", href: site.festival, externo: true },
+      { hasta: "2026-11-08", tipo: "Próximo evento", t: "Crucero", d: "Días de salsa, bachata y buena compañía a bordo, por España, Italia y Francia.", tags: ["1 al 8 de noviembre"], img: "/img/crucero.jpg", href: site.whatsapp, externo: true },
+      { tipo: "Clases presenciales", t: "Barcelona", d: "Salsa cubana y bachata tradicional en BS Dance Center.", tags: ["Jueves", "Desde las 18:20"], img: "/media/clases-barcelona-jueves.jpg", href: "/clases-presenciales/#barcelona" },
+      { tipo: "Clases presenciales", t: "Ibiza", d: "Salsa, bachata, rueda y expresión corporal en Davinia Van Praag.", tags: ["Lunes a miércoles", vigente("2027-01-31") ? "Desde el 11 de enero" : "Desde 40 € al mes"], img: "/media/clases-ibiza-enero-2027.jpg", href: "/clases-presenciales/#ibiza" },
+      { tipo: "Para profesionales", t: "Máster", d: "El arte de enseñar la bachata tradicional, con correcciones individuales.", tags: ["Por Zoom", "10 horas", "Diploma"], img: "/img/2021/10/web-ensenanza-de-la-bachata-libro-1024x1024.jpg", href: "/profesora-bachata-dominicana/" },
+      { hasta: "2027-07-27", tipo: "Formación", t: "Valencia", d: "Teacher Training de bachata tradicional en Magic Dance.", tags: ["Julio de 2027"], img: "/media/evelyn-social.jpg", href: "#world-tour" },
+      { tipo: "Campeonato", t: "Mundial", d: "Pasos Libres: el campeonato que creó La Negra.", tags: ["34 países", "Desde 2010"], img: "/img/campeonato.webp", href: site.festival, externo: true },
+      { tipo: "Próximamente", t: "Online", d: "El curso de bachata tradicional por Zoom. Deja tu email y te aviso.", tags: ["Lista de espera"], img: "/img/evelyn.png", href: "/curso-online-bachata-dominicana/" },
+    ] as Tarjeta[],
+    frase: "No elegí el baile. El baile me eligió a mí. Llegué a Barcelona con una maleta y un sueño, y desde entonces no he parado de mover pistas y corazones por todo el mundo.",
+    historia: "Conoce su historia",
+    altClase: "Evelyn ríe a carcajadas en plena clase, con micrófono de diadema y la pista llena detrás",
+    accion: ["La Negra en acción", "Anterior", "Siguiente"],
+    semana: "Cada semana",
+    fijas: [
+      { c: "Ibiza", b: "Lunes a miércoles", e: "Clases regulares en Davinia Van Praag" },
+      { c: "Barcelona", b: "Jueves", e: "Clases regulares en BS Dance Center" },
+      { c: "Keeper", b: "Domingos · Ibiza", e: "DJ residente" },
+    ],
+    vida: [
+      { a: "1997", t: "Barcelona", d: "Llega con una maleta. Periodista venezolana, escribe sobre cultura latina en La Vanguardia y dirige la Revista Salseros." },
+      { a: "2010", t: "Mundial de Pasos Libres", d: "Funda en Barcelona el primer campeonato del mundo de su especialidad, para rescatar los pasos frente a las acrobacias." },
+      { a: "2019", t: "República Dominicana", d: "Viaja a aprender la bachata en su origen. Vuelve con otra idea de lo que es, y empieza a formar profesores." },
+      { a: "2027", t: "World Tour", d: `${total} fechas de enero a julio, de Bogotá a Tokio, además de las clases de cada semana en Barcelona e Ibiza.` },
+    ],
+    vocesLabel: "Lo que dicen sus alumnos",
+    voces: [
+      { q: "Es, sin duda, una maestra de maestros.", n: "Yaimelys Sonylus" },
+      { q: "Escucharte es quedarse embobado.", n: "Judith Cordero Pereiro" },
+      { q: "También aprendes a respirar y a sentir la música.", n: "José Luis Chaves" },
+    ],
+    tienda: { t: "Camisetas oficiales", d: "Lleva el Método Bachata Tradicional contigo. Con el código <strong>EVELYN</strong> tienes un 10% de descuento.", ir: "Ir a la tienda",
+      chica: "Camiseta chica", chico: "Camiseta chico",
+      altChica: "Camiseta oficial blanca del Método Bachata Tradicional de La Negra, modelo de chica", altChico: "Camiseta oficial blanca del Método Bachata Tradicional de La Negra, modelo de chico" },
+    faq: "Preguntas frecuentes",
+    fin: "¿Bailamos<br /><em>juntos?</em>",
+    finDato: "Cuéntame tu ciudad y tu nivel y te digo qué grupo te va. No hace falta venir con pareja.",
+    bola: "Escríbeme por WhatsApp",
+    news: { name: "newsletter", label: "Recibe fechas y novedades", ph: "tu@email.com", btn: "Apúntame", ok: `Acepto la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a>.` },
+  },
+  it: {
+    alt: "Evelyn La Negra, con lo sguardo basso e le cuffie da DJ accanto al viso, in bianco e nero",
+    h1: "Evelyn La Negra, maestra e DJ di salsa e bachata dominicana",
+    rol: "Maestra e DJ di<br /><em>bachata</em> dominicana",
+    dato1: "Trent’anni in pista. Insegno salsa e bachata tradizionale dalla radice: il passo, la musicalità e il sapore della sua origine.",
+    dato2: "A Barcellona, a Ibiza e in tour in più di 40 paesi.",
+    lema: "Porta la bachata dominicana a un altro livello",
+    tarjetas: [
+      { hasta: "2026-10-25", tipo: "Prossimo evento", t: "Calpe", d: "Il Mundial de Pasos Libres di Salsa, creato da La Negra: ballerini da tutto il pianeta su un’unica pista.", tags: ["21-25 ottobre"], img: "/img/campeonato.webp", href: site.festival, externo: true },
+      { hasta: "2026-11-08", tipo: "Prossimo evento", t: "Crociera", d: "Giorni di salsa, bachata e buona compagnia a bordo, tra Spagna, Italia e Francia.", tags: ["1-8 novembre"], img: "/img/crucero.jpg", href: site.whatsapp, externo: true },
+      { tipo: "Lezioni in presenza", t: "Barcellona", d: "Salsa cubana e bachata tradizionale al BS Dance Center.", tags: ["Giovedì", "Dalle 18:20"], img: "/media/clases-barcelona-jueves.jpg", href: "/clases-presenciales/#barcelona" },
+      { tipo: "Lezioni in presenza", t: "Ibiza", d: "Salsa, bachata, rueda ed espressione corporea da Davinia Van Praag.", tags: ["Da lunedì a mercoledì", vigente("2027-01-31") ? "Dall’11 gennaio" : "Da 40 € al mese"], img: "/media/clases-ibiza-enero-2027.jpg", href: "/clases-presenciales/#ibiza" },
+      { tipo: "Per professionisti", t: "Master", d: "L’arte di insegnare la bachata tradizionale, con correzioni individuali.", tags: ["Su Zoom", "10 ore", "Diploma"], img: "/img/2021/10/web-ensenanza-de-la-bachata-libro-1024x1024.jpg", href: "/profesora-bachata-dominicana/" },
+      { hasta: "2027-07-27", tipo: "Formazione", t: "Valencia", d: "Teacher Training di bachata tradizionale al Magic Dance.", tags: ["Luglio 2027"], img: "/media/evelyn-social.jpg", href: "#world-tour" },
+      { tipo: "Campionato", t: "Mondiale", d: "Pasos Libres: il campionato creato da La Negra.", tags: ["34 paesi", "Dal 2010"], img: "/img/campeonato.webp", href: site.festival, externo: true },
+      { tipo: "Prossimamente", t: "Online", d: "Il corso di bachata tradizionale su Zoom. Lasciami la tua email e ti avviso.", tags: ["Lista d’attesa"], img: "/img/evelyn.png", href: "/curso-online-bachata-dominicana/" },
+    ] as Tarjeta[],
+    frase: "Non ho scelto io il ballo. È il ballo che ha scelto me. Sono arrivata a Barcellona con una valigia e un sogno, e da allora non ho mai smesso di muovere piste e cuori in tutto il mondo.",
+    historia: "Scopri la sua storia",
+    altClase: "Evelyn ride di gusto durante una lezione, con il microfono ad archetto e la pista piena alle spalle",
+    accion: ["La Negra in azione", "Precedente", "Successivo"],
+    semana: "Ogni settimana",
+    fijas: [
+      { c: "Ibiza", b: "Da lunedì a mercoledì", e: "Lezioni regolari da Davinia Van Praag" },
+      { c: "Barcellona", b: "Giovedì", e: "Lezioni regolari al BS Dance Center" },
+      { c: "Keeper", b: "Domenica · Ibiza", e: "DJ residente" },
+    ],
+    vida: [
+      { a: "1997", t: "Barcellona", d: "Arriva con una valigia. Giornalista venezuelana, scrive di cultura latina su La Vanguardia e dirige la Revista Salseros." },
+      { a: "2010", t: "Mundial de Pasos Libres", d: "Fonda a Barcellona il primo campionato del mondo della sua specialità, per riportare i passi al centro, prima delle acrobazie." },
+      { a: "2019", t: "Repubblica Dominicana", d: "Parte per imparare la bachata alla sua origine. Torna con un’altra idea di cosa sia e inizia a formare insegnanti." },
+      { a: "2027", t: "World Tour", d: `${total} date da gennaio a luglio, da Bogotá a Tokyo, oltre alle lezioni di ogni settimana a Barcellona e Ibiza.` },
+    ],
+    vocesLabel: "Cosa dicono i suoi allievi",
+    voces: [
+      { q: "È, senza dubbio, una maestra di maestri.", n: "Yaimelys Sonylus" },
+      { q: "Ascoltarti è rimanere incantati.", n: "Judith Cordero Pereiro" },
+      { q: "Impari anche a respirare e a sentire la musica.", n: "José Luis Chaves" },
+    ],
+    tienda: { t: "Magliette ufficiali", d: "Porta con te il Metodo Bachata Tradizionale. Con il codice <strong>EVELYN</strong> hai il 10% di sconto.", ir: "Vai allo shop",
+      chica: "Maglietta donna", chico: "Maglietta uomo",
+      altChica: "Maglietta ufficiale bianca del Metodo Bachata Tradizionale di La Negra, modello da donna", altChico: "Maglietta ufficiale bianca del Metodo Bachata Tradizionale di La Negra, modello da uomo" },
+    faq: "Domande frequenti",
+    fin: "Balliamo<br /><em>insieme?</em>",
+    finDato: "Dimmi la tua città e il tuo livello e ti dico qual è il gruppo giusto per te. Non serve venire in coppia.",
+    bola: "Scrivimi su WhatsApp",
+    news: { name: "newsletter-it", label: "Ricevi date e novità", ph: "tua@email.com", btn: "Iscrivimi", ok: `Accetto l’<a href="/it/privacidad/" target="_blank" rel="noopener">informativa sulla privacy</a>.` },
+  },
+};
+const t = T[locale];
+const tarjetas = t.tarjetas.filter((p) => vigente(p.hasta)).map((p) => ({ ...p, href: p.href.startsWith("/") ? ir(p.href) : p.href }));
+const camisetas = [
+  { href: site.shopChica, img: "chica", alt: t.tienda.altChica, n: t.tienda.chica },
+  { href: site.shopChico, img: "chico", alt: t.tienda.altChico, n: t.tienda.chico },
+];
+---
+<div class="ph">
+      <section class="ph-hero">
+        <div class="ph-hero__foto" data-foto>
+          <img src="/media/evelyn-auriculares.webp" alt={t.alt} fetchpriority="high" width="1023" height="1062" />
+          <canvas data-luz aria-hidden="true"></canvas>
+        </div>
+        <h1 class="ph-sr">{t.h1}</h1>
+        <canvas class="ph-hero__nombre" data-nombre aria-hidden="true"></canvas>
+        <div class="ph-hero__pie">
+          <p class="ph-rol" set:html={t.rol} />
+          <p class="ph-dato">{t.dato1}</p>
+          <p class="ph-dato">{t.dato2}</p>
+          <a class="ph-baja" href="#clases"><span>Scroll</span><i aria-hidden="true"></i></a>
+        </div>
+        <span class="ph-punto" data-punto aria-hidden="true"></span>
+      </section>
+
+      <section class="ph-clases" id="clases">
+        <div class="ph-pad ph-clases__cab">
+          <h2 class="ph-xl">{t.lema}</h2>
+          <p class="ph-cuenta" aria-hidden="true"><b data-actual>1</b> / {tarjetas.length}</p>
+        </div>
+        <div class="ph-carril" data-carril>
+          <div class="ph-carril__fijo">
+            <ul class="ph-carril__fila" data-fila>
+              {tarjetas.map((p) => (
+                <li>
+                  <a class="ph-card" href={p.href} {...(p.externo ? { target: "_blank", rel: "noopener" } : {})}>
+                    <span class="ph-card__tipo">{p.tipo}</span>
+                    <span class="ph-card__img"><img src={p.img} alt="" loading="lazy" /></span>
+                    <h3>{p.t}</h3>
+                    <span class="ph-card__d">{p.d}</span>
+                    <span class="ph-card__tags">{p.tags.map((x) => <span>{x}</span>)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <MediaSlider title={t.accion[0]} prevLabel={t.accion[1]} nextLabel={t.accion[2]} />
+
+      <section class="ph-sobre" id="sobre" data-sobre>
+        <div class="ph-sobre__fijo ph-pad">
+          <div class="ph-sobre__txt">
+            <p class="ph-frase" data-frase>{t.frase.split(" ").map((w) => <><span>{w}</span>{" "}</>)}</p>
+            <a class="ph-enlace" href={ir("/evelyn-la-negra/")}>{t.historia}</a>
+          </div>
+          <figure class="ph-marco">
+            <img src="/img/evelyn-video-cover.jpg" alt={t.altClase} width="1280" height="720" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="ph-gira ph-pad" id="world-tour">
+        <h2 class="ph-xl">World Tour 2027</h2>
+        {gira.map((m) => (
+          <section class:list={["ph-mes", { "ph-mes--pasado": m.pasado }]}>
+            <h3>{m.mes}</h3>
+            <ul class="ph-gira__l">
+              {m.fechas.map((f) => (
+                <li>
+                  <span class="ph-gira__c">{f.ciudad}</span>
+                  <span class="ph-gira__f"><b>{f.dia}{f.pais && ` · ${f.pais}`}</b>{f.evento}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section class="ph-mes">
+          <h3>{t.semana}</h3>
+          <ul class="ph-gira__l">
+            {t.fijas.map((f) => (
+              <li><span class="ph-gira__c">{f.c}</span><span class="ph-gira__f"><b>{f.b}</b>{f.e}</span></li>
+            ))}
+          </ul>
+        </section>
+        <MapaGira />
+      </section>
+
+      <section class="ph-vida ph-pad">
+        {t.vida.map((v) => (
+          <article>
+            <p class="ph-vida__a">{v.a}</p>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </article>
+        ))}
+      </section>
+
+      <section class="ph-voces ph-pad" aria-label={t.vocesLabel}>
+        {t.voces.map((v) => <blockquote><p>«{v.q}»</p><cite>{v.n}</cite></blockquote>)}
+      </section>
+
+      <section class="ph-tienda ph-pad" id="tienda">
+        <div>
+          <h2 class="ph-xl">{t.tienda.t}</h2>
+          <p class="ph-dato" set:html={t.tienda.d} />
+          <a class="btn btn--red btn--lg" href={site.shop} target="_blank" rel="noopener">{t.tienda.ir}</a>
+        </div>
+        {camisetas.map((c) => (
+          <a class="ph-prenda" href={c.href} target="_blank" rel="noopener">
+            <img src={`/media/camiseta-bachata-tradicional-${c.img}.jpg`} width="650" height="975" alt={c.alt} loading="lazy" />
+            <span>{c.n}</span>
+          </a>
+        ))}
+      </section>
+
+      <Faq title={t.faq} items={faqs} />
+
+      <section class="ph-fin ph-pad" id="contacta">
+        <h2 class="ph-xxl" set:html={t.fin} />
+        <div class="ph-fin__pie">
+          <p class="ph-dato">{t.finDato}</p>
+          <div class="ph-fin__links">
+            <a class="ph-tel" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
+            <a class="ph-tel" href={`mailto:${site.email}`}>{site.email}</a>
+          </div>
+          <a class="ph-bola" href={wa} target="_blank" rel="noopener">{t.bola}</a>
+        </div>
+        <form class="ph-news" name={t.news.name} method="POST" action={ir("/gracias/")} data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value={t.news.name} />
+          <p hidden><label>No rellenar: <input name="bot-field" /></label></p>
+          <label class="ph-news__l" for="nl-email">{t.news.label}</label>
+          <div class="ph-news__fila">
+            <input id="nl-email" type="email" name="email" placeholder={t.news.ph} autocomplete="email" required />
+            <button class="btn btn--red" type="submit">{t.news.btn}</button>
+          </div>
+          <label class="ph-news__ok">
+            <input type="checkbox" name="consentimiento" value="si" required />
+            <span set:html={t.news.ok} />
+          </label>
+        </form>
+      </section>
+</div>
+
+<script>
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const limita = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
+
+  // ——— Nombre de puntos: un brillo leve lo cruza despacio y el ratón abre un hueco ———
+  const lienzo = document.querySelector<HTMLCanvasElement>("[data-nombre]")!;
+  const ctx = lienzo.getContext("2d")!;
+  const BRILLO = 9000; // ms que tarda el brillo en cruzar el nombre
+  const AIRE = 90; // margen del lienzo alrededor del nombre, para que los puntos empujados no se corten (igual que --aire)
+  type Punto = { x: number; y: number; dx: number; dy: number; vx: number; vy: number };
+  let puntos: Punto[] = [], celda = 7, ancho = 0, alto = 0, radio = 120, antes = 0;
+  let raton: { x: number; y: number } | null = null; // en coordenadas de ventana
+
+  const componer = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ancho = lienzo.clientWidth - AIRE * 2; alto = lienzo.clientHeight - AIRE * 2;
+    lienzo.width = lienzo.clientWidth * dpr; lienzo.height = lienzo.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, AIRE * dpr, AIRE * dpr);
+    const lineas = ["EVELYN", "LA NEGRA"], estrecho = 0.72;
+    const o = document.createElement("canvas"); o.width = ancho; o.height = alto;
+    const c = o.getContext("2d", { willReadFrequently: true })!;
+    const fuente = (t: number) => `900 ${t}px "Mona Sans", Impact, sans-serif`;
+    c.font = fuente(100);
+    const mayor = Math.max(...lineas.map((l) => c.measureText(l).width));
+    const t = Math.min((ancho * 100) / (mayor * estrecho), alto / 1.62);
+    celda = Math.max(3.6, t / 30);
+    radio = Math.max(58, t * 0.62);
+    c.font = fuente(t); c.fillStyle = "#fff"; c.textBaseline = "alphabetic"; c.scale(estrecho, 1);
+    lineas.forEach((l, i) => c.fillText(l, 0, t * (0.76 + i * 0.82)));
+    const px = c.getImageData(0, 0, o.width, o.height).data;
+    puntos = [];
+    for (let y = celda / 2; y < alto; y += celda)
+      for (let x = celda / 2; x < ancho; x += celda)
+        if (px[(Math.floor(y) * o.width + Math.floor(x)) * 4 + 3] > 120) puntos.push({ x, y, dx: 0, dy: 0, vx: 0, vy: 0 });
+  };
+
+  const pintar = (ahora: number) => {
+    const foco = ((ahora % BRILLO) / BRILLO) * 2.2 - 0.5; // entra y sale por fuera del nombre: sin saltos
+    ctx.clearRect(-AIRE, -AIRE, ancho + AIRE * 2, alto + AIRE * 2);
+    const paso = Math.min(2, (ahora - antes) / 16.7 || 1); antes = ahora;
+    const caja = raton && lienzo.getBoundingClientRect();
+    const cx = caja ? raton!.x - caja.left - AIRE : 0, cy = caja ? raton!.y - caja.top - AIRE : 0;
+    const base = celda * 0.3;
+    for (const p of puntos) {
+      let luz = quieto ? 0.6 : 0, rojo = 0;
+      if (!quieto) {
+        const d = Math.abs((p.x + p.y * 0.35) / ancho - foco) / 0.42;
+        luz = d < 1 ? (1 + Math.cos(d * Math.PI)) / 2 : 0;
+        // el ratón abre un hueco: cada punto se va hacia el borde del círculo y vuelve con un muelle
+        let ox = 0, oy = 0;
+        if (caja) {
+          const ex = p.x - cx, ey = p.y - cy, dist = Math.hypot(ex, ey) || 0.01;
+          if (dist < radio) {
+            const lejos = radio * Math.pow(dist / radio, 0.36);
+            ox = (ex / dist) * (lejos - dist); oy = (ey / dist) * (lejos - dist);
+          }
+        }
+        const freno = Math.pow(0.74, paso);
+        p.vx = (p.vx + (ox - p.dx) * 0.13 * paso) * freno; p.vy = (p.vy + (oy - p.dy) * 0.13 * paso) * freno;
+        p.dx += p.vx * paso; p.dy += p.vy * paso;
+        rojo = Math.max(rojo, Math.min(1, Math.hypot(p.dx, p.dy) / (celda * 0.9)));
+      }
+      const v = 160 + luz * 95, m = (de: number, a: number) => Math.round(de + (a - de) * rojo);
+      ctx.fillStyle = `rgb(${m(v, 228)},${m(v - 2, 16)},${m(v - 7, 15)})`;
+      ctx.beginPath(); ctx.arc(p.x + p.dx, p.y + p.dy, base, 0, 6.2832); ctx.fill();
+    }
+    if (caja && !quieto && conDedo) {
+      ctx.fillStyle = "rgb(228,16,15)";
+      ctx.beginPath(); ctx.arc(cx, cy, Math.max(5, celda), 0, 6.2832); ctx.fill();
+    }
+  };
+
+  let visible = true, marco = 0;
+  const bucle = (t: number) => { pintar(t); if (visible && !quieto) marco = requestAnimationFrame(bucle); };
+  const arrancar = () => { cancelAnimationFrame(marco); componer(); bucle(performance.now()); };
+  document.fonts.load('900 100px "Mona Sans"').finally(arrancar);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === visible) return;
+    visible = e.isIntersecting; if (visible) bucle(performance.now()); else cancelAnimationFrame(marco);
+  }).observe(lienzo);
+  let conDedo = false;
+  const seguir = (e: PointerEvent) => { conDedo = e.pointerType !== "mouse"; raton = { x: e.clientX, y: e.clientY }; };
+  const soltar = () => { raton = null; };
+  if (!quieto) {
+    lienzo.addEventListener("pointermove", seguir);
+    lienzo.addEventListener("pointerdown", seguir); // con el dedo: tocar o arrastrar de lado
+    for (const fin of ["pointerleave", "pointercancel"]) lienzo.addEventListener(fin, soltar);
+    addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") soltar(); });
+  }
+
+  // ——— Foto: una luz sigue al ratón y respeta el relieve (evelyn-relieve.webp: normales en R y G, profundidad en B) ———
+  const hero = document.querySelector<HTMLElement>(".ph-hero")!;
+  const bola = document.querySelector<HTMLElement>("[data-punto]")!;
+  const encender = async () => {
+    const marcoFoto = document.querySelector<HTMLElement>("[data-foto]")!, tela = document.querySelector<HTMLCanvasElement>("[data-luz]")!;
+    const gl = tela.getContext("webgl2", { alpha: false, antialias: false });
+    if (!gl) return; // sin WebGL se queda la foto tal cual
+    const cargar = async (src: string) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+    const [foto, relieve] = await Promise.all([cargar(marcoFoto.querySelector("img")!.src), cargar("/media/evelyn-relieve.webp")]);
+    const prog = gl.createProgram()!;
+    const sombra = (tipo: number, codigo: string) => { const s = gl.createShader(tipo)!; gl.shaderSource(s, codigo); gl.compileShader(s); gl.attachShader(prog, s); };
+    sombra(gl.VERTEX_SHADER, `#version 300 es
+      out vec2 uv; void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); uv = vec2(p.x, 1. - p.y); gl_Position = vec4(p * 2. - 1., 0., 1.); }`);
+    sombra(gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float; in vec2 uv; out vec4 sale;
+      uniform sampler2D foto, relieve; uniform vec2 luz; uniform float fuerza;
+      void main(){
+        float z0 = texture(relieve, uv).b;
+        vec2 u = uv - (luz - .5) * (z0 - .45) * .022 * fuerza;       // lo cercano se mueve más que lo lejano
+        vec3 r = texture(relieve, u).rgb; vec3 c = texture(foto, u).rgb;
+        vec3 n = vec3(r.rg * 2. - 1., 0.); n.z = sqrt(max(0., 1. - dot(n.xy, n.xy)));
+        vec3 l = vec3(luz - uv, .34 - r.b * .16); float d = length(l.xy);
+        float toca = max(dot(n, normalize(l)), 0.);
+        float cae = exp(-d * d / .075);
+        float gris = dot(c, vec3(.299, .587, .114));
+        float piel = pow(gris, .58) * (1. - .45 * gris) * smoothstep(.02, .12, gris);             // rescata el detalle de las sombras sin quemar el vestido
+        float extra = piel * pow(toca, 1.4) * cae * 1.15 * fuerza;
+        float base = gris * (1. - .22 * fuerza * (1. - cae));
+        float v = 1. - (1. - base) * (1. - min(extra, .92));
+        vec3 calido = mix(vec3(1.), vec3(1.05, .985, .87), min(1., extra * 1.8));
+        sale = vec4(v * calido, 1.);
+      }`);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog); gl.bindVertexArray(gl.createVertexArray());
+    [foto, relieve].forEach((img, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.uniform1i(gl.getUniformLocation(prog, i ? "relieve" : "foto"), i);
+    });
+    const uLuz = gl.getUniformLocation(prog, "luz"), uFuerza = gl.getUniformLocation(prog, "fuerza");
+    const tactil = matchMedia("(hover: none)").matches; // sin ratón, la luz pasea sola muy despacio
+    let meta = [0.42, 0.4], luz = [0.42, 0.4], quiere = tactil ? 0.7 : 0, fuerza = 0, corre = 0, aLaVista = true, dedo = false;
+    const cuadro = (t: number) => {
+      corre = 0;
+      if (tactil && !dedo) meta = [0.45 + Math.sin(t / 2600) * 0.26, 0.42 + Math.sin(t / 3700) * 0.2];
+      const dx = meta[0] - luz[0], dy = meta[1] - luz[1], df = quiere - fuerza;
+      luz[0] += dx * 0.11; luz[1] += dy * 0.11; fuerza += df * 0.07;
+      gl.uniform2f(uLuz, luz[0], luz[1]); gl.uniform1f(uFuerza, fuerza); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (aLaVista && (tactil || Math.abs(dx) + Math.abs(dy) + Math.abs(df) > 0.001)) corre = requestAnimationFrame(cuadro);
+    };
+    const mover = () => { corre ||= requestAnimationFrame(cuadro); };
+    new ResizeObserver(() => {
+      const k = Math.min(devicePixelRatio || 1, 2);
+      tela.width = Math.round(marcoFoto.clientWidth * k); tela.height = Math.round(marcoFoto.clientHeight * k);
+      gl.viewport(0, 0, tela.width, tela.height); mover();
+    }).observe(marcoFoto);
+    new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; if (aLaVista) mover(); }).observe(marcoFoto);
+    const apuntar = (e: PointerEvent) => {
+      const c = marcoFoto.getBoundingClientRect();
+      meta = [(e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height];
+      dedo = e.pointerType !== "mouse";
+      quiere = meta[0] > -0.05 ? 1 : 0; // sobre el nombre, la foto vuelve a su luz original
+      mover();
+    };
+    hero.addEventListener("pointermove", apuntar); hero.addEventListener("pointerdown", apuntar);
+    for (const fin of ["pointerleave", "pointercancel", "pointerup"] as const) hero.addEventListener(fin, (e) => {
+      if (fin === "pointerup" && e.pointerType === "mouse") return;
+      dedo = false; quiere = tactil ? 0.7 : 0; mover();
+    });
+    tela.classList.add("lista");
+  };
+  if (!quieto) {
+    encender().catch(() => {}); // si algo falla, la foto normal sigue debajo
+    hero.addEventListener("pointermove", (e) => {
+      const si = e.pointerType === "mouse" && !(e.target as HTMLElement).closest("a");
+      hero.classList.toggle("ph-hero--punto", si);
+      const c = hero.getBoundingClientRect();
+      bola.style.transform = `translate(${e.clientX - c.left}px,${e.clientY - c.top}px)`;
+    });
+    hero.addEventListener("pointerleave", () => hero.classList.remove("ph-hero--punto"));
+  }
+
+  // ——— Tarjetas: al bajar, la fila pasa de lado (en móvil se desliza con el dedo) ———
+  const carril = document.querySelector<HTMLElement>("[data-carril]")!;
+  const fila = document.querySelector<HTMLElement>("[data-fila]")!;
+  const actual = document.querySelector("[data-actual]")!;
+  const lateral = matchMedia("(min-width: 900px) and (min-height: 600px)");
+  const sobre = document.querySelector<HTMLElement>("[data-sobre]")!;
+  const palabras = [...document.querySelectorAll<HTMLElement>("[data-frase] span")];
+  let recorrido = 0;
+  const medir = () => {
+    const activo = lateral.matches && !quieto;
+    carril.classList.toggle("ph-carril--lateral", activo);
+    recorrido = activo ? Math.max(0, fila.scrollWidth - innerWidth) : 0;
+    carril.style.height = activo ? `${innerHeight + recorrido}px` : "";
+    if (!activo) fila.style.transform = "";
+    alBajar();
+  };
+  const alBajar = () => {
+    if (recorrido) {
+      const p = limita(-carril.getBoundingClientRect().top / recorrido);
+      fila.style.transform = `translate3d(${-p * recorrido}px,0,0)`;
+      actual.textContent = String(Math.round(p * (fila.children.length - 1)) + 1);
+    }
+    const r = sobre.getBoundingClientRect();
+    const p = quieto ? 1 : limita((innerHeight * 0.45 - r.top) / (r.height - innerHeight * 0.75));
+    palabras.forEach((w, i) => w.classList.toggle("on", i < p * palabras.length));
+  };
+  addEventListener("scroll", alBajar, { passive: true });
+  fila.addEventListener("focusin", (e) => {
+    if (!recorrido) return;
+    carril.firstElementChild!.scrollLeft = 0;
+    const li = (e.target as HTMLElement).closest("li")!;
+    if (!(e.target as HTMLElement).matches(":focus-visible")) return;
+    scrollTo({ top: carril.getBoundingClientRect().top + scrollY + limita(li.offsetLeft / recorrido) * recorrido });
+  });
+  let espera = 0;
+  addEventListener("resize", () => { clearTimeout(espera); espera = window.setTimeout(() => { arrancar(); medir(); }, 150); });
+  addEventListener("load", medir);
+  medir();
+</script>
+
+<style is:global>
+  .ph{background:#0a0a0a;color:var(--hueso);overflow-x:clip}
+  .ph h1,.ph h2,.ph h3,.ph p,.ph ul,.ph blockquote,.ph figure{margin:0}
+  .ph ul{list-style:none;padding:0}
+  .ph a{color:inherit;text-decoration:none}
+  .ph a:focus-visible{outline:2px solid var(--rojo);outline-offset:4px}
+  .ph em{font-style:normal;color:var(--rojo)}
+  .ph-pad{padding-inline:var(--borde)}
+  .ph-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ph-xl,.ph-xxl,.ph h3,.ph-rol,.ph-gira__c,.ph-vida__a,.ph-cuenta{
+    font-family:var(--font);font-weight:900;font-stretch:75%;text-transform:uppercase;color:var(--hueso)}
+  .ph-xl{font-size:clamp(3.4rem,11vw,10.5rem);line-height:1;letter-spacing:-.02em}
+  .ph-xxl{font-size:clamp(4rem,16.5vw,16rem);line-height:1.02;letter-spacing:-.025em}
+
+  .ph-hero{position:relative;height:100svh;min-height:600px;background:#000;overflow:hidden}
+  .ph-hero::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(to top,#0a0a0a 8%,transparent)}
+  .ph-hero__foto{position:absolute;top:0;right:0;height:100%;aspect-ratio:1023/1062}
+  .ph-hero__foto img,.ph-hero__foto canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+  .ph-hero__foto canvas{opacity:0}
+  .ph-hero__foto canvas.lista{opacity:1}
+  .ph-punto{position:absolute;z-index:4;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--rojo);pointer-events:none;opacity:0}
+  .ph-hero--punto{cursor:none}
+  .ph-hero--punto .ph-punto{opacity:1}
+  .ph-hero__nombre{position:absolute;z-index:2;--aire:90px;left:calc(var(--borde) - var(--aire));top:calc(84px - var(--aire));
+    width:calc(min(52vw,92vh) + 2*var(--aire));height:calc(min(31vw,55vh) + 2*var(--aire));touch-action:pan-y}
+  .ph-hero__pie{position:absolute;z-index:3;inset:auto var(--borde) 40px;display:grid;
+    grid-template-columns:1.5fr 1.3fr 1fr auto;gap:40px;align-items:end}
+  .ph-rol{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:.95}
+  .ph-dato{color:var(--gris);font-size:1rem;line-height:1.5;max-width:36ch}
+  .ph-baja{display:flex;align-items:flex-end;gap:14px;font-weight:200;letter-spacing:.04em}
+  .ph-baja span{line-height:1}
+  .ph-baja i{width:1px;height:110px;background:var(--hueso);animation:ph-linea 3.2s cubic-bezier(.65,0,.35,1) infinite}
+  .ph-baja:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+  /* la línea se dibuja de arriba abajo, se queda un momento y se va por abajo */
+  @keyframes ph-linea{
+    0%{clip-path:inset(0 0 100% 0)} 45%,60%{clip-path:inset(0)} 100%{clip-path:inset(100% 0 0 0)}
+  }
+
+  .ph-clases{padding-top:clamp(90px,13vw,170px)}
+  .ph-clases .ph-xl{font-size:clamp(3rem,8.6vw,8.8rem);max-width:12em;text-wrap:balance}
+  .ph-clases__cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:20px}
+  .ph-cuenta{white-space:nowrap;font-size:1.5rem;color:var(--gris)}
+  .ph-cuenta b{color:var(--rojo);font-weight:900}
+  .ph-carril__fijo{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-inline:var(--borde)}
+  .ph-carril__fila{display:flex;gap:16px;width:max-content;padding:20px var(--borde)!important}
+  .ph-carril__fila li{scroll-snap-align:start;display:flex}
+  .ph-carril--lateral .ph-carril__fijo{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  .ph-card{display:flex;flex-direction:column;width:min(82vw,440px,52vh);min-width:290px;background:#151516;padding:22px;transition:background .25s}
+  .ph-card:hover{background:#1f1f21}
+  .ph-card__tipo{color:var(--gris);font-size:.9rem;margin-bottom:16px}
+  .ph-card__img{display:block;aspect-ratio:4/5;overflow:hidden;background:#000}
+  .ph-card__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .ph-card:hover img{transform:scale(1.035)}
+  .ph-card h3{font-size:clamp(2.4rem,4vw,3.4rem);line-height:.9;margin:20px 0 8px}
+  .ph-card__d{line-height:1.4;flex:1}
+  .ph-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .ph-card__tags span{background:#29292c;border-radius:99px;padding:5px 12px;font-size:.82rem}
+
+  .js .ph-sobre{height:260vh}
+  .ph-sobre__fijo{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:center;min-height:100vh}
+  .js .ph-sobre__fijo{position:sticky;top:0}
+  .ph-frase{font-size:clamp(1.6rem,2.7vw,2.6rem);line-height:1.22;letter-spacing:-.015em;font-weight:500;text-wrap:pretty}
+  .js .ph-frase span{color:#4c4c51;transition:color .35s}
+  .js .ph-frase span.on{color:#fff}
+  .ph-enlace{display:inline-block;margin-top:34px;padding-bottom:5px;border-bottom:2px solid var(--rojo);font-weight:600}
+  .ph a.ph-enlace:hover{color:#fff;border-color:#fff}
+  .ph-marco{position:relative;padding:16px}
+  .ph-marco::before,.ph-marco::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--hueso)}
+  .ph-marco::before{top:0;left:0;border-right:0;border-bottom:0}
+  .ph-marco::after{bottom:0;right:0;border-left:0;border-top:0}
+  .ph-marco img{width:100%;aspect-ratio:1;object-fit:cover;object-position:58% center;filter:contrast(1.05) brightness(.9)}
+
+  .ph-gira{padding-block:clamp(80px,11vw,150px)}
+  .ph-gira .ph-xl{margin-bottom:clamp(30px,5vw,70px)}
+  .ph-mes{display:grid;grid-template-columns:minmax(150px,1fr) 5fr;gap:12px 30px;padding-block:clamp(24px,2.6vw,38px);border-top:1px solid #2b2b2e}
+  .ph .ph-mes h3{color:var(--rojo);font-size:clamp(1.7rem,2.9vw,2.9rem);line-height:1;padding-top:.24em}
+  .ph-gira__l{display:flex;flex-wrap:wrap;gap:.22em 0;font-size:clamp(2.1rem,4.4vw,4.4rem);line-height:1.06}
+  .ph-gira__l li{display:flex;align-items:center}
+  .ph-gira__c{letter-spacing:-.015em;transition:color .2s}
+  .ph-gira__l li:hover .ph-gira__c{color:var(--rojo)}
+  .ph-gira__f{font-size:.85rem;line-height:1.3;color:var(--gris);margin-left:.9em;max-width:21ch;text-wrap:balance}
+  .ph-gira__f b{display:block;color:var(--hueso);font-weight:600}
+  .ph-gira__l li:not(:last-child)::after{content:"";align-self:stretch;width:.1em;margin:.12em .34em;background:#2b2b2e;transform:skewX(-12deg);flex:none}
+
+  .ph-mes--pasado{opacity:.45}
+
+  .ph-vida{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-block:30px clamp(80px,11vw,150px)}
+  .ph-vida__a{font-size:clamp(2.4rem,4vw,3.8rem);line-height:1;color:var(--rojo)!important}
+  .ph .ph-vida h3{font-stretch:100%;font-weight:700;text-transform:none;font-size:1.15rem;margin:14px 0 8px}
+  .ph-vida article p:last-child{color:var(--gris);font-size:.98rem;line-height:1.5}
+
+  .ph-voces{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-block:clamp(60px,8vw,110px);background:var(--hueso);color:#0a0a0a}
+  .ph-voces p{font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.15;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+  .ph-voces cite{display:block;margin-top:18px;font-style:normal;color:#55555a}
+
+  .ph-tienda{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px clamp(16px,2vw,28px);align-items:end;padding-top:clamp(80px,11vw,150px)}
+  .ph-tienda .ph-xl{font-size:clamp(2.8rem,6vw,6rem)}
+  .ph-tienda .ph-dato{margin:24px 0 30px}
+  .ph-tienda strong{color:var(--hueso)}
+  .ph-prenda img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+  .ph-prenda span{display:block;padding-top:12px;font-weight:600}
+  .ph-prenda:hover span{text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:5px}
+
+  .ph-news{margin-top:clamp(50px,6vw,90px);padding-top:30px;border-top:1px solid #2b2b2e;display:grid;grid-template-columns:calc(36vw - 40px) 1fr;gap:14px 40px;align-items:center}
+  .ph-news .ph-news__l{font-size:1.35rem;font-weight:700}
+  .ph-news__fila{display:flex;gap:10px}
+  .ph-news__fila input{flex:1;min-width:0;background:#151516;border:1px solid #6d6d72;color:#fff;font:inherit;padding:0 18px;min-height:52px}
+  .ph-news__fila input::placeholder{color:var(--gris)}
+  .ph-news__fila input:focus{outline:2px solid #fff;outline-offset:1px}
+  .ph-news .ph-news__ok{font-weight:400;grid-column:2;display:flex;gap:10px;align-items:flex-start;color:var(--gris);font-size:.92rem;cursor:pointer}
+  .ph-news__ok input{margin-top:4px;accent-color:var(--rojo)}
+  .ph-news__ok a{text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px;color:var(--hueso)}
+
+  .ph-fin{padding-block:clamp(90px,12vw,170px) 70px}
+  .ph-fin__pie{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:50px}
+  .ph-fin__links{display:grid;gap:12px}
+  .ph-tel{font-size:clamp(1.15rem,2vw,1.7rem);border-bottom:2px solid var(--rojo);width:fit-content}
+  .ph-bola{display:grid;place-items:center;text-align:center;width:168px;aspect-ratio:1;border-radius:50%;flex:none;
+    background:#cf0a0a;color:#fff!important;font-weight:700;line-height:1.25;padding:22px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .ph-bola:hover{transform:scale(1.07)}
+  @media (max-width:1250px){.ph-hero__foto{right:-8vw}}
+  @media (max-width:899px){
+    .ph-hero__foto{height:62%;top:calc(64px + 44vw);right:50%;transform:translateX(46%)}
+    .ph-hero__nombre{width:calc(100vw - 2*var(--borde) + 2*var(--aire));height:calc(46vw + 2*var(--aire));top:calc(70px - var(--aire))}
+    .ph-hero::after{height:50%;background:linear-gradient(to top,#0a0a0a 46%,transparent)}
+    .ph-hero__pie{grid-template-columns:1fr auto;gap:16px;bottom:26px}
+    .ph-hero__pie .ph-dato{grid-column:1/-1;grid-row:2}
+    .ph-hero__pie .ph-dato + .ph-dato{display:none}
+    .ph-cuenta{display:none}
+    .ph-sobre__fijo{grid-template-columns:1fr;align-content:center;gap:26px}
+    .ph-marco{order:-1;padding:10px}
+    .ph-marco img{aspect-ratio:4/3}
+    .ph-enlace{margin-top:22px}
+    .ph-mes{grid-template-columns:1fr}
+    .ph .ph-mes h3{padding-top:0}
+    .ph-gira__l{flex-direction:column;gap:14px}
+    .ph-gira__l li:not(:last-child)::after{display:none}
+    .ph-vida{grid-template-columns:1fr 1fr;gap:36px 22px}
+    .ph-voces{grid-template-columns:1fr}
+    .ph-tienda{grid-template-columns:1fr 1fr}
+    .ph-tienda>div{grid-column:1/-1;margin-bottom:20px}
+    .ph-news{grid-template-columns:1fr}
+    .ph-news .ph-news__ok{grid-column:1}
+    .ph-fin__pie{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:480px){.ph-vida{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    .js .ph-sobre{height:auto}.js .ph-sobre__fijo{position:static}
+    .ph *{transition:none!important;animation:none!important}
+  }
+</style>

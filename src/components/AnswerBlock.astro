@@ -6,18 +6,22 @@ interface Props { kicker?: string; title: string }
 const { kicker = "En resumen", title } = Astro.props;
 ---
 <section class="answer section">
-  <div class="container readcol">
-    <p class="eyebrow">{kicker}</p>
-    <h2 class="answer__title">{title}</h2>
+  <div class="container answer__grid">
+    <div>
+      <p class="eyebrow">{kicker}</p>
+      <h2 class="answer__title">{title}</h2>
+    </div>
     <div class="answer__body"><slot /></div>
   </div>
 </section>
 
 <style>
-  .answer{padding-bottom:20px}
-  .answer__title{margin:0 0 18px}
-  .answer__body :global(p){color:var(--text);font-size:1.08rem;line-height:1.65;margin:0 0 12px}
+  .answer{border-top:1px solid var(--line)}
+  .answer__grid{display:grid;grid-template-columns:calc(36vw - 40px) 1fr;gap:26px 40px;align-items:start}
+  .answer__title{margin:0;font-size:clamp(2rem,3vw,3rem)}
+  .answer__body{max-width:var(--read)}
+  .answer__body :global(p){color:var(--text);font-size:1.1rem;line-height:1.65;margin:0 0 16px}
   .answer__body :global(p:last-child){margin-bottom:0}
-  .answer__body :global(strong){color:#fff}
-  .answer__body :global(a){color:var(--acc)}
+  .answer__body :global(strong){color:var(--hueso)}
+  @media (max-width:899px){.answer__grid{grid-template-columns:1fr}}
 </style>

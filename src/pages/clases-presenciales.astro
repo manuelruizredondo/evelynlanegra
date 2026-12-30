@@ -29,7 +29,8 @@ const ciudades: Ciudad[] = [
     intro: "Evelyn «La Negra» —DJ, organizadora, periodista y maestra— lleva más de dos décadas enseñando salsa y bachata tradicional en Barcelona. Aprende a bailar desde la raíz, divirtiéndote.",
     academy: "BS Dance Center",
     address: "Carrer de Josep Royo 26 · Sant Adrià de Besòs",
-    price: "Consultar por WhatsApp",
+    price: "25 € al mes por curso",
+    tarifas: [{ precio: "25 €", unidad: "al mes", detalle: "Por curso" }],
     dias: [
       { dia: "Jueves", clases: [
         { hora: "18:20", estilo: "Salsa Cubana", nivel: "nivel 0" },
@@ -84,7 +85,7 @@ const faqs = [
   { q: "¿Qué días hay clases de salsa y bachata en Ibiza?", a: "De lunes a miércoles por la tarde, desde las 18:30, en Davinia Van Praag Dance Academy (Calle Sa Real 1, Ibiza). Hay salsa, bachata, rueda de casino y expresión corporal, en niveles desde cero hasta avanzado. Tienes el horario completo más arriba." },
   { q: "¿Puedo empezar desde cero?", a: "Sí. En Barcelona puedes empezar con la salsa cubana nivel 0, los jueves a las 18:20; los grupos de bachata son de nivel 3 y 4, así que si tienes dudas con tu nivel, escríbeme. En Ibiza hay grupos de inicio los martes, bachata a las 20:30 y salsa a las 21:30, y los miércoles a las 21:30 una clase que mezcla salsa y bachata." },
   { q: "¿Necesito venir con pareja?", a: "No. En las clases se va rotando, así que puedes apuntarte sola o solo sin problema." },
-  { q: "¿Cuánto cuestan las clases?", a: "En Ibiza, 40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar. En Barcelona, pregúntame el precio por WhatsApp." },
+  { q: "¿Cuánto cuestan las clases?", a: "En Ibiza, 40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar. En Barcelona, 25 € al mes por curso." },
   { q: "¿Qué se aprende en las clases de bachata tradicional?", a: `La bachata de raíz, la dominicana: la pisada, el conteo y la musicalidad, para que el pie responda a lo que oyes. Si quieres saber de dónde viene y cómo suena, lee la <a href="/bachata-dominicana/">guía de la bachata dominicana</a>.` },
   { q: "¿Cómo reservo mi plaza?", a: `Escríbeme por <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp al 659 09 06 96</a> o rellena el formulario de esta página con tu ciudad y tu nivel. Te confirmo horario, precio y plaza disponible.` },
   { q: "¿Hay clases online?", a: `El <a href="/curso-online-bachata-dominicana/">curso online de bachata tradicional</a> está en preparación: deja tu email en la lista de espera y te aviso cuando abra. Si ya enseñas danza, tienes el <a href="/profesora-bachata-dominicana/">máster de bachata tradicional</a> por Zoom.` },
@@ -139,7 +140,7 @@ const mapsUrl = (c: Ciudad) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.academy}, ${c.address.replace(/ · /g, ", ")}`)}`;
 ---
 <Base
-  title="Clases de bachata dominicana y salsa en Barcelona e Ibiza · La Negra"
+  title="Clases de bachata dominicana y salsa en Barcelona e Ibiza"
   description="Clases de bachata dominicana (tradicional) y salsa con Evelyn «La Negra»: los jueves en Barcelona (BS Dance Center) y de lunes a miércoles en Ibiza, desde cero."
   transparentHeader={true}
 >
@@ -161,8 +162,8 @@ const mapsUrl = (c: Ciudad) =>
       tarde en Davinia Van Praag Dance Academy: salsa, bachata, rueda de casino y expresión corporal,
       con grupos desde cero hasta avanzado.</p>
     <p>No necesitas pareja, porque en clase se rota. Aprenderás la bachata desde la raíz: la pisada,
-      el conteo y la musicalidad. En Ibiza las tarifas empiezan en 40 € al mes; en Barcelona, consulta
-      el precio. Para reservar plaza, escribe por <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp
+      el conteo y la musicalidad. En Ibiza las tarifas empiezan en 40 € al mes; en Barcelona,
+      cada curso cuesta 25 € al mes. Para reservar plaza, escribe por <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp
       al 659 09 06 96</a> o rellena el formulario de abajo con tu ciudad y tu nivel.</p>
   </AnswerBlock>
 
@@ -193,21 +194,6 @@ const mapsUrl = (c: Ciudad) =>
           </div>
         </div>
 
-        {c.tarifas && (
-          <div class="tarifas">
-            <h3 class="tarifas__title">Tarifas</h3>
-            <ul class="tarifas__grid">
-              {c.tarifas.map((tf) => (
-                <li class="tarifa">
-                  <p class="tarifa__precio">{tf.precio}{tf.unidad && <span class="tarifa__unidad"> {tf.unidad}</span>}</p>
-                  <p class="tarifa__detalle">{tf.detalle}</p>
-                </li>
-              ))}
-            </ul>
-            {c.tarifasNota && <p class="tarifas__nota">{c.tarifasNota}</p>}
-          </div>
-        )}
-
         <div class="city__sched">
           {c.dias.map(({ dia, clases }) => (
             <div class="day-card">
@@ -224,71 +210,75 @@ const mapsUrl = (c: Ciudad) =>
             </div>
           ))}
         </div>
+
+        {c.tarifas && c.tarifas.length > 1 && (
+          <div class="tarifas">
+            <h3 class="tarifas__title">Tarifas</h3>
+            <ul class="tarifas__grid">
+              {c.tarifas.map((tf) => (
+                <li class="tarifa">
+                  <p class="tarifa__precio">{tf.precio}{tf.unidad && <span class="tarifa__unidad"> {tf.unidad}</span>}</p>
+                  <p class="tarifa__detalle">{tf.detalle}</p>
+                </li>
+              ))}
+            </ul>
+            {c.tarifasNota && <p class="tarifas__nota">{c.tarifasNota}</p>}
+          </div>
+        )}
       </div>
     </section>
   ))}
 
   <Faq items={faqs} title="Preguntas sobre las clases presenciales" kicker="Dudas" />
 
-  <ContactForm name="contacto-presencial" title="Reserva tu plaza"
+  <ContactForm ciudades={["Barcelona", "Ibiza"]} name="contacto-presencial" title="Reserva tu plaza"
     note="Dime ciudad y nivel y te confirmo horarios, precios y plaza disponible." />
 
   <script type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
 </Base>
 
 <style>
-  .city{padding:64px 0}
-  .city + .city{border-top:1px solid var(--line)}
+  .city{padding:clamp(70px,9vw,130px) 0;border-top:1px solid var(--line);scroll-margin-top:var(--header-h)}
+  .city-title{font-size:clamp(4rem,15vw,15rem);letter-spacing:-.025em;line-height:1;margin:0 0 10px -.02em}
+  .city-sub{font-size:clamp(1.15rem,1.8vw,1.5rem);color:var(--text);margin:0}
 
-  .city-title{font-family:"Mona Sans","Lato",sans-serif;font-weight:900;
-    font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.015em;text-transform:uppercase;color:#fff;
-    line-height:.9;font-stretch:122%;font-variation-settings:"wght" 900,"wdth" 122;margin:0 0 6px}
-  .city-sub{font-size:clamp(1.1rem,2.2vw,1.5rem);color:var(--muted);font-weight:600;margin:0}
-
-  /* Fila: imagen + intro (imagen alterna de lado con --flip) */
-  .city__lead{display:grid;grid-template-columns:0.82fr 1fr;gap:46px;align-items:center;margin:30px 0 36px}
+  .city__lead{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(30px,5vw,80px);align-items:start;margin:clamp(30px,4vw,60px) 0 clamp(36px,4vw,60px)}
+  .city__lead--flip{grid-template-columns:1fr .85fr}
   .city__lead--flip .city__media{order:2}
-  .city__media img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;
-    border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.35)}
-  .city__intro{color:var(--text);font-size:1.05rem;line-height:1.6;margin:0 0 24px;max-width:52ch}
-  .city__facts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 26px}
-  .city__facts dt{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:700;margin-bottom:5px}
-  .city__facts dd{margin:0;color:#fff;font-size:.95rem;line-height:1.45}
-  .maps-link{color:#fff;text-decoration:none;display:inline-block}
-  .maps-link:hover{color:var(--acc);text-decoration:none}
-  .maps-link__cta{display:inline-flex;align-items:center;gap:5px;margin-top:6px;
-    color:var(--acc);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-  .maps-link:hover .maps-link__cta{text-decoration:underline}
+  .city__media img{display:block;width:100%;height:auto}
+  .city__intro{color:var(--hueso);font-size:clamp(1.2rem,1.9vw,1.65rem);font-weight:500;line-height:1.35;letter-spacing:-.01em;margin:0 0 34px;max-width:36ch}
+  .city__facts{margin:0 0 34px;border-top:1px solid var(--line)}
+  .city__facts > div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .city__facts dt{color:var(--gris)}
+  .city__facts dd{margin:0;color:var(--hueso);line-height:1.45}
+  .maps-link{color:var(--hueso);display:inline-block}
+  .maps-link:hover{color:#fff;text-decoration:none}
+  .maps-link__cta{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
+  .maps-link__cta svg{color:var(--rojo)}
 
-  /* Horario en day-cards (misma tarjeta en ambas ciudades) */
-  /* Tarifas */
-  .tarifas{margin:44px 0 10px}
-  .tarifas__title{color:#fff;font-size:1.35rem;margin:0 0 18px}
-  .tarifas__grid{list-style:none;margin:0;padding:0;display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
-  .tarifa{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
-  .tarifa__precio{margin:0 0 6px;color:var(--acc);font-weight:700;font-size:1.7rem;line-height:1.1}
-  .tarifa__unidad{color:var(--muted);font-weight:600;font-size:.85rem}
-  .tarifa__detalle{margin:0;color:var(--text);font-size:.92rem;line-height:1.45}
-  .tarifas__nota{margin:16px 0 0;color:var(--muted);font-size:.85rem}
-  .city__sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,300px));gap:18px}
-  .day-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px 22px}
-  .day-card__name{font-size:1.05rem;text-transform:uppercase;letter-spacing:.08em;color:#fff;
-    margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  /* Horario: un día por tarjeta */
+  .city__sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .day-card{background:#151516;padding:26px 24px 16px}
+  .day-card__name{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,3vw,2.8rem);line-height:1;color:var(--rojo);margin:0 0 16px}
   .day-card__list{list-style:none;margin:0;padding:0}
-  .day-card__list li{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:baseline;
-    padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-  .day-card__list li:last-child{border-bottom:0}
-  .day-card__time{color:var(--acc);font-weight:700;font-size:.85rem;font-variant-numeric:tabular-nums}
-  .day-card__style{color:#fff;font-weight:600;font-size:.96rem}
-  .day-card__level{grid-column:2;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
+  .day-card__list li{display:grid;grid-template-columns:76px 1fr;gap:2px 12px;align-items:baseline;padding:14px 0;border-top:1px solid #333336}
+  .day-card__time{color:var(--hueso);font-weight:700;font-variant-numeric:tabular-nums}
+  .day-card__style{color:var(--hueso);font-weight:600}
+  .day-card__level{grid-column:2;color:var(--gris);font-size:.92rem}
+
+  .tarifas{margin-top:clamp(40px,5vw,70px)}
+  .tarifas__title{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,3vw,2.8rem);line-height:1;margin:0 0 20px}
+  .tarifas__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 16px}
+  .tarifa{border-top:2px solid var(--hueso);padding-top:16px}
+  .tarifa__precio{margin:0 0 8px;color:var(--hueso);font-weight:900;font-stretch:75%;font-size:clamp(2.2rem,3.2vw,3rem);line-height:1}
+  .tarifa__unidad{color:var(--gris);font-weight:400;font-stretch:100%;font-size:1rem}
+  .tarifa__detalle{margin:0;color:var(--text);font-size:.98rem;line-height:1.45}
+  .tarifas__nota{margin:24px 0 0;color:var(--gris);font-size:.95rem}
 
   @media (max-width:820px){
-    .city__lead{grid-template-columns:1fr;gap:26px}
+    .city__lead,.city__lead--flip{grid-template-columns:1fr}
     .city__lead--flip .city__media{order:0}
-    .city__media{max-width:420px}
-    .city__facts{grid-template-columns:1fr 1fr}
-    .city__sched{grid-template-columns:1fr}
+    .city__facts > div{grid-template-columns:80px 1fr}
     .tarifas__grid{grid-template-columns:1fr 1fr}
   }
 </style>

@@ -22,12 +22,11 @@ const { items } = Astro.props;
 </nav>
 
 <style>
-  .crumbs ol{list-style:none;display:flex;align-items:center;gap:10px;margin:0;padding:0;
-    font-size:.82rem;font-weight:600;min-width:0}
-  .crumbs li{display:flex;align-items:center;min-width:0}
-  .crumbs a{color:var(--muted);text-decoration:none;white-space:nowrap}
-  .crumbs a:hover{color:var(--acc);text-decoration:none}
-  .crumbs__sep{color:#4a4a4e;flex:0 0 auto}
-  .crumbs__current{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media (max-width:600px){ .crumbs__current{max-width:45vw} }
+  .crumbs ol{list-style:none;display:flex;align-items:center;gap:10px;margin:0;padding:0;font-size:.92rem;min-width:0}
+  .crumbs li{display:flex;align-items:center;min-width:0;margin:0}
+  .crumbs a{color:var(--gris);white-space:nowrap}
+  .crumbs a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:4px}
+  .crumbs__sep{color:#6d6d72;flex:none}
+  .crumbs__current{display:block!important;color:var(--hueso);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (max-width:600px){.crumbs__current{max-width:45vw}}
 </style>

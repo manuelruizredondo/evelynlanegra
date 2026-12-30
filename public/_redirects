@@ -8,10 +8,15 @@
 /es/keeper-galeria                 /keeper-galeria/                    301
 /es/keeper-galeria-eventos-2025    /keeper-galeria-eventos-2025/       301
 /es/keeper-galeria-eventos-2026    /keeper-galeria-eventos-2026/       301
-/es/clases-de-baile-en-barcelona   /clases-de-baile-en-barcelona/      301
-/es/clases-de-baile-en-ibiza       /clases-de-baile-en-ibiza/          301
+/es/clases-de-baile-en-barcelona   /clases-presenciales/#barcelona     301
+/es/clases-de-baile-en-ibiza       /clases-presenciales/#ibiza         301
+/es/clases-de-baile-ibiza-en-diciembre  /clases-presenciales/#ibiza    301
+/es/keeper                         /keeper-galeria/                    301
+/es/aviso-legal                    /aviso-legal/                       301
+/es/se-dice-bachata-dominicana     /bachata-dominicana/                301
+/es/top10-salsa-bachata-merengue   /spotify/                           301
 
-# Resto de páginas no migradas -> sitio original en vivo
+# Resto de páginas sin equivalente aquí (galerías de fotos, top 10 por mes, inglés) -> sitio original
 /es/*   https://www.lanegrasalsa.com/es/:splat   301
 /en/*   https://www.lanegrasalsa.com/en/:splat   301
 

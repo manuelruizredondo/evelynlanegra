@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { site } from "../../data/site";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { relacionados } from "../../data/relacionados";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -11,6 +12,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+const otros = await relacionados(post.slug);
 const { title, seoTitle, description, date, cover } = post.data;
 const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 const url = new URL(`/blog/${post.slug}/`, Astro.site).href;
@@ -40,7 +42,7 @@ const schema = {
   ],
 };
 ---
-<Base title={seoTitle ?? `${title} · Blog · La Negra`} description={description} image={cover ?? undefined} hasAlternates={false}>
+<Base title={seoTitle ?? (title.length <= 49 ? `${title} · La Negra` : title)} description={description} image={cover ?? undefined} hasAlternates={false}>
   <article class="post">
     <header class="post__head">
       <div class="container">
@@ -52,15 +54,12 @@ const schema = {
       </div>
     </header>
 
-    {cover && (
-      <div class="post__cover container">
-        <img src={cover} alt={title} width="1200" height="675" />
-      </div>
-    )}
-
     <div class="container">
-      <div class="prose post__body">
-        <Content />
+      <div class="post__grid">
+        {cover && <div class="post__cover"><img src={cover} alt={title} /></div>}
+        <div class="prose post__body">
+          <Content />
+        </div>
       </div>
 
       <aside class="post__author">
@@ -75,6 +74,11 @@ const schema = {
           </p>
         </div>
       </aside>
+
+      <nav class="post__mas" aria-label="Artículos relacionados">
+        <h2>Sigue leyendo</h2>
+        <ul>{otros.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.data.title}</a></li>)}</ul>
+      </nav>
 
       <aside class="post__cta">
         <h2>¿Bailamos?</h2>
@@ -94,46 +98,38 @@ const schema = {
 </Base>
 
 <style>
-  .post__head{padding:calc(var(--header-h) + 40px) 0 24px}
-  /* Columna de lectura: 760px centrada en la página, texto alineado a la izquierda */
-  .post__col{max-width:var(--read);margin-inline:auto}
-  /* Migas de pan */
-  .crumbs ol{list-style:none;display:flex;align-items:center;gap:10px;margin:0;padding:0;
-    font-size:.82rem;font-weight:600;min-width:0}
-  .crumbs li{display:flex;align-items:center;min-width:0}
-  .crumbs a{color:var(--muted);text-decoration:none;white-space:nowrap}
-  .crumbs a:hover{color:var(--acc);text-decoration:none}
-  .crumbs__sep{color:#4a4a4e;flex:0 0 auto}
-  .crumbs__current{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media (max-width:600px){
-    .crumbs__current{max-width:45vw}
+  .post__head{padding:calc(var(--header-h) + 40px) 0 clamp(30px,4vw,56px)}
+  .post__date{color:var(--gris);margin:44px 0 14px}
+  .post__title{font-size:clamp(2.8rem,7vw,6.8rem);max-width:13em;margin:0}
+  /* La portada (casi siempre un cartel) va entera, en la columna de la izquierda */
+  .post__cover img{display:block;width:100%;max-width:520px;height:auto;max-height:76vh;object-fit:contain;object-position:left top;margin-bottom:36px}
+  .post__body{color:var(--text)}
+  @media (min-width:1200px){
+    .post__grid{display:grid;grid-template-columns:calc(var(--lat) - 60px) 1fr;column-gap:60px}
+    .post__cover{align-self:start;position:sticky;top:calc(var(--header-h) + 24px)}
+    .post__body.prose{grid-column:2;margin:0}
   }
-  .post__date{color:var(--acc);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 8px}
-  .post__title{font-family:var(--serif);font-style:italic;font-weight:500;color:#fff;
-    font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;max-width:20ch;margin:0}
-  .post__cover{margin:12px auto 40px}
-  .post__cover img{width:100%;max-width:var(--read);margin-inline:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
-  .post__body{max-width:var(--read);margin-inline:auto;color:#fff}
-  .post__body :global(p),.post__body :global(li),.post__body :global(strong){color:#fff}
-  .post__body :global(h2){font-family:var(--serif);font-style:italic;color:#fff;font-size:1.6rem;margin:1.8em 0 .5em}
-  .post__body :global(blockquote){border-left:3px solid var(--acc);margin:1.4em 0;padding:.2em 0 .2em 20px;
-    color:#fff;font-style:italic}
+  .post__body :global(strong){color:var(--hueso)}
+  .post__body :global(h2){margin:1.9em 0 .6em}
+  .post__body :global(> :first-child){margin-top:0}
   .post__body :global(ol),.post__body :global(ul){padding-left:1.3em;line-height:1.7}
   .post__body :global(li){margin-bottom:.4em}
   .post__body :global(hr){border:0;border-top:1px solid var(--line);margin:2.4em 0}
-  .post__body :global(a){color:var(--acc)}
-  .post__author{max-width:var(--read);margin:44px auto 0;display:flex;gap:18px;align-items:flex-start;
-    padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
-  .post__author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 auto}
-  .post__author-name{color:#fff;font-weight:700;margin:0 0 6px;font-size:.95rem}
-  .post__author-bio{color:var(--text);font-size:.9rem;line-height:1.55;margin:0}
-  .post__author-bio a{color:var(--acc)}
-  @media (max-width:600px){.post__author{flex-direction:column}}
 
-  .post__cta{max-width:var(--read);margin:44px auto 90px;padding:34px;border:1px solid var(--line);
-    border-radius:18px;background:var(--bg2);text-align:center}
-  .post__cta h2{color:#fff;margin:0 0 .3em}
-  .post__cta p{color:var(--text);margin:0 0 22px}
-  .post__cta p a{color:var(--acc)}
-  .post__cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .post__author,.post__mas{max-width:var(--read);margin:60px 0 0 var(--lat)}
+  .post__author{display:flex;gap:20px;align-items:flex-start;padding:26px;background:#151516}
+  .post__author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+  .post__author-name{color:var(--hueso);font-weight:700;margin:0 0 6px}
+  .post__author-bio{color:var(--text);font-size:.98rem;line-height:1.55;margin:0}
+  .post__mas h2{font-size:clamp(1.8rem,2.8vw,2.5rem);margin:0 0 18px}
+  .post__mas ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .post__mas li{border-bottom:1px solid var(--line)}
+  .post__mas li a{display:block;padding:18px 0;font-size:1.1rem;font-weight:600;text-decoration:none!important}
+  .post__mas li a:hover{color:var(--acc-t)!important}
+
+  .post__cta{margin:clamp(80px,10vw,140px) 0;border-top:1px solid var(--line);padding-top:clamp(50px,6vw,80px)}
+  .post__cta h2{font-size:clamp(3.4rem,12vw,11rem);margin:0 0 .15em}
+  .post__cta p{color:var(--text);font-size:1.1rem;max-width:56ch;margin:0 0 28px}
+  .post__cta-btns{display:flex;gap:14px;flex-wrap:wrap}
+  @media (max-width:600px){.post__author{flex-direction:column}}
 </style>

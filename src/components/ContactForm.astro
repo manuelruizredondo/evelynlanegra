@@ -3,20 +3,30 @@
 import { getLocale, localize, ui } from "../i18n";
 const locale = getLocale(Astro.url);
 const f = ui[locale].form;
-const { title = "¿Tienes alguna pregunta?", name = "contacto", note } = Astro.props;
+const { title = "¿Tienes alguna pregunta?", name = "contacto", note, ciudades = [] } = Astro.props;
 const action = localize("/gracias/", locale);
 const privacy = localize("/privacidad/", locale);
 ---
 <section class="section" id="contacto">
-  <div class="container readcol">
-    <h2>{title}</h2>
-    {note && <p class="cform__note">{note}</p>}
+  <div class="container contacto">
+    <div>
+      <h2>{title}</h2>
+      {note && <p class="cform__note">{note}</p>}
+    </div>
     <form name={name} method="POST" action={action} data-netlify="true" netlify-honeypot="bot-field" class="cform">
       <input type="hidden" name="form-name" value={name} />
       <p hidden><label>{f.noFill}: <input name="bot-field" /></label></p>
       <label>{f.nombre}<input type="text" name="nombre" required /></label>
       <label>{f.email}<input type="email" name="email" required /></label>
       <label>{f.telefono}<input type="tel" name="telefono" /></label>
+      {ciudades.length > 0 && (
+        <label>{locale === "it" ? "Città" : "Ciudad"}
+          <select name="ciudad" required>
+            <option value="">{locale === "it" ? "Scegli" : "Elige"}</option>
+            {ciudades.map((c: string) => <option>{c}</option>)}
+          </select>
+        </label>
+      )}
       <label>{f.mensaje}<textarea name="mensaje" rows="5" required></textarea></label>
       <label class="cform__consent">
         <input type="checkbox" name="consentimiento" value="si" required />
@@ -28,18 +38,13 @@ const privacy = localize("/privacidad/", locale);
 </section>
 
 <style>
-  .cform{display:grid;gap:16px;margin-top:22px}
-  .cform label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:#fff;font-size:.78rem;
-    text-transform:uppercase;letter-spacing:.05em}
-  .cform input,.cform textarea{
-    font:inherit;font-weight:400;padding:13px 16px;border:1px solid var(--line);border-radius:10px;width:100%;
-    background:var(--bg2);color:#fff;
-  }
-  .cform input::placeholder,.cform textarea::placeholder{color:var(--muted)}
-  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--acc)}
-  .cform button{justify-self:start;border:0}
-  .cform__consent{flex-direction:row;align-items:flex-start;gap:10px;
-    text-transform:none;letter-spacing:0;font-weight:400;font-size:.85rem;color:var(--text)}
-  .cform__consent input{width:auto;margin-top:2px;accent-color:var(--acc)}
-  .cform__consent a{color:var(--acc)}
+  .contacto{display:grid;grid-template-columns:calc(36vw - 40px) 1fr;gap:34px 40px;align-items:start}
+  .contacto h2{margin:0;font-size:clamp(2.6rem,5.4vw,5rem)}
+  .cform__note{color:var(--gris);max-width:36ch;margin:20px 0 0}
+  .cform{display:grid;gap:20px;max-width:var(--read)}
+  .cform label{display:flex;flex-direction:column;gap:8px}
+  .cform button{justify-self:start}
+  .cform label.cform__consent{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--gris)}
+  .cform__consent a{color:var(--hueso);text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px}
+  @media (max-width:899px){.contacto{grid-template-columns:1fr}}
 </style>
