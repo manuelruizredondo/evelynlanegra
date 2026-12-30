@@ -1,0 +1,29 @@
+public/llms.txt
+  s_606f43a662a13d::t_b74f751eb72ab6 12
+src/data/slider.ts
+  s_606f43a662a13d::t_ed652232ce1e30 52-54,56-57
+src/pages/clases-presenciales.astro
+  s_606f43a662a13d::t_cb7eb02c6a0c19 25-27,34-38,83,85,104,158-160
+src/pages/index.astro
+  s_606f43a662a13d::t_3a7b96b74e4f48 34-35
+src/pages/it/clases-presenciales.astro
+  s_606f43a662a13d::t_3d5e8ed755cc8d 23-25,32-36,74,76,104-106
+src/pages/it/index.astro
+  s_606f43a662a13d::t_6fca85c23b0aa8 27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7b62a8897dbc9372335946e2c68eb0c0ef2a50a7",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
