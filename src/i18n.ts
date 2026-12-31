@@ -48,6 +48,8 @@ export const ui = {
     tagline: "Salsa y bachata dominicana, desde la raíz",
     credit: "Diseño y desarrollo a partir del sitio original",
     idioma: "Idioma",
+    saltar: "Saltar al contenido",
+    todas: "Todas las páginas",
     menu: "Menú", abrir: "Abrir menú", cerrar: "Cerrar menú",
     // Enlaces a la vista en ordenador; el resto, en el menú
     top: [
@@ -150,6 +152,8 @@ export const ui = {
     tagline: "Salsa e bachata dominicana, dalla radice",
     credit: "Design e sviluppo a partire dal sito originale",
     idioma: "Lingua",
+    saltar: "Vai al contenuto",
+    todas: "Tutte le pagine",
     menu: "Menu", abrir: "Apri il menu", cerrar: "Chiudi il menu",
     top: [
       { href: "/clases-presenciales/", label: "Lezioni" },

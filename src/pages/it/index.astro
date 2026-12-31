@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Portada from "../../components/Portada.astro";
 import { site } from "../../data/site";
+import { eventosGira } from "../../data/gira";
 import { vigente } from "../../data/vigencia";
 
 const faqs = [
@@ -45,6 +46,7 @@ const schemaEventos = [
     url: site.whatsapp,
   },
 ].filter((e) => vigente(e.endDate ?? e.startDate));
+const eventos = [...schemaEventos, ...eventosGira("it", Astro.site!)];
 ---
 <Base
   title="Evelyn La Negra · Maestra e DJ di salsa e bachata dominicana"
@@ -55,6 +57,6 @@ const schemaEventos = [
   <Portada faqs={faqs} />
 </Base>
 
-{schemaEventos.length > 0 && (
-  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": schemaEventos })} />
+{eventos.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": eventos })} />
 )}

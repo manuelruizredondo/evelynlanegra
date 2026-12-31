@@ -2,10 +2,14 @@
 // Mapa interactivo de la gira, dibujado con puntos (sin Google Maps ni servicios externos).
 // Fechas y coordenadas: src/data/gira.ts · contornos: public/media/mapa-gira.json (scripts/gen-mapa.py)
 import { giraPorMeses } from "../data/gira";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
 import { getLocale } from "../i18n";
 
 const locale = getLocale(Astro.url);
 const meses = giraPorMeses(locale);
+// La huella hace que, si se regenera el mapa, nadie se quede con el viejo en caché
+const contornos = `/media/mapa-gira.json?v=${createHash("sha1").update(fs.readFileSync("public/media/mapa-gira.json")).digest("hex").slice(0, 8)}`;
 const fechas = meses.flatMap((m) => m.fechas);
 const t = {
   es: {
@@ -22,7 +26,7 @@ const t = {
   },
 }[locale];
 ---
-<div class="mapa" data-mapa data-t={JSON.stringify(t.js)}>
+<div class="mapa" data-mapa data-contornos={contornos} data-t={JSON.stringify(t.js)}>
   <h3 class="mapa__t">{t.titulo}</h3>
   <div class="mapa__meses" role="group" aria-label={t.grupo}>
     <button type="button" data-mes="-1" aria-pressed="true">{t.todas}</button>
@@ -51,8 +55,8 @@ const t = {
 </div>
 
 <script>
-  type Fecha = { mes: number; ciudad: string; pais: string; cuando: string; evento: string; lat: number; lon: number };
-  type Lugar = { x: number; y: number; ciudad: string; ids: number[]; el: HTMLButtonElement; ancho: number };
+  type Fecha = { mes: number; ciudad: string; pais: string; dia: string; cuando: string; evento: string; lat: number; lon: number };
+  type Lugar = { x: number; y: number; ciudad: string; ids: number[]; el: HTMLButtonElement; ancho: number; mitad: number };
   type Vista = [number, number, number]; // centro x, centro y, píxeles por grado
 
   const raiz = document.querySelector<HTMLElement>("[data-mapa]")!;
@@ -78,7 +82,7 @@ const t = {
     el.type = "button"; el.className = "pin";
     el.innerHTML = '<i></i><span></span>';
     cajaPines.append(el);
-    lugares.push({ x: f.lon, y, ciudad: f.ciudad, ids: [i], el, ancho: 0 });
+    lugares.push({ x: f.lon, y, ciudad: f.ciudad, ids: [i], el, ancho: 0, mitad: 13 });
   });
   const lugarDe = (i: number) => lugares.find((l) => l.ids.includes(i))!;
 
@@ -87,6 +91,8 @@ const t = {
   let grupos = new Map<HTMLElement, Lugar[]>();
   const enMes = () => fechas.map((_, i) => i).filter((i) => mes < 0 || fechas[i].mes === mes);
   const visibles = () => lugares.filter((l) => l.ids.some((i) => mes < 0 || fechas[i].mes === mes));
+  // Con un mes elegido, cada pin lleva dentro sus días: «8», «13–18», «18 · 25»
+  const diasDe = (...ls: Lugar[]) => ls.flatMap((l) => l.ids).filter((i) => fechas[i].mes === mes).sort((a, b) => a - b).map((i) => fechas[i].dia.replace(/ al | y | e |-/, "–")).join(" · ");
   const aPantalla = (x: number, y: number) => [(x - v[0]) * v[2] + fx, (y - v[1]) * v[2] + fy];
 
   const dibujar = () => {
@@ -123,28 +129,53 @@ const t = {
     const juntos: { l: Lugar; x: number; y: number; m: Lugar[] }[] = [];
     for (const l of orden) {
       const [x, y] = aPantalla(l.x, l.y);
-      const g = juntos.find((o) => o.l !== sel && Math.hypot(o.x - x, o.y - y) < 32);
+      const g = juntos.find((o) => o.l !== sel && (mes < 0 ? Math.hypot(o.x - x, o.y - y) < 32 : Math.abs(o.x - x) < 66 && Math.abs(o.y - y) < 32));
       if (g) g.m.push(l); else juntos.push({ l, x, y, m: [l] });
     }
+    const total = (g: { m: Lugar[] }) => g.m.reduce((t, l) => t + l.ids.filter((i) => mes < 0 || fechas[i].mes === mes).length, 0);
+    const rotulo = (g: { m: Lugar[] }) => mes < 0 ? (g.m.length > 1 ? String(total(g)) : "") : g.m.length > 1 && total(g) > 3 ? `${total(g)} ${T.fechas}` : diasDe(...g.m);
+    // las píldoras con días son anchas: se juntan también las que se tocarían por su ancho
+    if (mes >= 0) {
+      const medio = (g: { m: Lugar[] }) => rotulo(g).length * 3.9 + 12;
+      for (let otra = true; otra; ) {
+        otra = false;
+        for (let i = 0; i < juntos.length && !otra; i++) for (let j = i + 1; j < juntos.length; j++) {
+          const a = juntos[i], b = juntos[j];
+          if (a.l === sel || Math.abs(a.y - b.y) >= 32 || Math.abs(a.x - b.x) >= medio(a) + medio(b)) continue;
+          a.m.push(...b.m); juntos.splice(j, 1); otra = true; break;
+        }
+      }
+    }
     grupos = new Map(juntos.map((g) => [g.l.el, g.m]));
-    const ocupado = juntos.map((g) => ({ a: g.x - 13, b: g.x + 13, c: g.y - 10, d: g.y + 10, g }));
     for (const l of lugares) l.el.hidden = !grupos.has(l.el);
     for (const g of juntos) {
+      const el = g.l.el;
+      const num = rotulo(g);
+      el.classList.toggle("pin--dia", mes >= 0);
+      if (el.firstChild!.textContent !== num) { el.firstChild!.textContent = num; g.l.mitad = 0; }
+      if (!g.l.mitad) { g.l.mitad = mes < 0 ? 13 : (el.firstChild as HTMLElement).offsetWidth / 2; el.style.setProperty("--mitad", `${g.l.mitad}px`); }
+    }
+    // un grupo pegado al borde se corre hacia dentro para que se lean todos los días
+    if (mes >= 0) for (const g of juntos) if (g.m.length > 1 && g.x > 0 && g.x < W) g.x = limita(g.x, g.l.mitad + 6, W - g.l.mitad - 6);
+    const ocupado = juntos.map((g) => ({ a: g.x - g.l.mitad, b: g.x + g.l.mitad, c: g.y - 12, d: g.y + 12, g }));
+    for (const g of juntos) {
       const el = g.l.el, varios = g.m.length > 1;
-      const n = g.m.reduce((t, l) => t + l.ids.filter((i) => mes < 0 || fechas[i].mes === mes).length, 0);
+      const n = total(g);
       const fuera = g.x < -20 || g.y < -20 || g.x > W + 20 || g.y > H + 20;
       el.style.transform = `translate(${g.x}px,${g.y}px)`;
       el.style.visibility = fuera ? "hidden" : "";
       el.classList.toggle("pin--grupo", varios);
       el.classList.toggle("pin--sel", g.l === sel);
-      const texto = varios ? "" : g.l.ciudad, num = varios ? String(n) : "";
+      const texto = varios ? "" : g.l.ciudad;
       if (el.lastChild!.textContent !== texto) { el.lastChild!.textContent = texto; g.l.ancho = 0; }
-      if (el.firstChild!.textContent !== num) el.firstChild!.textContent = num;
-      const aria = varios ? `${n} ${T.zona}` : `${g.l.ciudad}, ${T.ver}`;
+      const aria = varios ? `${n} ${T.zona}${mes < 0 ? "" : `: ${diasDe(...g.m)}`}` : `${g.l.ciudad}, ${mes < 0 ? "" : `${diasDe(g.l)}, `}${T.ver}`;
       if (el.getAttribute("aria-label") !== aria) el.setAttribute("aria-label", aria);
       if (varios) continue;
       g.l.ancho ||= (el.lastChild as HTMLElement).offsetWidth;
-      const caja = { a: g.x + 12, b: g.x + 18 + g.l.ancho, c: g.y - 10, d: g.y + 10, g };
+      // si el nombre no cabe por la derecha, va a la izquierda del pin
+      const izq = !fuera && g.x + g.l.mitad + 10 + g.l.ancho > W;
+      el.classList.toggle("pin--izq", izq);
+      const caja = { a: izq ? g.x - g.l.mitad - 6 - g.l.ancho : g.x + g.l.mitad, b: izq ? g.x - g.l.mitad : g.x + g.l.mitad + 6 + g.l.ancho, c: g.y - 10, d: g.y + 10, g };
       const choca = g.l !== sel && ocupado.some((o) => o.g !== g && caja.a < o.b && caja.b > o.a && caja.c < o.d && caja.d > o.c);
       el.classList.toggle("pin--mudo", choca);
       if (!choca) ocupado.push(caja);
@@ -214,7 +245,7 @@ const t = {
     actual = i; mostrar();
     const l = lugarDe(i);
     const cerca = Math.min(...lugares.filter((o) => o !== l).map((o) => Math.hypot(o.x - l.x, o.y - l.y)));
-    volar([l.x, l.y, limita(42 / cerca, 8, 80)]);
+    volar([l.x, l.y, limita((mes < 0 ? 42 : 76) / cerca, 8, 80)]);
   };
 
   meses.forEach((b) => b.addEventListener("click", () => { marcarMes(Number(b.dataset.mes)); verTodo(); }));
@@ -278,7 +309,7 @@ const t = {
     if (!e.isIntersecting) return;
     ojo.disconnect();
     try {
-      const datos = await (await fetch("/media/mapa-gira.json")).json();
+      const datos = await (await fetch(raiz.dataset.contornos!)).json();
       const trazo = (anillos: number[][]) => {
         const p = new Path2D();
         for (const r of anillos) {
@@ -328,6 +359,13 @@ const t = {
   .mapa .pin--sel{z-index:2}
   .pin--sel i::before{inset:7px;box-shadow:0 0 0 4px #0a0a0a,0 0 0 6px #fff}
   .pin--sel span{left:18px}
+  /* con un mes elegido, el pin es una píldora con los días */
+  .pin--dia i{left:0;top:-14px;width:max-content;min-width:28px;height:28px;padding:0 9px;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pin--dia i::before,.pin--dia:hover i::before{inset:0;border-radius:99px;background:#cf0a0a}
+  .pin--dia:hover i::before{inset:-3px}
+  .pin--dia span{left:calc(var(--mitad,14px) + 3px)}
+  .pin--dia.pin--sel span{left:calc(var(--mitad,14px) + 9px)}
+  .mapa .pin--izq span{left:auto;right:calc(var(--mitad,13px) + 3px)}
 
   .mapa__ficha{position:absolute;left:16px;bottom:16px;z-index:5;width:310px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:#1a1a1c;padding:22px}
   .mapa__ficha p{margin:0}

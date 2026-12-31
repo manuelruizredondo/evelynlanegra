@@ -56,14 +56,14 @@ const schema = {
 
     <div class="container">
       <div class="post__grid">
-        {cover && <div class="post__cover"><img src={cover} alt={title} /></div>}
+        {cover && <div class="post__cover"><img src={cover} alt="" sizes="(min-width: 1200px) 33vw, (min-width: 570px) 520px, 92vw" fetchpriority="high" /></div>}
         <div class="prose post__body">
           <Content />
         </div>
       </div>
 
       <aside class="post__author">
-        <img src="/img/evelyn.png" alt="Evelyn «La Negra»" width="72" height="72" loading="lazy" />
+        <img src="/img/evelyn.png" alt="Evelyn «La Negra»" width="72" height="72" sizes="130px" loading="lazy" />
         <div>
           <p class="post__author-name">Evelyn Viana Lovera · «La Negra»</p>
           <p class="post__author-bio">

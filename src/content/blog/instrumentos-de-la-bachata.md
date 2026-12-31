@@ -1,7 +1,7 @@
 ---
 title: "Los instrumentos de la bachata: requinto, güira, bongó, segunda y bajo"
 seoTitle: "Instrumentos de la bachata: los 5 y qué hace cada uno"
-description: "La bachata tiene cinco instrumentos: requinto, segunda, bajo, güira y bongó. Qué hace cada uno, cómo reconocerlos al oído y cómo bailarlos. Por Evelyn «La Negra»."
+description: "La bachata tiene cinco instrumentos: requinto, segunda, bajo, güira y bongó. Qué hace cada uno, cómo reconocerlos al oído y cómo bailarlos."
 date: 2026-07-18
 tags: ["bachata dominicana", "musicalidad", "instrumentos"]
 cover: "/media/clases-barcelona.jpg"

@@ -28,7 +28,7 @@ const historico = localize("/la-negra-en-accion/", locale);
             <video
               class="mslide__media"
               data-src={s.src}
-              poster={s.poster}
+              data-poster={s.poster}
               muted
               loop
               playsinline
@@ -281,6 +281,12 @@ const historico = localize("/la-negra-en-accion/", locale);
 
     // Vídeos: play/pausa según visibilidad (en bucle; se silencian al salir de pantalla)
     const videos = Array.from(track.querySelectorAll<HTMLVideoElement>("[data-ms-video]"));
+    // La carátula se pide al acercarse: puesta en «poster» se bajaría nada más abrir la página
+    const cerca = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting && v.dataset.poster) { v.poster = v.dataset.poster; cerca.unobserve(v); }
+    }), { rootMargin: "800px" });
+    videos.forEach((v) => cerca.observe(v));
     if (videos.length) {
       const tryPlay = () => {
         const vw = window.innerWidth || document.documentElement.clientWidth;

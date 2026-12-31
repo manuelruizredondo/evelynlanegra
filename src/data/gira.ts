@@ -1,6 +1,7 @@
 // World Tour 2027: única lista de fechas de la web (portada, mapa y versión italiana).
 // Las dos listas van en el mismo orden: si añades o quitas una fecha, hazlo en las dos.
 import type { Locale } from "../i18n";
+import { vigente } from "./vigencia";
 
 export const ANIO_GIRA = 2027;
 type Mes = { mes: string; items: { place: string; date: string; event: string }[] };
@@ -130,7 +131,7 @@ const coordenadas: Record<string, [number, number]> = {
 };
 
 export interface FechaGira {
-  mes: number; ciudad: string; pais: string; dia: string; cuando: string; evento: string; lat: number; lon: number;
+  mes: number; ciudad: string; pais: string; dia: string; cuando: string; inicio: string; fin: string; evento: string; lat: number; lon: number;
 }
 
 /** Fechas agrupadas por mes, con ciudad y país separados y sus coordenadas. */
@@ -151,8 +152,24 @@ export function giraPorMeses(locale: Locale): { mes: string; pasado: boolean; fe
         const cuando = locale === "it"
           ? (cruza ? `${cruza[1]} ${mes} – ${cruza[2]} giugno` : `${f.date} ${mes}`)
           : (cruza ? `${cruza[1]} de ${mes} al ${cruza[2]} de junio` : `${f.date} de ${mes}`);
-        return { mes: i, ciudad, pais, dia: f.date, cuando, evento: f.event, lat: c[0], lon: c[1] };
+        const [d1, d2 = d1] = f.date.match(/\d+/g)!;
+        const iso = (m: number, d: string) => `${ANIO_GIRA}-${String(m + 1).padStart(2, "0")}-${d.padStart(2, "0")}`;
+        return { mes: i, ciudad, pais, dia: f.date, cuando, inicio: iso(i, d1), fin: iso(cruza ? i + 1 : i, d2), evento: f.event, lat: c[0], lon: c[1] };
       }),
     };
   });
 }
+
+/** Las fechas que quedan de la gira, como eventos de schema.org (las mismas que se ven en la portada). */
+export const eventosGira = (locale: Locale, site: URL) => giraPorMeses(locale).flatMap((m) => m.fechas).filter((f) => vigente(f.fin)).map((f) => ({
+  "@type": "DanceEvent",
+  name: `${f.evento} · ${f.ciudad}`,
+  startDate: f.inicio,
+  endDate: f.fin,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: { "@type": "Place", name: f.ciudad, address: { "@type": "PostalAddress", addressLocality: f.ciudad, addressCountry: f.pais || (locale === "it" ? "Spagna" : "España") } },
+  image: [new URL("/media/world-tour-2027.jpg", site).href],
+  performer: { "@id": new URL("#evelyn", site).href },
+  url: new URL(locale === "it" ? "/it/#world-tour" : "/#world-tour", site).href,
+}));

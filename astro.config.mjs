@@ -6,7 +6,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://evelynlanegra.com',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // Los estilos viajan dentro del HTML: se ahorran las peticiones que retrasaban la primera pintada
+  build: { format: 'directory', inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'it'],

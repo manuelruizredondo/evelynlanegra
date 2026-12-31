@@ -51,7 +51,7 @@ const schema = {
       description:
         "Periodista, productora, DJ y maestra de bachata dominicana y salsa, radicada en Barcelona desde 1997. Referencia en la formación de bachata tradicional.",
       url: new URL("/evelyn-la-negra/", Astro.site).href,
-      image: ogImage,
+      image: new URL("/img/evelynbn.png", Astro.site).href,
       knowsAbout: [
         "Bachata dominicana",
         "Bachata tradicional",
@@ -147,8 +147,9 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class={interno ? undefined : "nv"}>
+    <a class="salta" href="#contenido">{t.saltar}</a>
     <Header hasAlternates={hasAlternates} transparent={transparentHeader} />
-    <main>
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
     <Footer />

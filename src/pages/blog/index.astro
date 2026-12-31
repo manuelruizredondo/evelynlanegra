@@ -26,9 +26,9 @@ const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long"
   <section class="section">
     <div class="container">
       <div class="posts">
-        {posts.map((p) => (
+        {posts.map((p, i) => (
           <a class="postcard" href={`/blog/${p.slug}/`}>
-            {p.data.cover && <img class="postcard__img" src={p.data.cover} alt="" loading="lazy" />}
+            {p.data.cover && <img class="postcard__img" src={p.data.cover} alt="" sizes="(min-width: 1000px) 31vw, 92vw" data-recorte="0.8" {...(i < 1 ? { fetchpriority: "high" } : { loading: "lazy" })} />}
             <div class="postcard__body">
               <span class="postcard__date">{fmt(p.data.date)}</span>
               <h2 class="postcard__title">{p.data.title}</h2>

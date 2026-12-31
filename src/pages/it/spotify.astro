@@ -24,14 +24,14 @@ const firstWithEmbed = tops.find((t) => playlistId(t.embed));
 ---
 <Base
   title="I miei TOP 10 su Spotify · Salsa, Bachata e Merengue"
-  description="Le liste TOP 10 di Evelyn La Negra su Spotify: salsa, bachata e merengue per riempire la pista, mese dopo mese. Ascoltale senza uscire dal sito."
+  description="Le liste TOP 10 di Evelyn La Negra su Spotify: salsa, bachata e merengue per riempire la pista, mese dopo mese."
 >
   <PageIntro
     kicker="Spotify"
     title="I miei <em>TOP 10</em> su Spotify."
     lead={[
       "Ogni mese, la mia selezione di salsa, bachata e merengue per riempire la pista.",
-      `Scegli un mese e parte qui, oppure <a href="${site.spotify}" target="_blank" rel="noopener">seguimi su Spotify</a>.`,
+      `${firstWithEmbed ? "Scegli un mese e parte qui" : "Scegli un mese per aprirlo su Spotify"}, oppure <a href="${site.spotify}" target="_blank" rel="noopener">seguimi su Spotify</a>.`,
     ]}
     cue="Il jukebox"
   />
@@ -48,10 +48,10 @@ const firstWithEmbed = tops.find((t) => playlistId(t.embed));
       </div>
 
       <!-- Lista de meses -->
-      <div class="jukebox__list" role="list" aria-label="Liste per mese">
+      <div class="jukebox__list" role="group" aria-label="Liste per mese">
         {tops.map((t, i) => (
-          <button class="track" role="listitem" data-track data-id={playlistId(t.embed)}
-            data-fallback={site.spotify} aria-label={`TOP 10 · ${t.mes}`}>
+          <button class="track" data-track data-id={playlistId(t.embed)}
+            data-fallback={site.spotify}>
             <img class="track__cover" src={t.cover} alt="" loading="lazy" />
             <span class="track__meta">
               <span class="track__n">{String(i + 1).padStart(2, "0")}</span>
