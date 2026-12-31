@@ -1,0 +1,85 @@
+astro.config.mjs
+  s_606f43a662a13d::t_8b1b79fa5d1fa5 9-10
+netlify.toml
+  s_606f43a662a13d::t_1e8dd32723002c 30-53
+package.json
+  s_606f43a662a13d::t_281eaedb2e6652 8
+scripts/imagenes.mjs
+  s_606f43a662a13d::t_7b50cf76e5c9bf 1-97
+src/components/Footer.astro
+  s_606f43a662a13d::t_484344d8abf283 25,36,49,90
+src/components/Header.astro
+  s_606f43a662a13d::t_70a2b7bed9aa18 12-14,28-29,39,55
+src/components/MapaGira.astro
+  s_606f43a662a13d::t_222e1ba0561220 5-6,11-12,29,58-59,85,94-95,132,135-148,151-160,163,169,171,175-178,248,312,362-368
+src/components/MediaSlider.astro
+  s_606f43a662a13d::t_a4cd1bb32d4009 31,284-289
+src/components/Portada.astro
+  s_606f43a662a13d::t_3fade465d3f28b 130,156,177,307,322-326,336-342,350-353,445-450,562
+src/components/WaitlistForm.astro
+  s_606f43a662a13d::t_b9370d531e3718 65
+src/content/blog/instrumentos-de-la-bachata.md
+  s_606f43a662a13d::t_dbf7d07205d22a 4
+src/content/blog/limites-y-respeto-al-bailar.md
+  s_606f43a662a13d::t_31ac583a25b70b 4
+src/content/blog/salsa-bachata-escenario-social.md
+  s_606f43a662a13d::t_fefa02a51828b1 4
+src/data/gira.ts
+  s_606f43a662a13d::t_df34ccca06bddd 4,134,155-157,162-175
+src/i18n.ts
+  s_606f43a662a13d::t_659a37589a0e66 51-52,155-156
+src/layouts/Base.astro
+  s_606f43a662a13d::t_9de728811364a3 54,150,152
+src/pages/404.astro
+  s_606f43a662a13d::t_3e1bc2e684b213 4
+src/pages/bachata-dominicana.astro
+  s_606f43a662a13d::t_743fe159f69a0e 67
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_d6cda800aa36eb 59,66
+src/pages/blog/index.astro
+  s_606f43a662a13d::t_9a375fe0901797 29,31
+src/pages/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_9d42dcdcf45377 29
+src/pages/evelyn-la-negra.astro
+  s_606f43a662a13d::t_3fab37bef6c788 16,45,55
+src/pages/index.astro
+  s_606f43a662a13d::t_53cb8b907a3c9c 5,79,90-91
+src/pages/it/404.astro
+  s_606f43a662a13d::t_4c7d38c3187844 4
+src/pages/it/curso-online-bachata-dominicana.astro
+  s_606f43a662a13d::t_711017fd1c1fbd 29
+src/pages/it/evelyn-la-negra.astro
+  s_606f43a662a13d::t_5dc5f45edfa8df 7,16,45,55
+src/pages/it/index.astro
+  s_606f43a662a13d::t_033834bfbddba1 5,49,60-61
+src/pages/it/logotipos.astro
+  s_606f43a662a13d::t_5878630f5bb982 12
+src/pages/it/profesora-bachata-dominicana.astro
+  s_606f43a662a13d::t_2b44af8c5ee781 27
+src/pages/it/spotify.astro
+  s_606f43a662a13d::t_9c73cc771c0231 27,34,51,53-54
+src/pages/logotipos.astro
+  s_606f43a662a13d::t_0f15bd14c90b88 12
+src/pages/profesora-bachata-dominicana.astro
+  s_606f43a662a13d::t_22ac502ca25dc1 36
+src/pages/spotify.astro
+  s_606f43a662a13d::t_da7c137845d891 27,34,51,53-54
+src/styles/global.css
+  s_606f43a662a13d::t_be6d14c8ae272f 143-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d259cfca373ece736a5dcb928e3d4983af298008",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
