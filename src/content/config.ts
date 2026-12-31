@@ -19,9 +19,11 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
     // Tops del mes: listas de canciones con su enlace. El siguiente mes es otro .md con otras listas.
+    mes: z.string().optional(), // «Enero 2027»: con esto, el top más nuevo sale en la cajita de la portada
     listas: z.array(z.object({
       titulo: z.string(),
       id: z.string(),
+      youtube: z.string().optional(), // lista entera: lo que va detrás de «playlist?list=». Tiene que ser pública u oculta, no privada
       temas: z.array(tema),
       extras: z.array(z.object({ titulo: z.string(), temas: z.array(tema) })).default([]),
     })).default([]),

@@ -124,6 +124,9 @@ const t = T[locale];
 const posts = locale === "es"
   ? (await getCollection("blog", ({ data }) => !data.draft)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   : [];
+// El top más nuevo, para la cajita de la primera pantalla
+const top = posts.find((p) => p.data.mes && p.data.listas.length);
+const temas = top?.data.listas.reduce((n, l) => n + l.temas.length + l.extras.reduce((m, e) => m + e.temas.length, 0), 0);
 const fecha = (d: Date) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 const tarjetas = t.tarjetas.filter((p) => vigente(p.hasta)).map((p) => ({ ...p, href: p.href.startsWith("/") ? ir(p.href) : p.href }));
 const camisetas = [
@@ -142,7 +145,16 @@ const camisetas = [
         <div class="ph-hero__pie">
           <p class="ph-rol" set:html={t.rol} />
           <p class="ph-dato">{t.dato1}</p>
-          <p class="ph-dato">{t.dato2}</p>
+          <div class="ph-hero__dcha">
+            {top && (
+              <a class="ph-top" href={`/blog/${top.slug}/`}>
+                <span class="ph-top__ico" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="ph-top__txt"><b>Top salsa y bachata</b><span>{top.data.mes} · {temas} temas</span></span>
+                <span class="ph-top__ir" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 5 7 7-7 7" /></svg></span>
+              </a>
+            )}
+            <p class="ph-dato">{t.dato2}</p>
+          </div>
           <a class="ph-baja" href="#clases"><span>Scroll</span><i aria-hidden="true"></i></a>
         </div>
         <span class="ph-punto" data-punto aria-hidden="true"></span>
@@ -554,6 +566,27 @@ const camisetas = [
     width:calc(min(52vw,92vh) + 2*var(--aire));height:calc(min(31vw,55vh) + 2*var(--aire));touch-action:pan-y}
   .ph-hero__pie{position:absolute;z-index:3;inset:auto var(--borde) 40px;display:grid;
     grid-template-columns:1.5fr 1.3fr 1fr auto;gap:40px;align-items:end}
+  .ph-hero__dcha{min-width:0}
+  /* cajita translúcida con el top del mes; en ordenador sobresale por encima de «Scroll» */
+  .ph-top{display:flex;align-items:center;gap:14px;width:max-content;margin-bottom:24px;padding:12px;background:rgba(30,30,33,.55);
+    -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(236,234,228,.14);transition:background .25s}
+  .ph-top:hover{background:rgba(52,52,56,.62)}
+  .ph-top__ico{flex:none;display:flex;align-items:flex-end;justify-content:center;gap:4px;width:56px;height:56px;padding:15px 0;background:var(--rojo-boton)}
+  .ph-top__ico i{width:4px;height:100%;background:#fff;transform-origin:bottom;transform:scaleY(.45)}
+  .ph-top__ico i:nth-child(2){transform:scaleY(1)}
+  .ph-top__ico i:nth-child(3){transform:scaleY(.65)}
+  .ph-top__ico i:nth-child(4){transform:scaleY(.85)}
+  .ph-top:hover .ph-top__ico i{animation:ph-barra .9s ease-in-out infinite alternate}
+  .ph-top__ico i:nth-child(2){animation-delay:-.5s!important}
+  .ph-top__ico i:nth-child(3){animation-delay:-.25s!important}
+  .ph-top__ico i:nth-child(4){animation-delay:-.7s!important}
+  @keyframes ph-barra{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+  .ph-top__txt{flex:1;min-width:0;line-height:1.3}
+  .ph-top__txt b,.ph-top__txt span{display:block}
+  .ph-top__txt b{color:var(--hueso);font-weight:700;font-size:1.05rem}
+  .ph-top__txt span{color:#c9c9cd;font-size:.92rem;margin-top:2px}
+  .ph-top__ir{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:6px;border-radius:50%;background:var(--hueso);color:#0a0a0a;transition:transform .25s}
+  .ph-top:hover .ph-top__ir{transform:translateX(3px)}
   .ph-rol{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:.95}
   .ph-dato{color:var(--gris);font-size:1rem;line-height:1.5;max-width:36ch}
   .ph-baja{display:flex;align-items:flex-end;gap:14px;font-weight:200;letter-spacing:.04em}
@@ -661,13 +694,23 @@ const camisetas = [
     background:#cf0a0a;color:#fff!important;font-weight:700;line-height:1.25;padding:22px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
   .ph-bola:hover{transform:scale(1.07)}
   @media (max-width:1250px){.ph-hero__foto{right:-8vw}}
+  /* columna estrecha: cajita más compacta para no salirse del margen */
+  @media (min-width:900px) and (max-width:1150px){
+    .ph-top{gap:10px;padding:10px}
+    .ph-top__ico{width:44px;height:44px;padding:11px 0;gap:3px}
+    .ph-top__txt b{font-size:.98rem}
+    .ph-top__txt span{font-size:.86rem}
+    .ph-top__ir{width:20px;margin:0;background:none;color:var(--hueso)}
+  }
   @media (max-width:899px){
     .ph-hero__foto{height:62%;top:calc(64px + 44vw);right:50%;transform:translateX(46%)}
     .ph-hero__nombre{width:calc(100vw - 2*var(--borde) + 2*var(--aire));height:calc(46vw + 2*var(--aire));top:calc(70px - var(--aire))}
     .ph-hero::after{height:50%;background:linear-gradient(to top,#0a0a0a 46%,transparent)}
     .ph-hero__pie{grid-template-columns:1fr auto;gap:16px;bottom:26px}
-    .ph-hero__pie .ph-dato{grid-column:1/-1;grid-row:2}
-    .ph-hero__pie .ph-dato + .ph-dato{display:none}
+    .ph-hero__pie .ph-dato{grid-column:1/-1;grid-row:3}
+    .ph-hero__dcha{grid-column:1/-1;grid-row:1}
+    .ph-hero__dcha .ph-dato{display:none}
+    .ph-top{width:100%;margin-bottom:4px;padding:10px}
     .ph-cuenta{display:none}
     .ph-sobre__fijo{grid-template-columns:1fr;align-content:center;gap:26px}
     .ph-marco{order:-1;padding:10px}
@@ -690,6 +733,11 @@ const camisetas = [
     .ph-news{grid-template-columns:1fr}
     .ph-news .ph-news__ok{grid-column:1}
     .ph-fin__pie{flex-direction:column;align-items:flex-start}
+  }
+  /* móvil con poca altura: sin el párrafo, la cajita baja y no tapa la cara */
+  @media (max-width:899px) and (max-height:720px){
+    .ph-hero__pie:has(.ph-top)>.ph-dato{display:none}
+    .ph-top__ico{width:48px;height:48px;padding:12px 0}
   }
   @media (max-width:480px){.ph-vida{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){

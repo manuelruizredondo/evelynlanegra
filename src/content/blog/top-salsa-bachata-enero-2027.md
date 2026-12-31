@@ -5,9 +5,11 @@ description: "La lista de enero de 2027 de Evelyn «La Negra»: salsa, novedades
 date: 2026-12-31
 tags: ["música", "salsa", "bachata dominicana"]
 cover: "/media/evelyn-auriculares.webp"
+mes: "Enero 2027"
 listas:
   - titulo: "Top salsa"
     id: "salsa"
+    # youtube: "PLRsKyjxk7VoE" # activar cuando la lista sea pública u oculta
     temas:
       - { tema: "Afincao", artista: "Tony Succar y Gilberto Santa Rosa", yt: "GqMUMo0F1yo", spotify: "1tfWjRGAYwHbtrmeaoovdm" }
       - { tema: "Loco x Volver", artista: "Maluma y Grupo Niche", yt: "_W8164oJJiA", spotify: "0mgL9pctMdfsBfaGyRJjqJ" }
@@ -34,6 +36,7 @@ listas:
           - { tema: "Es posible", artista: "El Noro y Primera Clase", yt: "WHP5iB9NYww", spotify: "7xYMwgBTQ3ycrvG6L37yXe" }
   - titulo: "Top novedades de bachata"
     id: "bachata"
+    # youtube: "PLIrBvOP9o55E" # activar cuando la lista sea pública u oculta
     temas:
       - { tema: "Alma rota", artista: "Dalvin La Melodía y El Blachy", yt: "tmM4V-Rn39A", spotify: "1PcFWaVib2MUwJRTFByJeT" }
       - { tema: "La última bachata", artista: "Romeo Santos y Prince Royce", yt: "orEaBAoZoTk", spotify: "37SYD80d0jkdXGb54fdFfY", nota: "Vídeo de estreno" }
@@ -54,6 +57,7 @@ listas:
           - { tema: "Una bachatera", artista: "Tony Lozano y DerekVinci", yt: "UFcmkXLH-eI", spotify: "7iShiAq6yBEuEEX9IziQEb" }
   - titulo: "Top novedades de bachata tradicional"
     id: "bachata-tradicional"
+    # youtube: "PLLkTVFj2xHdM" # activar cuando la lista sea pública u oculta
     temas:
       - { tema: "Santos", artista: "El Chaval de la Bachata y Yenddi", yt: "m9KRmM7zhWY", spotify: "5SGQl8Dnyq07yO2Yxe8lb0" }
       - { tema: "Vanidosa", artista: "El Chacal y Luis Vargas", yt: "BSrWfVC_l4k", spotify: "2CFW0TPSLlw7TKwb626Gpz" }
