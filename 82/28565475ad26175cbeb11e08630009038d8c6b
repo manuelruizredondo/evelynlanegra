@@ -1,0 +1,27 @@
+src/components/MapaGira.astro
+  s_606f43a662a13d::t_18d32040c07010 212-221
+src/content/blog/que-es-el-mambo-en-la-bachata.md
+  s_606f43a662a13d::t_c41e4edeeb5de0 20-23,32-35,42-45
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_449624753ccb7e 100-115,135-147
+src/pages/cookies.astro
+  s_606f43a662a13d::t_315db69932ad6c 26
+src/pages/it/cookies.astro
+  s_606f43a662a13d::t_890526801e4bb1 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "8228565475ad26175cbeb11e08630009038d8c6b",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
