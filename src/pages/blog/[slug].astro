@@ -97,6 +97,22 @@ const schema = {
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </Base>
 
+<script>
+  // Fragmentos de canciones: YouTube solo se carga al pulsar. Sin JavaScript, el enlace abre YouTube en ese minuto.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-yt]").forEach((a) => a.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    // que no suenen dos canciones a la vez
+    document.querySelectorAll<HTMLIFrameElement>(".oir iframe").forEach((f) => f.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', "*"));
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?start=${a.dataset.t}&autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.title = a.dataset.titulo ?? "YouTube";
+    a.replaceWith(f); f.focus();
+  }));
+</script>
+
 <style>
   .post__head{padding:calc(var(--header-h) + 40px) 0 clamp(30px,4vw,56px)}
   .post__date{color:var(--gris);margin:44px 0 14px}
@@ -115,6 +131,19 @@ const schema = {
   .post__body :global(ol),.post__body :global(ul){padding-left:1.3em;line-height:1.7}
   .post__body :global(li){margin-bottom:.4em}
   .post__body :global(hr){border:0;border-top:1px solid var(--line);margin:2.4em 0}
+
+  .post__body :global(.oir){margin:1.6em 0 2em}
+  .post__body :global(.oir iframe){display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:0;margin:0}
+  .post__body :global(.oir__play){position:relative;display:block;padding:26px 110px 26px 26px;background:#151516;color:var(--hueso);text-decoration:none;transition:background .2s}
+  .post__body :global(.oir__play:hover){background:#1f1f21}
+  .post__body :global(.oir__play:focus-visible){outline:2px solid #fff;outline-offset:3px}
+  .post__body :global(.oir__play span){display:block}
+  .post__body :global(.oir__parte){font-weight:700;color:var(--acc-t)}
+  .post__body :global(.oir__tema){font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(1.7rem,4vw,2.5rem);line-height:1;margin:8px 0 10px}
+  .post__body :global(.oir__quien){color:var(--gris);font-size:.98rem}
+  .post__body :global(.oir__play::before){content:"";position:absolute;right:26px;top:50%;width:60px;height:60px;margin-top:-30px;border-radius:50%;background:var(--rojo-boton);transition:transform .25s}
+  .post__body :global(.oir__play:hover::before){transform:scale(1.07)}
+  .post__body :global(.oir__play::after){content:"";position:absolute;right:46px;top:50%;margin-top:-11px;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
 
   .post__author,.post__mas{max-width:var(--read);margin:60px 0 0 var(--lat)}
   .post__author{display:flex;gap:20px;align-items:flex-start;padding:26px;background:#151516}

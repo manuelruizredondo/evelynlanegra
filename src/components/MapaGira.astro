@@ -209,8 +209,16 @@ const t = {
   const encuadre = (ls: Lugar[], tope = 45): Vista => {
     const xs = ls.map((l) => l.x), ys = ls.map((l) => l.y);
     const a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys);
-    const s = Math.min((2 * Math.min(fx, W - fx) - 130) / Math.max(b - a, 0.01), (H - 130) / Math.max(d - c, 0.01), tope);
-    return [(a + b) / 2, (c + d) / 2, s];
+    const s = Math.min((2 * Math.min(fx, W - fx) - 130) / Math.max(b - a, 0.01), (H - 150) / Math.max(d - c, 0.01), tope);
+    // si la ficha flota encima del mapa y taparía algún pin, se encuadra en el hueco libre: a su derecha o por encima, y siempre bajo los botones de zoom
+    const caja = q(".mapa__ficha"), libre = caja.offsetLeft + caja.offsetWidth, techo = H - caja.offsetHeight - 16;
+    const flota = getComputedStyle(caja).position === "absolute";
+    const tapa = ls.some((l) => ((l.x - (a + b) / 2) * s + fx) < libre + 48 && ((l.y - (c + d) / 2) * s + fy) > techo - 20);
+    if (!flota || !tapa) return [(a + b) / 2, (c + d) / 2, s];
+    const [mejor] = [[libre, 62, W, H], [0, 62, W, techo]].map(([x0, y0, x1, y1]) => ({
+      s: Math.min((x1 - x0 - 130) / Math.max(b - a, 0.01), (y1 - y0 - 60) / Math.max(d - c, 0.01), tope), cx: (x0 + x1) / 2, cy: (y0 + y1) / 2,
+    })).sort((m, n) => n.s - m.s);
+    return [(a + b) / 2 - (mejor.cx - fx) / mejor.s, (c + d) / 2 - (mejor.cy - fy) / mejor.s, mejor.s];
   };
 
   const mostrar = () => {

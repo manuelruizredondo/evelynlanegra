@@ -17,6 +17,10 @@ Es la sección base, la cantada. La voz lleva el peso, la guitarra acompaña y e
 
 Es el momento de bailar **conversado**: paseo, conexión, juego tranquilo con tu pareja. Aquí no toca disparar todo tu repertorio; toca escuchar y construir.
 
+Un ejemplo: en «Hay amores de más», de Anthony Santos, el derecho se oye en el **0:16**.
+
+<div class="oir"><a class="oir__play" href="https://www.youtube.com/watch?v=cQTg0EKt9rc&t=16s" target="_blank" rel="noopener" data-yt="cQTg0EKt9rc" data-t="16" data-titulo="Hay amores de más, de Anthony Santos"><span class="oir__parte">Escucha el derecho</span><span class="oir__tema">Hay amores de más</span><span class="oir__quien">Anthony Santos · desde el 0:16</span></a></div>
+
 ## 2. El majao: cuando aprieta
 
 Aquí está lo que se olvida siempre. El majao es la sección donde **la percusión cambia y machaca** —de ahí el nombre, de majar—: el bongó pasa a marcar más fuerte y la güira aprieta el patrón. La canción no se ha soltado todavía, pero ya te avisa de que algo viene.
@@ -25,11 +29,19 @@ Para el bailarín es una zona intermedia riquísima: **sube la energía sin lleg
 
 Si bailas el majao igual que el derecho, estás desaprovechando el momento más interesante de la canción.
 
+Escúchalo en «Que fue lo que me hiciste», de Dalvin La Melodía: en el **0:47** tienes un majao.
+
+<div class="oir"><a class="oir__play" href="https://www.youtube.com/watch?v=3IfcGEm_x3A&t=47s" target="_blank" rel="noopener" data-yt="3IfcGEm_x3A" data-t="47" data-titulo="Que fue lo que me hiciste, de Dalvin La Melodía"><span class="oir__parte">Escucha el majao</span><span class="oir__tema">Que fue lo que me hiciste</span><span class="oir__quien">Dalvin La Melodía · desde el 0:47</span></a></div>
+
 ## 3. El mambo: la fiesta
 
 La voz calla y los instrumentos se sueltan. El requinto se dispara, el bongó empuja, la güira va al máximo.
 
 Es un **micromundo dentro de la canción**: los instrumentistas tienen libertad y se lo pasan bien. Y tú también deberías. Es el momento de sacar los pies, jugar con los acentos, pisar fuerte.
+
+Fíjate en «Déjenme seguir bebiendo», de Mayinbito: en el **2:02** hay un corte, justo después de que él diga su propio nombre, y entra el mambo.
+
+<div class="oir"><a class="oir__play" href="https://www.youtube.com/watch?v=GnrRewHm1O0&t=122s" target="_blank" rel="noopener" data-yt="GnrRewHm1O0" data-t="122" data-titulo="Déjenme seguir bebiendo, de Mayinbito"><span class="oir__parte">Escucha el mambo</span><span class="oir__tema">Déjenme seguir bebiendo</span><span class="oir__quien">Mayinbito · desde el 2:02</span></a></div>
 
 ## Por qué esto importa tanto
 
