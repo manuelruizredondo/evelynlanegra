@@ -1,0 +1,25 @@
+src/components/Portada.astro
+  s_606f43a662a13d::t_58dfa7ab9ffd65 127-129,148-157,569-589,697-704,710-713,737-741
+src/components/TopCanciones.astro
+  s_606f43a662a13d::t_a15a0a2b9187fa 13,45-46
+src/content/config.ts
+  s_606f43a662a13d::t_9813c7082fb4d3 22,26
+src/content/blog/top-salsa-bachata-enero-2027.md
+  s_606f43a662a13d::t_7e53aa68b28b8d 8,12,39,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f464078b3f9359ec08876c65cf10ea151a7474c5",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
