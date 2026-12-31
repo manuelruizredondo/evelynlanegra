@@ -1,0 +1,29 @@
+src/components/Portada.astro
+  s_606f43a662a13d::t_8dafa84d89db5d 4,122-127,229-251,625-637,682-687
+src/components/TopCanciones.astro
+  s_606f43a662a13d::t_0cb130996113db 1-65
+src/content/blog/que-es-el-mambo-en-la-bachata.md
+  s_606f43a662a13d::t_2a1a2bff785222 7
+src/content/blog/top-salsa-bachata-enero-2027.md
+  s_606f43a662a13d::t_e48ed56c36fc90 1-79
+src/content/config.ts
+  s_606f43a662a13d::t_422d0f179339b9 3-10,21-27
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_f9fdc1b91e2a13 6,17,43-52,73,117-119,123,127-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2347a2e7b929ead533d9c0e15cffaa060bf59649",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
