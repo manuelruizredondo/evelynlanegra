@@ -4,7 +4,7 @@ seoTitle: "Derecho, majao y mambo: las partes de una bachata"
 description: "Qué son el derecho, el majao y el mambo en una bachata, cómo reconocerlos al oído y cómo bailar cada uno. Explicado por Evelyn «La Negra»."
 date: 2026-08-21
 tags: ["bachata dominicana", "musicalidad", "técnica"]
-cover: "/media/evelyn-social.jpg"
+cover: "/img/evelyn.png"
 ---
 
 **Una bachata tiene tres partes: el derecho, el majao y el mambo.** El derecho es la base cantada; el majao aprieta y sube la intensidad; el mambo es donde los instrumentos se sueltan del todo. Reconocerlas al oído y bailar cada una distinta es de las cosas que más rápido mejoran tu baile.

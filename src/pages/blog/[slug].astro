@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 import { site } from "../../data/site";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import TopCanciones from "../../components/TopCanciones.astro";
 import { relacionados } from "../../data/relacionados";
 
 export async function getStaticPaths() {
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const otros = await relacionados(post.slug);
-const { title, seoTitle, description, date, cover } = post.data;
+const { title, seoTitle, description, date, cover, listas } = post.data;
 const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 const url = new URL(`/blog/${post.slug}/`, Astro.site).href;
 
@@ -39,6 +40,16 @@ const schema = {
         { "@type": "ListItem", position: 3, name: title, item: url },
       ],
     },
+    ...listas.map((l) => ({
+      "@type": "ItemList",
+      name: l.titulo,
+      url: `${url}#${l.id}`,
+      itemListElement: l.temas.map((t, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "MusicRecording", name: t.tema, byArtist: { "@type": "MusicGroup", name: t.artista }, url: `https://open.spotify.com/track/${t.spotify}` },
+      })),
+    })),
   ],
 };
 ---
@@ -59,6 +70,7 @@ const schema = {
         {cover && <div class="post__cover"><img src={cover} alt="" sizes="(min-width: 1200px) 33vw, (min-width: 570px) 520px, 92vw" fetchpriority="high" /></div>}
         <div class="prose post__body">
           <Content />
+          {listas.length > 0 && <TopCanciones listas={listas} />}
         </div>
       </div>
 
@@ -102,14 +114,18 @@ const schema = {
   document.querySelectorAll<HTMLAnchorElement>("a[data-yt]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
+    // en los tops, el mismo botón cierra el vídeo de su fila
+    const abierto = a.closest(".oir")!.querySelector("iframe");
+    if (abierto) { abierto.remove(); a.setAttribute("aria-expanded", "false"); return; }
     // que no suenen dos canciones a la vez
     document.querySelectorAll<HTMLIFrameElement>(".oir iframe").forEach((f) => f.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', "*"));
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?start=${a.dataset.t}&autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?start=${a.dataset.t ?? 0}&autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
     f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
     f.allowFullscreen = true;
     f.title = a.dataset.titulo ?? "YouTube";
-    a.replaceWith(f); f.focus();
+    if ("fila" in a.dataset) { a.closest(".oir")!.append(f); a.setAttribute("aria-expanded", "true"); }
+    else { a.replaceWith(f); f.focus(); }
   }));
 </script>
 
