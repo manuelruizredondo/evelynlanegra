@@ -1,0 +1,230 @@
+---
+import Base from "../layouts/Base.astro";
+import PageIntro from "../components/PageIntro.astro";
+import ContactForm from "../components/ContactForm.astro";
+import AnswerBlock from "../components/AnswerBlock.astro";
+import Faq from "../components/Faq.astro";
+import { site } from "../data/site";
+import { vigente } from "../data/vigencia";
+
+// Landing dedicada de Ibiza: recupera el posicionamiento de la antigua
+// lanegrasalsa.com/es/clases-de-baile-en-ibiza (su página con más tráfico).
+// URL y title con "ibiza" para la coincidencia exacta con "clases de baile ibiza".
+
+type Clase = { hora: string; estilo: string; nivel?: string };
+type Tarifa = { precio: string; unidad?: string; detalle: string };
+
+const academy = "Davinia Van Praag Dance Academy";
+const address = "Calle Sa Real, 1 · Ibiza";
+const inicio = vigente("2027-01-31") ? "Lunes 11 de enero de 2027" : undefined;
+
+const tarifas: Tarifa[] = [
+  { precio: "40 €", unidad: "al mes", detalle: "4 clases de 1 hora" },
+  { precio: "60 €", unidad: "al mes", detalle: "8 clases de 1 hora" },
+  { precio: "100 €", unidad: "al mes", detalle: "Multiclase — todas las que quieras" },
+  { precio: "Consultar", detalle: "Clases particulares" },
+];
+const tarifasNota = "El precio es el mismo sea salsa, bachata o expresión corporal.";
+
+const dias: { dia: string; clases: Clase[] }[] = [
+  { dia: "Lunes", clases: [
+    { hora: "19:30", estilo: "Bachata", nivel: "medio-alto" },
+    { hora: "20:30", estilo: "Salsa Cubana y Rueda", nivel: "medio-alto" },
+    { hora: "21:30", estilo: "Bachata", nivel: "básico 2" },
+    { hora: "22:15", estilo: "Salsa", nivel: "básico 2" },
+  ]},
+  { dia: "Martes", clases: [
+    { hora: "18:30", estilo: "Salsa", nivel: "avanzado · lleno" },
+    { hora: "19:30", estilo: "Expresión Corporal", nivel: "abierto" },
+    { hora: "20:30", estilo: "Bachata", nivel: "inicio" },
+    { hora: "21:30", estilo: "Salsa", nivel: "inicio" },
+  ]},
+  { dia: "Miércoles", clases: [
+    { hora: "19:30", estilo: "Bachata", nivel: "medio" },
+    { hora: "20:30", estilo: "Salsa", nivel: "medio" },
+    { hora: "21:30", estilo: "Mix Salsa + Bachata", nivel: "inicio" },
+  ]},
+];
+
+const faqs = [
+  { q: "¿Dónde son las clases de baile en Ibiza?", a: "En Davinia Van Praag Dance Academy, Calle Sa Real 1, Ibiza. Son de lunes a miércoles por la tarde, con salsa, bachata, rueda de casino y expresión corporal." },
+  { q: "¿Qué días y horarios hay clases de salsa y bachata en Ibiza?", a: "De lunes a miércoles desde las 18:30. Tienes el horario completo, clase a clase, más arriba en esta página." },
+  { q: "¿Puedo empezar desde cero?", a: "Sí. Hay grupos de inicio los martes —bachata a las 20:30 y salsa a las 21:30— y los miércoles a las 21:30 una clase que mezcla salsa y bachata. Son clases de baile para adultos, de cero hasta avanzado." },
+  { q: "¿Necesito venir con pareja?", a: "No. En clase se va rotando, así que puedes apuntarte sola o solo sin problema." },
+  { q: "¿Cuánto cuestan las clases de baile en Ibiza?", a: "40 € al mes por 4 clases de una hora, 60 € por 8 clases o 100 € la multiclase, con todas las clases que quieras. El precio es el mismo sea salsa, bachata o expresión corporal; las particulares, a consultar." },
+  { q: "¿Qué se aprende en las clases de bachata?", a: `La bachata de raíz, la dominicana: la pisada, el conteo y la musicalidad, para que el pie responda a lo que oyes. Si quieres saber de dónde viene y cómo suena, lee la <a href="/bachata-dominicana/">guía de la bachata dominicana</a>.` },
+  { q: "¿Cómo reservo mi plaza?", a: `Escríbeme por <a href="${site.whatsapp}" target="_blank" rel="noopener">WhatsApp al 659 09 06 96</a> o rellena el formulario de esta página. Te confirmo horario, precio y plaza disponible en Ibiza.` },
+];
+
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${academy}, ${address.replace(/ · /g, ", ")}`)}`;
+
+const diaSchema: Record<string, string> = {
+  Lunes: "https://schema.org/Monday", Martes: "https://schema.org/Tuesday", Miércoles: "https://schema.org/Wednesday",
+};
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": new URL("/clases-salsa-bachata-ibiza/#curso-ibiza", Astro.site).href,
+  name: "Clases de baile en Ibiza: salsa y bachata",
+  description: "Clases de salsa, bachata, rueda y expresión corporal en Ibiza, de lunes a miércoles, desde cero hasta avanzado, con Evelyn «La Negra».",
+  url: new URL("/clases-salsa-bachata-ibiza/", Astro.site).href,
+  inLanguage: "es",
+  provider: { "@id": new URL("#lanegrasalsa", Astro.site).href },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: "Onsite",
+    instructor: { "@id": new URL("#evelyn", Astro.site).href },
+    location: {
+      "@type": "Place",
+      name: academy,
+      address: { "@type": "PostalAddress", streetAddress: address.split(" · ")[0], addressLocality: "Ibiza", addressCountry: "ES" },
+    },
+    courseSchedule: {
+      "@type": "Schedule",
+      repeatFrequency: "P1W",
+      byDay: dias.map((d) => diaSchema[d.dia]),
+      startTime: dias.flatMap((d) => d.clases.map((cl) => cl.hora)).sort()[0],
+    },
+  },
+  offers: tarifas.filter((tf) => /^\d/.test(tf.precio)).map((tf) => ({
+    "@type": "Offer", name: tf.detalle, price: tf.precio.replace(/[^\d]/g, ""), priceCurrency: "EUR", category: "Mensual",
+  })),
+};
+---
+<Base
+  title="Clases de baile en Ibiza: salsa y bachata — La Negra"
+  description="Clases de salsa y bachata en Ibiza con Evelyn «La Negra», de lunes a miércoles en Davinia Van Praag (Calle Sa Real 1). Grupos para adultos, desde cero hasta avanzado. Desde 40 €/mes."
+  transparentHeader={true}
+>
+  <PageIntro
+    kicker="Salsa y bachata · Ibiza"
+    title="Clases de baile en <em>Ibiza</em>."
+    lead={[
+      "Salsa, bachata, rueda y expresión corporal — de lunes a miércoles.",
+      "Grupos para adultos, desde cero hasta avanzado, con Evelyn «La Negra».",
+    ]}
+    cue="Horario y precios"
+  />
+
+  <AnswerBlock title="Clases de baile en Ibiza: salsa y bachata">
+    <p><strong>Evelyn «La Negra» da clases de baile en Ibiza</strong> —salsa, bachata dominicana (la
+      tradicional), rueda de casino y expresión corporal— de <strong>lunes a miércoles</strong> por la
+      tarde en <strong>Davinia Van Praag Dance Academy</strong> (Calle Sa Real 1, Ibiza). Son clases
+      para adultos, con grupos <strong>desde cero hasta avanzado</strong>.</p>
+    <p>No necesitas pareja, porque en clase se rota. Aprenderás la bachata desde la raíz: la pisada, el
+      conteo y la musicalidad. Las tarifas empiezan en <strong>40 € al mes</strong>. Para reservar plaza,
+      escribe por <a href={site.whatsapp} target="_blank" rel="noopener">WhatsApp al 659 09 06 96</a> o
+      rellena el formulario de abajo con tu nivel. ¿Estás en Barcelona? Mira también las
+      <a href="/clases-presenciales/#barcelona">clases de los jueves en Barcelona</a>.</p>
+  </AnswerBlock>
+
+  <section id="ibiza" class="city">
+    <div class="container">
+      <h2 class="city-title">Ibiza</h2>
+      <p class="city-sub">Salsa, bachata y rueda, de lunes a miércoles</p>
+
+      <div class="city__lead city__lead--flip">
+        <div class="city__media"><img src="/media/clases-ibiza-enero-2027.jpg" alt="Clases de baile en Ibiza: salsa y bachata con Evelyn La Negra" loading="lazy" /></div>
+        <div class="city__info">
+          <p class="city__intro">Grupos desde cero hasta avanzado. Y los domingos, DJ residente de la sesión Keeper en la isla.</p>
+          <dl class="city__facts">
+            <div><dt>Dónde</dt><dd>
+              <a class="maps-link" href={mapsUrl} target="_blank" rel="noopener">
+                {academy}<br>{address}
+                <span class="maps-link__cta">
+                  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                  Cómo llegar
+                </span>
+              </a>
+            </dd></div>
+            {inicio && <div><dt>Inicio</dt><dd>{inicio}</dd></div>}
+            <div><dt>Precio</dt><dd>Desde 40 € al mes</dd></div>
+          </dl>
+          <div class="city__sched">
+            {dias.map(({ dia, clases }) => (
+              <div class="day-card">
+                <h3 class="day-card__name">{dia}</h3>
+                <ul class="day-card__list">
+                  {clases.map((cl) => (
+                    <li>
+                      <span class="day-card__time">{cl.hora}h</span>
+                      <span class="day-card__style">{cl.estilo}</span>
+                      {cl.nivel && <span class="day-card__level">{cl.nivel}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Reservar plaza</a>
+        </div>
+      </div>
+
+      <div class="tarifas">
+        <h3 class="tarifas__title">Tarifas</h3>
+        <ul class="tarifas__grid">
+          {tarifas.map((tf) => (
+            <li class="tarifa">
+              <p class="tarifa__precio">{tf.precio}{tf.unidad && <span class="tarifa__unidad"> {tf.unidad}</span>}</p>
+              <p class="tarifa__detalle">{tf.detalle}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="tarifas__nota">{tarifasNota}</p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Preguntas sobre las clases de baile en Ibiza" kicker="Dudas" />
+
+  <ContactForm ciudades={["Ibiza"]} name="contacto-ibiza" title="Reserva tu plaza en Ibiza"
+    note="Dime tu nivel y te confirmo horarios, precios y plaza disponible en Ibiza." />
+
+  <script type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
+</Base>
+
+<style>
+  .city{padding:clamp(70px,9vw,130px) 0;border-top:1px solid var(--line);scroll-margin-top:var(--header-h)}
+  .city-title{font-size:clamp(4rem,15vw,15rem);letter-spacing:-.025em;line-height:1;margin:0 0 10px -.02em}
+  .city-sub{font-size:clamp(1.15rem,1.8vw,1.5rem);color:var(--text);margin:0}
+
+  .city__lead{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(30px,5vw,80px);align-items:start;margin:clamp(30px,4vw,60px) 0 clamp(36px,4vw,60px)}
+  .city__lead--flip{grid-template-columns:1fr .85fr}
+  .city__lead--flip .city__media{order:2}
+  .city__media img{display:block;width:100%;height:auto}
+  .city__intro{color:var(--hueso);font-size:clamp(1.2rem,1.9vw,1.65rem);font-weight:500;line-height:1.35;letter-spacing:-.01em;margin:0 0 34px;max-width:36ch}
+  .city__facts{margin:0;border-top:1px solid var(--line)}
+  .city__facts > div{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .city__facts dt{color:var(--gris)}
+  .city__facts dd{margin:0;color:var(--hueso);line-height:1.45}
+  .maps-link{color:var(--hueso);display:inline-block}
+  .maps-link:hover{color:#fff;text-decoration:none}
+  .maps-link__cta{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:4px}
+  .maps-link__cta svg{color:var(--rojo)}
+
+  .city__sched{margin:0 0 34px}
+  .day-card{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .day-card__name{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:1.5rem;line-height:1.05;color:var(--rojo);margin:0}
+  .day-card__list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .day-card__list li{display:grid;grid-template-columns:62px 1fr auto;gap:2px 12px;align-items:baseline;line-height:1.35}
+  .day-card__time{color:var(--hueso);font-weight:700;font-variant-numeric:tabular-nums}
+  .day-card__style{color:var(--hueso);font-weight:600}
+  .day-card__level{color:var(--gris);font-size:.92rem;text-align:right}
+
+  .tarifas{margin-top:clamp(40px,5vw,70px)}
+  .tarifas__title{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,3vw,2.8rem);line-height:1;margin:0 0 20px}
+  .tarifas__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px 16px}
+  .tarifa{border-top:2px solid var(--hueso);padding-top:16px}
+  .tarifa__precio{margin:0 0 8px;color:var(--hueso);font-weight:900;font-stretch:75%;font-size:clamp(2.2rem,3.2vw,3rem);line-height:1}
+  .tarifa__unidad{color:var(--gris);font-weight:400;font-stretch:100%;font-size:1rem}
+  .tarifa__detalle{margin:0;color:var(--text);font-size:.98rem;line-height:1.45}
+  .tarifas__nota{margin:24px 0 0;color:var(--gris);font-size:.95rem}
+
+  @media (max-width:820px){
+    .city__lead,.city__lead--flip{grid-template-columns:1fr}
+    .city__lead--flip .city__media{order:0}
+    .city__facts > div{grid-template-columns:80px 1fr}
+    .day-card{grid-template-columns:1fr;gap:12px}
+    .tarifas__grid{grid-template-columns:1fr 1fr}
+  }
+</style>
