@@ -16,9 +16,10 @@
 /es/se-dice-bachata-dominicana     /bachata-dominicana/                301
 /es/top10-salsa-bachata-merengue   /spotify/                           301
 
-# Resto de páginas sin equivalente aquí (galerías de fotos, top 10 por mes, inglés) -> sitio original
-/es/*   https://www.lanegrasalsa.com/es/:splat   301
-/en/*   https://www.lanegrasalsa.com/en/:splat   301
+# lanegrasalsa.com se ha consolidado aquí: ya no se reenvía nada a ese dominio.
+# Cualquier ruta antigua /es/ o /en/ sin regla específica cae en su portada.
+/es/*   /      301
+/en/*   /en/   301
 
 /propuesta-ln/    /                  301
 /propuesta-sobre/ /evelyn-la-negra/  301
