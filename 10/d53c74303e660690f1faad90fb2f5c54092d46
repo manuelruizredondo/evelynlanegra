@@ -1,0 +1,19 @@
+src/pages/en/clases-salsa-bachata-ibiza.astro
+  s_3981ea5b8a9a0f::t_75353f5404ae53 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "10d53c74303e660690f1faad90fb2f5c54092d46",
+  "prompts": {},
+  "sessions": {
+    "s_3981ea5b8a9a0f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bda59114-3c08-4965-9c09-dedb992adb78",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
