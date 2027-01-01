@@ -119,8 +119,9 @@ const schema = {
     if (abierto) { abierto.remove(); a.setAttribute("aria-expanded", "false"); return; }
     // que no suenen dos canciones a la vez
     document.querySelectorAll<HTMLIFrameElement>(".oir iframe").forEach((f) => f.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', "*"));
+    // con «playlist», YouTube pone solo lo que va en esa lista: por eso lleva también el primer tema
     const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?start=${a.dataset.t ?? 0}&autoplay=1&rel=0&playsinline=1&enablejsapi=1`;
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?start=${a.dataset.t ?? 0}&autoplay=1&rel=0&playsinline=1&enablejsapi=1${a.dataset.lista ? `&playlist=${a.dataset.lista}` : ""}`;
     f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
     f.allowFullscreen = true;
     f.title = a.dataset.titulo ?? "YouTube";
