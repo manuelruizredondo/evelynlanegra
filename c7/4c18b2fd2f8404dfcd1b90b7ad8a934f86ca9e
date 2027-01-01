@@ -1,0 +1,21 @@
+src/components/TopCanciones.astro
+  s_606f43a662a13d::t_8776229aeb5e7e 13-23,55-60,78
+src/pages/blog/[slug].astro
+  s_606f43a662a13d::t_6bdc136c9f381d 122,124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c74c18b2fd2f8404dfcd1b90b7ad8a934f86ca9e",
+  "prompts": {},
+  "sessions": {
+    "s_606f43a662a13d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d85f9d86-93c9-46d3-a7cd-c29c9b254335",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
