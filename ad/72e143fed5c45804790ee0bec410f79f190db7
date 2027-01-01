@@ -1,0 +1,16 @@
+src/pages/clases-presenciales.astro
+  h_49e54f53028400 161,163-164
+src/pages/clases-salsa-bachata-ibiza.astro
+  h_49e54f53028400 1-230
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "ad72e143fed5c45804790ee0bec410f79f190db7",
+  "prompts": {},
+  "humans": {
+    "h_49e54f53028400": {
+      "author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
