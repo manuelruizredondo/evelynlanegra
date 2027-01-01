@@ -22,7 +22,17 @@ const t = {
     lead: "Lezioni, formazioni, eventi e tour: tutto quello che è passato dalla home, anno per anno.",
     activo: "Ora in home", ver: "Vedi la locandina completa:",
   },
+  en: {
+    title: "La Negra in action: archive of posters and videos",
+    description: "All of Evelyn «La Negra»'s posters and videos that have been on the home page: classes, trainings, events and tours, sorted by year.",
+    inicio: "Home", h1: "La Negra in action", kicker: "Archive",
+    lead: "Classes, trainings, events and tours: everything that has been on the home page, year by year.",
+    activo: "Now on the home page", ver: "See the full poster:",
+  },
 }[locale];
+
+// Los nombres y fechas de cada pieza solo están en es/it; en inglés se usan los de español (nombres propios).
+const L: "es" | "it" = locale === "it" ? "it" : "es";
 
 const piezas = [...todas].sort((a, b) => b.fecha.localeCompare(a.fecha));
 const anios = [...new Set(piezas.map((p) => p.fecha.slice(0, 4)))];
@@ -43,15 +53,15 @@ const anios = [...new Set(piezas.map((p) => p.fecha.slice(0, 4)))];
               <li class="hist__item">
                 <div class="hist__media">
                   {p.type === "video" ? (
-                    <video src={p.src} poster={p.poster} controls playsinline preload="none" aria-label={p.nombre[locale]}></video>
+                    <video src={p.src} poster={p.poster} controls playsinline preload="none" aria-label={p.nombre[L]}></video>
                   ) : (
-                    <a href={p.src} target="_blank" rel="noopener" aria-label={`${t.ver} ${p.nombre[locale]}`}>
-                      <img src={p.src} alt={locale === "es" ? p.alt : `${p.nombre.it}, ${p.cuando.it}`} loading="lazy" decoding="async" />
+                    <a href={p.src} target="_blank" rel="noopener" aria-label={`${t.ver} ${p.nombre[L]}`}>
+                      <img src={p.src} alt={locale === "es" ? p.alt : `${p.nombre[L]}, ${p.cuando[L]}`} loading="lazy" decoding="async" />
                     </a>
                   )}
                 </div>
-                <h3>{p.nombre[locale]}</h3>
-                <p class="hist__cuando">{p.cuando[locale]}</p>
+                <h3>{p.nombre[L]}</h3>
+                <p class="hist__cuando">{p.cuando[L]}</p>
                 {enPortada(p) && <p class="hist__activo">{t.activo}</p>}
               </li>
             ))}

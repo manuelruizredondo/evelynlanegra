@@ -24,6 +24,12 @@ const t = {
     js: { fechas: "date", ayuda: "Tocca una città, scegli un mese o percorri il tour con le frecce.", ayudaMes: "Tocca una città o percorri il mese con le frecce.",
       tambien: "Anche: ", coma: ", ", y: " e ", de: "di", zona: "date in questa zona: ingrandisci", ver: "vedi la data" },
   },
+  en: {
+    titulo: "The tour on the map", grupo: "See a month's dates", todas: "All", acercar: "Zoom in", alejar: "Zoom out", todo: "See all",
+    antes: "Previous date", despues: "Next date",
+    js: { fechas: "dates", ayuda: "Tap a city, pick a month or move through the tour with the arrows.", ayudaMes: "Tap a city or move through the month with the arrows.",
+      tambien: "Also ", coma: ", ", y: " and ", de: "of", zona: "dates in this area: zoom in", ver: "see date" },
+  },
 }[locale];
 ---
 <div class="mapa" data-mapa data-contornos={contornos} data-t={JSON.stringify(t.js)}>

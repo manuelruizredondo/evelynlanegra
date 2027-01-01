@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import WaitlistForm from "../../components/WaitlistForm.astro";
+import Faq from "../../components/Faq.astro";
+import AnswerBlock from "../../components/AnswerBlock.astro";
+
+const faqs = [
+  { q: "When will the online traditional bachata course be available?", a: "It's in preparation and will open soon. If you leave your email on the waiting list, I'll let you know as soon as I have a date, before announcing it publicly." },
+  { q: "How will the online course work?", a: "They'll be live classes on Zoom that stay recorded: if you can't join, you watch them whenever you want and review them at your own pace." },
+  { q: "Do I need a partner for the online course?", a: "No. The course will work on the individual foundation of traditional bachata: footwork, count, musicality and body movement. You'll be able to follow it on your own from home." },
+  { q: "What level do I need to start?", a: "There will be content from intermediate level, and if you start from scratch I'll guide you in the first class so you can follow the course without getting lost." },
+  { q: "Can I start dancing in the meantime?", a: `Yes. While I prepare the course you can come to the <a href="/en/clases-presenciales/">in-person classes</a> in Barcelona and Ibiza.` },
+];
+
+const courseSchema = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Online Dominican bachata course",
+  description: "Online traditional bachata course —the Dominican kind, from the roots— with Evelyn «La Negra»: footwork, musicality and flavour from the root. In preparation — available soon.",
+  provider: { "@type": "Organization", name: "La Negra Salsa", url: new URL("/", Astro.site).href },
+  inLanguage: "en",
+  courseMode: "online",
+  author: { "@type": "Person", name: "Evelyn La Negra", alternateName: ["Evelyn Viana Lovera", "La Negra"], url: new URL("/en/evelyn-la-negra/", Astro.site).href },
+};
+---
+<Base
+  title="Online Dominican bachata course with Evelyn La Negra"
+  description="Online traditional bachata course (the Dominican one) with Evelyn «La Negra», in preparation. Leave me your email and I'll let you know as soon as it opens."
+  transparentHeader={true}
+>
+  <PageIntro
+    kicker="Coming soon"
+    title="Online <em>traditional bachata</em> course."
+    lead={[
+      "I'm building it right now: bachata from the roots, live on Zoom, from wherever you are — and with the classes recorded for you.",
+      "Leave me your details and you'll be among the first to know when it opens.",
+    ]}
+    cue="What I'm preparing"
+    narrow={true}
+  />
+
+  <AnswerBlock kicker="In short" title="Online traditional bachata classes: where things stand today">
+    <p><strong>Evelyn «La Negra»'s online traditional bachata course is in preparation and doesn't yet
+      have a start date.</strong> They'll be live classes on Zoom that stay recorded,
+      so you can watch them whenever you want and review them at your own pace. The course will work on the
+      individual foundation of Dominican bachata —footwork, count, musicality and body movement—, so
+      you don't need a partner. The first content will be at intermediate level, and if you start from scratch I'll guide you
+      in the first class.</p>
+    <p>To reserve your spot, leave your email on the waiting list: I'll let you know before
+      I announce it. If you already teach dance, the online training with a date is the
+      <a href="/en/profesora-bachata-dominicana/">traditional bachata masterclass</a>, on Zoom. And if you live
+      in Barcelona or Ibiza, you can start right away with the <a href="/en/clases-presenciales/">in-person classes</a>.</p>
+  </AnswerBlock>
+
+  <section class="section">
+    <div class="container readcol">
+      <p class="eyebrow">Under construction</p>
+      <h2>The course isn't open yet</h2>
+      <p>I'm recording and organising the material so that learning traditional bachata from home
+        is as close as possible to having me in front of you. I'd rather do it well than do it fast,
+        so there's no set date yet — but it's under way.</p>
+
+      <h3>What I'm preparing</h3>
+      <div class="courses">
+        <div class="course"><h3>Traditional Bachata</h3><p>Intermediate level</p></div>
+        <div class="course"><h3>Salsa · Body movement</h3><p>Intermediate level</p></div>
+      </div>
+
+      <h3>How it will work</h3>
+      <ul class="feats">
+        <li><strong>Live classes on Zoom</strong>, so I can correct you on the spot.</li>
+        <li><strong>Everything stays recorded</strong>: if you can't join, you watch it whenever you want.</li>
+        <li><strong>No partner needed</strong>: the foundation —footwork, count, musicality and body— is worked on your own.</li>
+      </ul>
+    </div>
+  </section>
+
+  <WaitlistForm name="lista-espera-online-en" />
+
+  <section class="section">
+    <div class="container readcol">
+      <p class="eyebrow">In the meantime</p>
+      <h2>You can already start dancing</h2>
+      <p>You don't have to wait for the course to get moving:</p>
+      <ul class="feats">
+        <li><a href="/en/clases-presenciales/"><strong>In-person classes</strong></a> — Barcelona and Ibiza, every week.</li>
+        <li><a href="/en/evelyn-la-negra/"><strong>Who La Negra is</strong></a> — thirty years on the floor, from the roots.</li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Questions about the online course" kicker="Doubts" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(courseSchema)} />
+</Base>
+
+<style>
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 8px}
+  .course{background:#151516;padding:26px 24px}
+  .course h3{margin:0 0 .3em}
+  .course p{margin:0;color:var(--gris)}
+  .feats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);line-height:1.6;color:var(--text)}
+  .feats li{padding:16px 0;border-bottom:1px solid var(--line)}
+  .feats strong{color:var(--hueso)}
+  @media (max-width:600px){.courses{grid-template-columns:1fr}}
+</style>

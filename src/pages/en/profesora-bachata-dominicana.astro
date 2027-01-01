@@ -1,0 +1,210 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { site } from "../../data/site";
+import { master } from "../../data/master";
+const wa = "https://api.whatsapp.com/send?phone=34659090696&text=Hi%20Evelyn,%20I'd%20like%20info%20about%20the%20Traditional%20Bachata%20training";
+
+const clases = [
+  { n: "01", title: "History", meta: "2h · Theory", d: "Meanings of the term bachata, the precursors and the rhythms that gave rise to it, the origin and evolution of bachata." },
+  { n: "02", title: "Musicality", meta: "2h · Theory", d: "Basic musical language (beat, rhythm, tempo, bar), the importance of rhythmic patterns and instruments." },
+  { n: "03", title: "Breaking down the basic", meta: "2h · Practice", d: "Differences between authentic, modern and sensual bachata. Elements for developing a style: footwork and count." },
+  { n: "04", title: "Combinations and variations", meta: "2h · Practice", d: "Linear, square and diagonal systems. Basic steps and their musicality. The patín as a resource." },
+  { n: "05", title: "Partner dancing", meta: "2h+1 · Theory-practice", d: "The importance of the arms and of leading. The «dominicana» in competition and in social dancing." },
+];
+
+const testimonios = [
+  { img: "/img/2021/02/Jose-Luis-Chaves.jpg", name: "José Luis Chaves", sub: "of Chaves y Silvia", text: "It doesn't matter which style you dance… this course will be useful for sure. It's not just that you already know the traditional: you also learn to breathe and to feel the music." },
+  { img: "/img/2021/02/Judith-Cordero-Pereiro.jpg", name: "Judith Cordero Pereiro", sub: "", text: "How lucky we are to keep getting to know the roots and that you make it all so easy. Listening to you, you're left spellbound." },
+  { img: "/img/2021/02/Gigi-Bellomo.jpg", name: "Gigi Bellomo", sub: "", text: "Thanks to this experience I can say there are few people in the world who love what they do the way you do." },
+  { img: "/img/2021/02/Sylvia-Pires.jpg", name: "Sylvia Pires", sub: "", text: "Charisma, a pursuit of perfection, grit, humour, intelligence, love and passion for what you do." },
+  { img: "/img/2021/02/Yaimelys-Sonylus.jpg", name: "Yaimelys Sonylus", sub: "", text: "I did the 1st training with this great teacher and I'm already doing the 2nd. She is, without a doubt, a teacher of teachers." },
+];
+---
+<Base
+  title="Teaching traditional bachata: masterclass for professionals"
+  description="Learn to teach traditional (Dominican) bachata: a masterclass for professional dancers and dance teachers, with individual corrections and a diploma."
+  transparentHeader={true}
+>
+  <PageIntro
+    kicker="Traditional Bachata Masterclass"
+    title="The art of teaching <em>traditional bachata</em>."
+    lead={[
+      "<strong>For professional dancers and dance teachers from other disciplines.</strong> The aim is not to teach amateurs to become teachers, but to prepare them intellectually and technically for the art of teaching traditional bachata.",
+      "Its own methodology, individual corrections and original material. A teacher of teachers — more than two decades teaching from the roots.",
+    ]}
+    cue="The program"
+    narrow={true}
+  />
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Traditional Bachata 1 and 2</h2>
+      <p><strong>Includes a certificate of accreditation</strong> + a 50-page dossier of original content.</p>
+      <h3>Description</h3>
+      <p>Online classes (10 hours) via the Zoom platform, a 50-page dossier of original content and
+        individual corrections.</p>
+
+      <h3>Program</h3>
+      <ol class="syllabus">
+        {clases.map((c) => (
+          <li class="syllabus__item">
+            <span class="syllabus__num">{c.n}</span>
+            <div class="syllabus__body">
+              <div class="syllabus__head">
+                <h4>{c.title}</h4>
+                <span class="syllabus__meta">{c.meta}</span>
+              </div>
+              <p>{c.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3>Dates, schedule and price</h3>
+      <p><strong>The next edition starts on Thursday 7 January 2027.</strong>
+        It's 5 sessions of two consecutive hours, one a week.</p>
+      <dl class="ficha">
+        <div><dt>Dates</dt><dd><ul>{master.fechas.en.map((f) => <li>{f}</li>)}</ul></dd></div>
+        <div><dt>Schedule</dt><dd>From 12:00 to 14:00 (Spanish time)<br />Second slot, depending on demand: from 15:00 to 17:00</dd></div>
+        <div><dt>Price</dt><dd><strong>€{master.precio}</strong><br />Couples in the same household: €100 less per person</dd></div>
+        <div><dt>Booking</dt><dd>Deposit of €100, non-refundable. The rest in 2 or 3 instalments</dd></div>
+      </dl>
+      <p class="ficha__cta"><a class="btn btn--red btn--lg" href={wa} target="_blank" rel="noopener">Book on WhatsApp</a></p>
+
+      <h3>Who it's for</h3>
+      <p><strong>It's not a regulated training</strong> —one only exists for classical, contemporary
+        and Spanish dance— nor a qualification that turns you into a teacher: if you join the course it's
+        because you already are one. I work with <strong>professional dancers and dance teachers from other
+        disciplines</strong>, to prepare them for the art of teaching traditional bachata.
+        The diploma is a specific <strong>Certificate of Accreditation</strong> awarded for
+        completing the «Teaching Traditional Bachata» program with high performance.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#0f0f10;color:#fff">
+    <div class="container">
+      <h2>Testimonials</h2>
+      <p class="voces__sub">Read what they say about me</p>
+    </div>
+    <div class="tswiper" data-tswiper>
+      <div class="tswiper__track">
+        {testimonios.map((t) => (
+          <figure class="tcard">
+            <img class="tcard__img" src={t.img} alt={t.name} loading="lazy" />
+            <div class="tcard__body">
+              <blockquote>«{t.text}»</blockquote>
+              <figcaption><strong>{t.name}</strong>{t.sub && <span> · {t.sub}</span>}</figcaption>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactForm name="contacto-formacion-en" title="More information" note="Get in touch for more information about this course and upcoming activities." />
+</Base>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: "Traditional Bachata Masterclass — The art of teaching bachata",
+  description: "The art of teaching traditional bachata, for professional dancers and dance teachers: its own methodology, a 50-page dossier and a certificate of accreditation. Traditional Bachata 1 and 2, online classes via Zoom.",
+  provider: { "@type": ["Organization", "DanceSchool"], name: "La Negra Salsa", sameAs: site.instagram },
+  inLanguage: "en",
+  courseMode: "online",
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: "Online",
+    startDate: master.inicio,
+    endDate: master.fin,
+    courseWorkload: "PT10H",
+    location: { "@type": "VirtualLocation", url: "https://zoom.us" },
+    instructor: { "@id": new URL("#evelyn", Astro.site).href },
+  },
+  offers: { "@type": "Offer", price: String(master.precio), priceCurrency: "EUR", category: "Paid", url: new URL("/en/profesora-bachata-dominicana/", Astro.site).href },
+})} />
+
+<style>
+  .readcol h2{margin:0 0 .5em}
+  .readcol h3{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1;margin:2em 0 .6em}
+  .ficha__cta{margin:0 0 44px}
+  .ficha{margin:18px 0 28px;border-top:1px solid var(--line)}
+  .ficha > div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .ficha dt{color:var(--gris)}
+  .ficha dd{margin:0;color:var(--hueso);line-height:1.6}
+  .ficha ul{list-style:none;margin:0;padding:0}
+  .syllabus{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+  .syllabus__item{display:grid;grid-template-columns:auto 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+  .syllabus__num{font-weight:900;font-stretch:75%;font-size:3.4rem;line-height:.82;color:var(--rojo);min-width:1.1em}
+  .syllabus__head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:8px}
+  .syllabus__head h4{margin:0;font-size:1.3rem;color:var(--hueso);font-weight:700}
+  .syllabus__meta{font-size:.85rem;color:var(--hueso);background:#29292c;padding:4px 12px;border-radius:99px;white-space:nowrap}
+  .syllabus__body p{margin:0;color:var(--text);max-width:62ch;line-height:1.55}
+  @media (max-width:600px){
+    .ficha > div{grid-template-columns:1fr;gap:4px}
+    .syllabus__item{grid-template-columns:1fr;gap:14px}
+  }
+  /* Testimonios: franja clara, como en la portada (scroll-snap nativo + autoavance lento) */
+  .voces{background:var(--hueso);color:#0a0a0a}
+  .voces h2{color:#0a0a0a;margin:0}
+  .voces__sub{color:#55555a;margin:10px 0 0}
+  .tswiper{margin-top:38px;overflow:hidden}
+  .tswiper__track{display:flex;gap:clamp(30px,5vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--borde);scroll-padding-inline:var(--borde);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tswiper__track::-webkit-scrollbar{display:none}
+  .tcard{margin:0;flex:0 0 min(80vw,560px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+  .tcard__img{width:64px;height:64px;border-radius:50%;object-fit:cover;order:2}
+  .tcard__body{display:contents}
+  .tcard blockquote{margin:0;font-size:clamp(1.25rem,1.9vw,1.65rem);line-height:1.25;font-weight:700;letter-spacing:-.012em}
+  .tcard figcaption{order:3;margin-top:-12px;color:#55555a}
+  .tcard figcaption strong{color:#0a0a0a}
+</style>
+
+<script>
+  // Autoavance lento del swiper de testimonios (scroll-snap nativo, pausable)
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-tswiper]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>(".tswiper__track");
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    if (cards.length < 2 || reduce) return;
+
+    let i = 0;
+    let paused = false;
+    const go = (n: number) => {
+      i = (n + cards.length) % cards.length;
+      const card = cards[i];
+      const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+      track.scrollTo({ left, behavior: "smooth" });
+    };
+
+    // Sincroniza el índice si el usuario arrastra manualmente
+    let syncTimer: number | undefined;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(syncTimer);
+      syncTimer = window.setTimeout(() => {
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, dist = Infinity;
+        cards.forEach((c, idx) => {
+          const cc = c.offsetLeft + c.clientWidth / 2;
+          const d = Math.abs(cc - center);
+          if (d < dist) { dist = d; best = idx; }
+        });
+        i = best;
+      }, 120);
+    }, { passive: true });
+
+    const pause = () => { paused = true; };
+    const resume = () => { paused = false; };
+    root.addEventListener("mouseenter", pause);
+    root.addEventListener("mouseleave", resume);
+    root.addEventListener("pointerdown", pause);
+    root.addEventListener("pointerup", resume);
+    root.addEventListener("focusin", pause);
+    root.addEventListener("focusout", resume);
+
+    window.setInterval(() => { if (!paused) go(i + 1); }, 4800);
+  });
+</script>

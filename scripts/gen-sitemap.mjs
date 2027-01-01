@@ -1,4 +1,4 @@
-// Genera dist/sitemap.xml con enlaces hreflang ES/IT a partir de las rutas reales del build.
+// Genera dist/sitemap.xml con enlaces hreflang ES/IT/EN a partir de las rutas reales del build.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -19,21 +19,30 @@ const all = routes(DIST)
   .filter((r) => !r.includes("/404") && !r.endsWith("/gracias/") && !r.startsWith("/interno/"))
   .sort();
 const set = new Set(all);
-const canonical = (r) => (r === "/it/" ? "/" : r.replace(/^\/it\//, "/"));
+const canonical = (r) => {
+  const c = r.replace(/^\/(it|en)(\/|$)/, "/");
+  return c === "" ? "/" : c;
+};
 
 const urls = all
   .map((r) => {
     const can = canonical(r);
-    const es = can;
-    const it = can === "/" ? "/it/" : "/it" + can;
-    const hasPair = set.has(es) && set.has(it);
-    const alts = hasPair
-      ? [
-          `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}${es}"/>`,
-          `    <xhtml:link rel="alternate" hreflang="it" href="${SITE}${it}"/>`,
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${es}"/>`,
-        ].join("\n")
-      : "";
+    const variants = {
+      es: can,
+      it: can === "/" ? "/it/" : "/it" + can,
+      en: can === "/" ? "/en/" : "/en" + can,
+    };
+    // Solo se listan como alternativas los idiomas cuya página existe de verdad en el build
+    const present = Object.entries(variants).filter(([, href]) => set.has(href));
+    const alts =
+      present.length > 1
+        ? [
+            ...present.map(
+              ([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${href}"/>`,
+            ),
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${variants.es}"/>`,
+          ].join("\n")
+        : "";
     return `  <url>\n    <loc>${SITE}${r}</loc>\n${alts}${alts ? "\n" : ""}  </url>`;
   })
   .join("\n");

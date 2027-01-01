@@ -26,6 +26,7 @@ const ogImage = new URL(image, Astro.site).href;
 const alts = altUrls(Astro.url);
 const hrefEs = new URL(alts.es, Astro.site).href;
 const hrefIt = new URL(alts.it, Astro.site).href;
+const hrefEn = new URL(alts.en, Astro.site).href;
 
 // Datos estructurados (ayudan a Google/AI a entender y citar la marca)
 const schema = {
@@ -37,7 +38,7 @@ const schema = {
       name: "Evelyn La Negra",
       alternateName: ["La Negra Salsa", "evelynlanegra.com"],
       url: Astro.site?.href,
-      inLanguage: ["es", "it"],
+      inLanguage: ["es", "it", "en"],
       about: { "@id": new URL("#evelyn", Astro.site).href },
       publisher: { "@id": new URL("#lanegrasalsa", Astro.site).href },
     },
@@ -115,6 +116,7 @@ const schema = {
           <>
             <link rel="alternate" hreflang="es" href={hrefEs} />
             <link rel="alternate" hreflang="it" href={hrefIt} />
+            <link rel="alternate" hreflang="en" href={hrefEn} />
             <link rel="alternate" hreflang="x-default" href={hrefEs} />
           </>
         )}

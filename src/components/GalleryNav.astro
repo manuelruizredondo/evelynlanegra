@@ -1,7 +1,7 @@
 ---
 // Página de navegación de galerías Keeper: cabecera + rejilla de botones.
 import { getLocale } from "../i18n";
-const eyebrow = getLocale(Astro.url) === "it" ? "Galleria Keeper" : "Galería Keeper";
+const eyebrow = getLocale(Astro.url) === "it" ? "Galleria Keeper" : getLocale(Astro.url) === "en" ? "Keeper Gallery" : "Galería Keeper";
 const { heading, intro, buttons = [], back } = Astro.props;
 ---
 <section class="gallery-hero">

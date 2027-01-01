@@ -1,0 +1,157 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+<Base
+  title="Evelyn La Negra: Dominican bachata teacher and DJ"
+  description="The story of Evelyn «La Negra»: Venezuelan journalist, DJ and a leading name in traditional bachata training, in Barcelona since 1997."
+  transparentHeader={true}
+  preloadImage="/img/evelynbn.png"
+>
+  <div class="ln">
+
+    <!-- HERO (igual que la home) -->
+    <header class="ln-hero">
+      <img class="ln-hero__img" src="/img/evelynbn.png" alt="Evelyn «La Negra», Dominican bachata teacher and DJ"
+        width="1600" height="896" sizes="(max-width: 900px) 140vh, max(100vw, 179vh)" fetchpriority="high" decoding="async" />
+      <h1 class="ln-hero__name">
+        <span class="he-name">Evelyn</span>
+        <strong class="he-laneg">La Negra</strong>
+        <span class="he-disc">Traditional Bachata</span>
+      </h1>
+      <div class="ln-hero__bottom container">
+        <p class="ln-hero__role">Teacher &amp; DJ · Salsa · Dominican Bachata</p>
+        <div class="ln-hero__cta">
+          <a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Come and dance</a>
+          <a class="btn btn--ghost btn--lg" href="#historia">Her story</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+    <section class="about-intro" id="historia">
+      <div class="container">
+        <p class="kick">Who Evelyn is</p>
+        <h2 class="about-quote">
+          I didn't choose dance. <em>Dance chose me.</em> I arrived in Barcelona with a suitcase
+          and a dream, and since then I haven't stopped moving dance floors and hearts all over the world.
+        </h2>
+      </div>
+    </section>
+
+    <!-- VÍDEO a pantalla completa -->
+    <section class="video" id="video">
+      <button class="video__facade" type="button" data-yt="LVEYomg3hjg" aria-label="Play Evelyn La Negra's video">
+        <img class="video__cover" src="/img/evelyn-video-cover.jpg" alt="Evelyn La Negra live" sizes="max(100vw, 178vh)" loading="lazy" />
+        <span class="video__play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32"><path d="M8 5v14l11-7z" fill="#fff"></path></svg>
+        </span>
+      </button>
+    </section>
+
+    <!-- VIDA: imagen parallax izq + texto der -->
+    <section class="about-life">
+      <div class="about-life__media">
+        <img class="about-life__img" data-parallax src="/img/evelyn.png" alt="Evelyn Viana Lovera" sizes="(min-width: 900px) 110vw, 180vw" loading="lazy" />
+      </div>
+      <div class="about-life__text">
+        <p class="kick">Her story</p>
+        <p class="about-life__lead">From the newsroom to the dance floor — and from the dance floor to the world.</p>
+        <p>I grew up between newsrooms and music. A Venezuelan journalist by training, I started out writing
+          about Latin culture in <strong>La Vanguardia</strong> and running the <strong>Revista
+          Salseros</strong>. But rhythm always pulled harder than words.</p>
+        <p>In <strong>2010</strong> I founded the <strong>Mundial de Pasos Libres de Salsa</strong> in Barcelona,
+          the first world championship in its field. Since then I've combined teaching,
+          producing events and the decks as a resident DJ.</p>
+        <p>Based in Barcelona since <strong>1997</strong>, today I'm a <strong>leading name in
+          traditional Dominican bachata training</strong>. I teach from the roots: the footwork, the
+          musicality and the flavour of where it comes from — in Barcelona, Ibiza and all over the world.</p>
+        <p class="about-life__cta"><a class="btn btn--red btn--lg" href={site.whatsapp} target="_blank" rel="noopener">Come to a class</a></p>
+      </div>
+    </section>
+
+  </div>
+</Base>
+
+
+<style>
+  /* Primera pantalla: el nombre delante de la foto bailando */
+  .ln-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#000}
+  .ln-hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transform:translateX(21vw)}
+  .ln-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0a0a0a 3%,rgba(10,10,10,0) 45%)}
+  .ln-hero__name{position:relative;z-index:2;padding-inline:var(--borde);margin:0;font-size:clamp(4rem,16.5vw,16rem);letter-spacing:-.025em}
+  .ln-hero__name span,.ln-hero__name strong{display:block;font-weight:inherit;line-height:.9}
+  .ln-hero__name .he-disc{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:1;letter-spacing:0;color:var(--rojo);margin-top:.7em}
+  .ln-hero__bottom{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding-block:14px 40px}
+  .ln-hero__role{color:var(--hueso);margin:0}
+  .ln-hero__cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  .kick{color:var(--gris);margin:0 0 18px}
+  .about-intro{padding:clamp(90px,12vw,170px) 0;scroll-margin-top:0}
+  .about-quote{font-weight:500;font-stretch:100%;text-transform:none;font-size:clamp(1.9rem,4.4vw,4.2rem);line-height:1.14;letter-spacing:-.025em;max-width:22em;margin:0;text-wrap:pretty}
+  .about-quote em{font-style:normal;color:var(--rojo)}
+
+  /* Vídeo a todo el ancho: YouTube solo se carga al pulsar */
+  .video{position:relative;width:100%;background:#0a0a0a}
+  .video__facade{display:block;width:100%;aspect-ratio:16/9;max-height:100vh;position:relative;margin:0;padding:0;border:0;background:#0a0a0a;cursor:pointer;overflow:hidden}
+  .video__cover{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+  .video__facade:hover .video__cover{transform:scale(1.03)}
+  .video__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:var(--rojo-boton);display:grid;place-items:center;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  .video__play svg{margin-left:5px}
+  .video__facade:hover .video__play{transform:translate(-50%,-50%) scale(1.07)}
+  .video :global(iframe){display:block;width:100%;aspect-ratio:16/9;max-height:100vh;border:0}
+
+  .about-life{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(30px,6vw,100px);align-items:start;padding:clamp(80px,11vw,150px) var(--borde)}
+  .about-life__media{position:sticky;top:96px;overflow:hidden;aspect-ratio:3/4;max-height:calc(100vh - 130px);width:100%;background:#151516}
+  .about-life__img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center;will-change:transform}
+  .about-life__text{max-width:62ch}
+  .about-life__lead{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2.3rem,4.4vw,4.2rem);letter-spacing:-.018em;color:var(--hueso);margin:0 0 34px;line-height:1;text-wrap:balance}
+  .about-life__text p:not([class]){color:var(--text);font-size:1.08rem;line-height:1.65;margin:0 0 20px}
+  .about-life__text strong{color:var(--hueso)}
+  .about-life__note{background:#1d1d1f;padding:24px 26px;margin:30px 0;line-height:1.6;color:var(--text)}
+  .about-life__quote{border:0;margin:44px 0;padding:0;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:700;letter-spacing:-.015em;color:var(--hueso);line-height:1.2}
+  .about-life__cta{margin:34px 0 0}
+  @media (max-width:860px){
+    .ln-hero__img{transform:none;height:78%}
+    .ln-hero::after{background:linear-gradient(to top,#0a0a0a 24%,rgba(10,10,10,0) 60%)}
+    .about-life{grid-template-columns:1fr}
+    .about-life__media{position:relative;top:0;max-height:none}
+    .video__play{width:84px;height:84px}
+  }
+</style>
+
+<script>
+  // Parallax suave de la imagen (sin librerías)
+  const els = document.querySelectorAll<HTMLElement>("[data-parallax]");
+  let ticking = false;
+  function update() {
+    const vh = window.innerHeight;
+    els.forEach((img) => {
+      const box = img.parentElement!.getBoundingClientRect();
+      const progress = (box.top + box.height / 2 - vh / 2) / vh; // -1 .. 1 aprox
+      img.style.transform = `translateY(${(progress * -8).toFixed(2)}%)`;
+    });
+    ticking = false;
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  if (els.length) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+
+  // Facade de YouTube: carga el vídeo solo al pulsar el play
+  document.querySelectorAll<HTMLButtonElement>(".video__facade").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.yt;
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.title = "Evelyn La Negra";
+      btn.replaceWith(iframe);
+    });
+  });
+</script>

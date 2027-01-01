@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+<Base title="Privacy policy · La Negra Salsa" description="How we handle your personal data on Evelyn «La Negra»'s website.">
+  <section class="section">
+    <div class="container prose legal">
+      <p class="eyebrow">Data protection</p>
+      <h1>Privacy policy</h1>
+
+      <p>In accordance with Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD), we
+        inform you about how your personal data is processed.</p>
+
+      <h2>1. Data controller</h2>
+      <ul>
+        <li><strong>Owner:</strong> {site.legal.razonSocial}</li>
+        <li><strong>Tax ID (NIF):</strong> {site.legal.nif}</li>
+        <li><strong>Registered address:</strong> {site.legal.calle}, {site.legal.cp} Barcelona (Spain)</li>
+        <li><strong>Email:</strong> <a href={`mailto:${site.legal.email}`}>{site.legal.email}</a></li>
+      </ul>
+
+      <h2>2. Purpose</h2>
+      <p>The data you provide through the forms (name, email, phone and message) is processed to
+        <strong>respond to your request for information</strong> about classes and activities and, if you
+        authorise it, to <strong>send you news and dates</strong> (newsletter).</p>
+
+      <h2>3. Legal basis</h2>
+      <p>The legal basis is your <strong>consent</strong>, which you give by ticking the form's checkbox and
+        submitting it. You can withdraw it at any time.</p>
+
+      <h2>4. Retention</h2>
+      <p>We will keep your data for as long as there is a mutual interest or until you request its deletion,
+        and for the periods required by law.</p>
+
+      <h2>5. Recipients</h2>
+      <p>The data is handled through <strong>Netlify</strong> (hosting and form management), a provider acting
+        as data processor.
+        {site.ga4 && "If you accept analytics cookies, Google Ireland Ltd. processes browsing data to measure visits. "}
+        The data is not shared with third parties except where required by law.</p>
+
+      <h2>6. Your rights</h2>
+      <p>You can exercise your rights of access, rectification, erasure, objection, restriction and
+        portability by writing to <a href={`mailto:${site.email}`}>{site.email}</a>. You can also lodge a
+        complaint with the <strong>Spanish Data Protection Agency</strong> (aepd.es).</p>
+
+      <p class="legal__note">Last updated: July 2026.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal{padding-top:calc(var(--header-h) + 20px)}
+  .legal h1{margin:0 0 .6em}
+  .legal h2{margin:1.8em 0 .5em}
+  .legal ul{padding-left:1.2em}
+  .legal li{margin-bottom:.4em}
+  .legal__note{margin-top:2.4em;color:var(--gris);font-size:.95rem}
+</style>

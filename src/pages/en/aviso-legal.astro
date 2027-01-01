@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+<Base title="Legal notice · La Negra Salsa" description="Legal notice and details of the owner of Evelyn «La Negra»'s website.">
+  <section class="section">
+    <div class="container prose legal">
+      <p class="eyebrow">Legal information</p>
+      <h1>Legal notice</h1>
+
+      <h2>1. Identifying details</h2>
+      <p>In compliance with Spanish Law 34/2002 on Information Society Services and Electronic Commerce
+        (LSSI-CE), the following details of the website owner are provided:</p>
+      <ul>
+        <li><strong>Owner:</strong> {site.legal.razonSocial}</li>
+        <li><strong>Tax ID (NIF):</strong> {site.legal.nif}</li>
+        <li><strong>Registered address:</strong> {site.legal.calle}, {site.legal.cp} Barcelona (Spain)</li>
+        <li><strong>Email:</strong> <a href={`mailto:${site.legal.email}`}>{site.legal.email}</a></li>
+        <li><strong>Phone:</strong> {site.phone}</li>
+      </ul>
+
+      <h2>2. Purpose</h2>
+      <p>The purpose of this website is to provide information about the dance classes, training programs and
+        activities (salsa and bachata) taught by Evelyn «La Negra», as well as to make it easier for
+        interested people to get in touch.</p>
+
+      <h2>3. Terms of use</h2>
+      <p>Accessing and using this site confers the status of user and implies acceptance of the terms set out
+        in this legal notice. The user agrees to make proper use of the content and not to use it for
+        unlawful activities.</p>
+
+      <h2>4. Intellectual and industrial property</h2>
+      <p>All the content on the site (text, photographs, logos, design and code) is owned by the owner or by
+        third parties who have authorised its use, and is protected by intellectual and industrial property
+        law. Its reproduction, distribution or transformation without express authorisation is prohibited.</p>
+
+      <h2>5. Liability</h2>
+      <p>The owner is not liable for any damages that may arise from the use of the information contained on
+        the site, nor for the content of third-party sites that may be reached through links.</p>
+
+      <h2>6. Applicable law</h2>
+      <p>These terms are governed by Spanish law. For any dispute, the parties submit to the courts with
+        jurisdiction under the applicable law.</p>
+
+      <p class="legal__note">Last updated: July 2026.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal{padding-top:calc(var(--header-h) + 20px)}
+  .legal h1{margin:0 0 .6em}
+  .legal h2{margin:1.8em 0 .5em}
+  .legal ul{padding-left:1.2em}
+  .legal li{margin-bottom:.4em}
+  .legal__note{margin-top:2.4em;color:var(--gris);font-size:.95rem}
+</style>

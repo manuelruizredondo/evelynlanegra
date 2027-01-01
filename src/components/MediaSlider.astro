@@ -84,7 +84,7 @@ const historico = localize("/la-negra-en-accion/", locale);
       <button class="mslider__btn" data-ms-prev aria-label={prevLabel}>←</button>
       <button class="mslider__btn" data-ms-next aria-label={nextLabel}>→</button>
     </div>
-    <p class="mslider__mas"><a href={historico}>{locale === "it" ? "Vedi tutto l’archivio" : "Ver todo el histórico"} →</a></p>
+    <p class="mslider__mas"><a href={historico}>{locale === "it" ? "Vedi tutto l’archivio" : locale === "en" ? "See the whole archive" : "Ver todo el histórico"} →</a></p>
   </section>
 )}
 

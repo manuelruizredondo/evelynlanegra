@@ -7,6 +7,7 @@ const locale = getLocale(Astro.url);
 const t = {
   es: { label: "Aviso de cookies", txt: "Uso cookies de Google Analytics para saber cuántas visitas recibe la web y qué clases interesan más. Solo se activan si las aceptas.", mas: "Más información", si: "Aceptar", no: "Rechazar" },
   it: { label: "Avviso sui cookie", txt: "Uso i cookie di Google Analytics per sapere quante visite riceve il sito e quali lezioni interessano di più. Si attivano solo se li accetti.", mas: "Maggiori informazioni", si: "Accetta", no: "Rifiuta" },
+  en: { label: "Cookie notice", txt: "I use Google Analytics cookies to know how many visits the site gets and which classes draw the most interest. They're only enabled if you accept.", mas: "More information", si: "Accept", no: "Decline" },
 }[locale];
 ---
 {site.ga4 && (

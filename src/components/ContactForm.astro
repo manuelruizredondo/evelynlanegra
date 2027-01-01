@@ -20,9 +20,9 @@ const privacy = localize("/privacidad/", locale);
       <label>{f.email}<input type="email" name="email" required /></label>
       <label>{f.telefono}<input type="tel" name="telefono" /></label>
       {ciudades.length > 0 && (
-        <label>{locale === "it" ? "Città" : "Ciudad"}
+        <label>{locale === "it" ? "Città" : locale === "en" ? "City" : "Ciudad"}
           <select name="ciudad" required>
-            <option value="">{locale === "it" ? "Scegli" : "Elige"}</option>
+            <option value="">{locale === "it" ? "Scegli" : locale === "en" ? "Choose" : "Elige"}</option>
             {ciudades.map((c: string) => <option>{c}</option>)}
           </select>
         </label>

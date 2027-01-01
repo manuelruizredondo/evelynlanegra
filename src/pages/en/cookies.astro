@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import { site } from "../../data/site";
+---
+<Base title="Cookie policy · La Negra Salsa" description="Information about the use of cookies on Evelyn «La Negra»'s website.">
+  <section class="section">
+    <div class="container prose legal">
+      <p class="eyebrow">Cookies</p>
+      <h1>Cookie policy</h1>
+
+      <h2>1. What are cookies?</h2>
+      <p>Cookies are small files that a website stores on your device to remember information about your
+        visit.</p>
+
+      <h2>2. Cookies we use</h2>
+      {site.ga4 && (
+        <p><strong>Google Analytics</strong> (cookies <code>_ga</code> and <code>_ga_*</code>, up to 2 years):
+          they count visits, page views and clicks on WhatsApp, phone and forms. They are managed by Google
+          Ireland Ltd. and <strong>are only activated if you press «Accept»</strong>. You can change your
+          choice whenever you like under «Configure cookies», at the bottom of the page.</p>
+      )}
+      <p>This site <strong>does not use advertising cookies</strong>{!site.ga4 && " or tracking cookies"}. Third-party cookies may also be generated when you interact with embedded
+        content:</p>
+      <ul>
+        <li><strong>Spotify</strong> — when you play a playlist in the music section.</li>
+        <li><strong>YouTube</strong> — when you press «play» on a video (Evelyn's introduction or the songs on the blog).</li>
+      </ul>
+      <p>These cookies are managed by the respective providers according to their own policies and are only
+        loaded when you choose to enable that content.</p>
+
+      <h2>3. Managing cookies</h2>
+      <p>You can configure or delete cookies from your browser settings. Check your browser's help section for
+        more information.</p>
+
+      <p class="legal__note">Last updated: December 2026.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal{padding-top:calc(var(--header-h) + 20px)}
+  .legal h1{margin:0 0 .6em}
+  .legal h2{margin:1.8em 0 .5em}
+  .legal ul{padding-left:1.2em}
+  .legal li{margin-bottom:.4em}
+  .legal__note{margin-top:2.4em;color:var(--gris);font-size:.95rem}
+</style>

@@ -1,0 +1,62 @@
+---
+import Base from "../../layouts/Base.astro";
+import Portada from "../../components/Portada.astro";
+import { site } from "../../data/site";
+import { eventosGira } from "../../data/gira";
+import { vigente } from "../../data/vigencia";
+
+const faqs = [
+  { q: "Do I need to come with a partner?", a: "No. We rotate during the classes, so you can sign up on your own without any problem." },
+  { q: "Can I start from scratch?", a: "Yes. There are groups and content designed to start from zero; I'll guide you from the basic step and count." },
+  { q: "Where are the in-person classes held?", a: `In Barcelona (BS Dance Center) and Ibiza (Davinia Van Praag Dance Academy). You can see the schedules in <a href="/en/clases-presenciales/">in-person classes</a>.` },
+  { q: "Are there online classes?", a: "The online traditional bachata course is in preparation and will open soon: it will be live on Zoom and the classes will stay recorded. Leave me your email and I'll let you know as soon as it opens." },
+  { q: "Does the masterclass qualify you to teach traditional bachata?", a: `It's a training for teachers with its own methodology and an accredited diploma. You'll find the program on the <a href="/en/profesora-bachata-dominicana/">masterclass page</a>.` },
+];
+
+// Datos estructurados de los eventos que siguen por celebrar.
+const schemaEventos = [
+  {
+    "@type": "Event",
+    name: "Mundial de Pasos Libres de Salsa",
+    description: "The world's pioneering salsa competition, created by La Negra.",
+    startDate: "2026-10-21",
+    endDate: "2026-10-25",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: "Calpe", address: "Calpe, Alicante, Spain" },
+    image: [new URL("/img/campeonato.webp", Astro.site).href],
+    performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/en/evelyn-la-negra/", Astro.site).href },
+    organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/en/evelyn-la-negra/", Astro.site).href },
+    offers: { "@type": "Offer", url: site.festival, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
+    url: site.festival,
+  },
+  {
+    "@type": "Event",
+    name: "Crucero del Baile · Edición Delux Otoño",
+    description: "Days of salsa, bachata and good company on board: classes, sessions and open sea.",
+    startDate: "2026-11-01",
+    endDate: "2026-11-08",
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: "Mediterranean", address: "Spain · Italy · France" },
+    image: [new URL("/img/crucero.jpg", Astro.site).href],
+    performer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/en/evelyn-la-negra/", Astro.site).href },
+    organizer: { "@type": "Person", name: "Evelyn «La Negra»", url: new URL("/en/evelyn-la-negra/", Astro.site).href },
+    offers: { "@type": "Offer", url: site.whatsapp, availability: "https://schema.org/InStock", priceCurrency: "EUR", validFrom: "2026-01-01" },
+    url: site.whatsapp,
+  },
+].filter((e) => vigente(e.endDate ?? e.startDate));
+const eventos = [...schemaEventos, ...eventosGira("en", Astro.site!)];
+---
+<Base
+  title="Evelyn La Negra · Salsa and Dominican bachata teacher and DJ"
+  description="Evelyn «La Negra»: Latin-rhythm teacher and DJ since 1997. Salsa and Dominican bachata —the traditional kind, from the roots— in Barcelona, Ibiza and online."
+  transparentHeader={true}
+  preloadImage="/media/evelyn-auriculares.webp"
+>
+  <Portada faqs={faqs} />
+</Base>
+
+{eventos.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": eventos })} />
+)}

@@ -1,36 +1,37 @@
-// i18n de la web. ES es el idioma por defecto (rutas en la raíz); IT vive bajo /it/.
-export type Locale = "es" | "it";
-export const locales: Locale[] = ["es", "it"];
+// i18n de la web. ES es el idioma por defecto (rutas en la raíz); IT vive bajo /it/ y EN bajo /en/.
+export type Locale = "es" | "it" | "en";
+export const locales: Locale[] = ["es", "it", "en"];
 export const defaultLocale: Locale = "es";
-
-// URL del sitio en inglés (aún en el WordPress original).
-export const enHref = "https://www.lanegrasalsa.com/en/la-negra-salsa";
 
 /** Detecta el idioma a partir de la URL. */
 export function getLocale(url: URL): Locale {
-  return url.pathname === "/it" || url.pathname.startsWith("/it/") ? "it" : "es";
+  if (url.pathname === "/it" || url.pathname.startsWith("/it/")) return "it";
+  if (url.pathname === "/en" || url.pathname.startsWith("/en/")) return "en";
+  return "es";
 }
 
 /** Convierte una ruta canónica (en ES, p.ej. "/evelyn-la-negra/") a su versión localizada. */
 export function localize(path: string, locale: Locale): string {
   if (locale === "es") return path;
-  if (path === "/") return "/it/";
-  return "/it" + path;
+  const pref = "/" + locale; // "/it" o "/en"
+  if (path === "/") return pref + "/";
+  return pref + path;
 }
 
-/** Ruta canónica (sin el prefijo /it) de la URL actual. */
+/** Ruta canónica (sin el prefijo de idioma) de la URL actual. */
 export function canonicalPath(url: URL): string {
-  const p = url.pathname.replace(/^\/it(?=\/|$)/, "");
+  const p = url.pathname.replace(/^\/(it|en)(?=\/|$)/, "");
   return p === "" ? "/" : p;
 }
 
 /** Devuelve las URLs equivalentes en cada idioma para el selector. */
 export function altUrls(url: URL) {
   const base = canonicalPath(url);
+  const pref = (loc: "it" | "en") => (base === "/" ? `/${loc}/` : `/${loc}` + base);
   return {
     es: base,
-    it: base === "/" ? "/it/" : "/it" + base,
-    en: enHref,
+    it: pref("it"),
+    en: pref("en"),
   };
 }
 
@@ -243,5 +244,103 @@ export const ui = {
     },
     wa: "Ciao Evelyn! Vorrei informazioni sulle lezioni.",
     waLabel: "Scrivimi su WhatsApp",
+  },
+  en: {
+    htmlLang: "en",
+    ogLocale: "en_US",
+    tagline: "Dominican salsa and bachata, from the roots",
+    credit: "Design and development based on the original site",
+    idioma: "Language",
+    saltar: "Skip to content",
+    todas: "All pages",
+    menu: "Menu", abrir: "Open menu", cerrar: "Close menu",
+    top: [
+      { href: "/clases-presenciales/", label: "Classes" },
+      { href: "/profesora-bachata-dominicana/", label: "Masterclass" },
+      { href: "/#world-tour", label: "World Tour" },
+      { href: "/evelyn-la-negra/", label: "About Evelyn" },
+    ],
+    nav: [
+      { href: "/evelyn-la-negra/", label: "About Evelyn" },
+      { href: "/clases-presenciales/", label: "In-person classes" },
+      { href: "/curso-online-bachata-dominicana/", label: "Online course" },
+      { href: "/profesora-bachata-dominicana/", label: "Traditional bachata masterclass" },
+      { href: "/#world-tour", label: "World Tour 2027" },
+      { href: "/logotipos/", label: "Logos" },
+      { href: "/spotify/", label: "Spotify" },
+    ],
+    footer: {
+      followMe: "Follow me",
+      cols: [
+        {
+          title: "",
+          links: [
+            { label: "Home", href: "/" },
+            { label: "About Evelyn", href: "/evelyn-la-negra/" },
+            { label: "Keeper photos", href: "/keeper-galeria/" },
+            { label: "Spotify", href: "/spotify/" },
+            { label: "Logos", href: "/logotipos/" },
+          ],
+        },
+        {
+          title: "Classes",
+          links: [
+            { label: "In-person classes", href: "/clases-presenciales/" },
+            { label: "Online course", href: "/curso-online-bachata-dominicana/" },
+            { label: "Traditional bachata masterclass", href: "/profesora-bachata-dominicana/" },
+          ],
+        },
+        {
+          title: "Events",
+          links: [
+            { label: "LaNegra World Championship", href: "__festival__", external: true },
+            { label: "Keeper events 2025", href: "/keeper-galeria-eventos-2025/" },
+            { label: "Keeper events 2026", href: "/keeper-galeria-eventos-2026/" },
+          ],
+        },
+      ],
+      contactTitle: "Contact",
+      sitesTitle: "Our websites",
+      legal: [
+        { label: "Legal notice", href: "/aviso-legal/" },
+        { label: "Privacy", href: "/privacidad/" },
+        { label: "Cookies", href: "/cookies/" },
+      ],
+    },
+    areaPrivada: "Private area",
+    waitlist: {
+      kicker: "Waiting list",
+      title: "Let me know when the course opens",
+      note: "I'm preparing the online traditional bachata course. Leave me your details and you'll be among the first to know when it opens, with the program and the terms.",
+      cta: "Notify me",
+      promise: "No spam: I'll only write to let you know the course is available.",
+      nombre: "First name",
+      apellidos: "Last name",
+      artistico: "Stage name",
+      artisticoHint: "if you have one",
+      instagram: "Instagram",
+      email: "Email",
+      telefono: "Phone (WhatsApp)",
+      telefonoHint: "Essential: the classes run over WhatsApp",
+      ciudad: "City",
+      pais: "Country",
+      disciplinas: "Teacher or dancer of",
+      otras: "Other disciplines",
+      experiencia: "Years of professional experience",
+      comoConociste: "How did you hear about this course?",
+      expectativas: "What do you hope to get from this training?",
+    },
+    form: {
+      nombre: "Name",
+      email: "Email",
+      telefono: "Phone",
+      mensaje: "Message",
+      enviar: "Send",
+      consent: "I have read and accept the",
+      consentLink: "privacy policy",
+      noFill: "Do not fill in",
+    },
+    wa: "Hi Evelyn! I'd like information about the classes.",
+    waLabel: "Message me on WhatsApp",
   },
 } as const;

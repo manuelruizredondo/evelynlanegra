@@ -10,7 +10,7 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   i18n: {
     defaultLocale: 'es',
-    locales: ['es', 'it'],
+    locales: ['es', 'it', 'en'],
     routing: { prefixDefaultLocale: false },
   },
 });

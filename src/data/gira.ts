@@ -116,6 +116,61 @@ const it: Mes[] = [
   ]},
 ];
 
+const en: Mes[] = [
+  { mes: "January", items: [
+    { place: "Santander", date: "8", event: "Amarrar-T SBK Festival" },
+    { place: "Switzerland · Basel", date: "9–10", event: "Basel Latin Weekender" },
+    { place: "Barcelona", date: "10", event: "Open day at BS Dance Center" },
+    { place: "Huelva", date: "13–18", event: "Bachata Sensual World Congress" },
+    { place: "Italy · Rome", date: "22–24", event: "Wild Divas Bachata Congress" },
+    { place: "Seville", date: "29", event: "Intensive at E-Motion Dance Studio" },
+    { place: "Menorca", date: "30", event: "Lunafly Menorca Intensive" },
+    { place: "Alicante", date: "31", event: "Bachata Intensive at La Terreta" },
+  ]},
+  { mes: "February", items: [
+    { place: "Colombia · Bogotá", date: "5–7", event: "Traditional Bachata Training" },
+    { place: "Romania · Bucharest", date: "12–14", event: "Sensual Bachata Congress" },
+    { place: "Madrid", date: "20–21", event: "Bachata Intensive at Magic Dreamos" },
+    { place: "Calpe", date: "26–28", event: "Congreso La Escapada Calpe" },
+  ]},
+  { mes: "March", items: [
+    { place: "Barcelona", date: "5", event: "Teacher Training by Korke y Judith" },
+    { place: "Jaén", date: "5–7", event: "Rumbón Congress" },
+    { place: "Netherlands", date: "12–14", event: "Congreso Viva Cuba" },
+    { place: "Canary Islands & Morocco", date: "21–28", event: "El Crucero del Baile · Easter" },
+    { place: "Italy · Matera", date: "28–29", event: "La Verdad Latin Event" },
+  ]},
+  { mes: "April", items: [
+    { place: "Germany · Stuttgart", date: "9–11", event: "Bachata Festival Germany" },
+    { place: "Serbia · Belgrade", date: "22–23", event: "Varijanta Dance Festival Belgrade" },
+    { place: "Gandía", date: "24–25", event: "Fever Bachata World Meeting" },
+    { place: "Guatemala · Antigua", date: "29", event: "Antigua Salsa y Bachata Festival" },
+  ]},
+  { mes: "May", items: [
+    { place: "Guatemala · Antigua", date: "1–2", event: "Antigua Salsa y Bachata Festival" },
+    { place: "Argentina · Córdoba", date: "7–9", event: "Copa Campeones" },
+    { place: "Dominican Rep. · Samaná", date: "10–19", event: "Bachata RootS" },
+    { place: "Netherlands · Amsterdam", date: "21–23", event: "Adsm Bachata Xperience" },
+    { place: "Madrid", date: "28–29", event: "Training at Dancing Dreams" },
+    { place: "Palma de Mallorca", date: "30", event: "6th Anita Santos Rubín Seminar" },
+    { place: "Italy · Matera", date: "31–1 Jun", event: "Salsitaly Summer Camp" },
+  ]},
+  { mes: "June", items: [
+    { place: "Australia · Melbourne", date: "3–6", event: "World Bachata Festival Melbourne" },
+    { place: "Barcelona", date: "18", event: "Teacher Course by Korke y Judith" },
+    { place: "Murcia", date: "18–20", event: "Pirate Fest" },
+    { place: "Barcelona", date: "25", event: "Teacher Course by Korke y Judith" },
+  ]},
+  { mes: "July", items: [
+    { place: "Australia · Sydney", date: "2–4", event: "Traditional Bachata Training" },
+    { place: "Japan · Tokyo", date: "9–11", event: "Bachata Media Japan" },
+    { place: "Korea · Jeju Island", date: "16–18", event: "K-Sensual 11th Anniversary" },
+    { place: "Valencia", date: "23–25", event: "Traditional Bachata Teacher Training at Magic Dance" },
+    { place: "Málaga", date: "26–30", event: "Bachata Sensual Training Week" },
+    { place: "Italy · Rome", date: "30–31", event: "Meeteach Bachata Weekend" },
+  ]},
+];
+
 /** [latitud, longitud] de cada lugar de la gira. La clave es el nombre en español. Si añades un lugar nuevo, añade aquí sus coordenadas. */
 const coordenadas: Record<string, [number, number]> = {
   "Santander": [43.46, -3.81], "Suiza · Basilea": [47.56, 7.59], "Barcelona": [41.39, 2.17], "Huelva": [37.26, -6.95],
@@ -136,10 +191,10 @@ export interface FechaGira {
 
 /** Fechas agrupadas por mes, con ciudad y país separados y sus coordenadas. */
 export function giraPorMeses(locale: Locale): { mes: string; pasado: boolean; fechas: FechaGira[] }[] {
-  const lista = locale === "it" ? it : es;
+  const lista = locale === "it" ? it : locale === "en" ? en : es;
   const ahora = new Date();
   return lista.map((m, i) => {
-    if (m.items.length !== es[i].items.length) throw new Error(`La gira no cuadra entre español e italiano en ${m.mes}`);
+    if (m.items.length !== es[i].items.length) throw new Error(`La gira no cuadra entre idiomas en ${m.mes}`);
     const mes = m.mes.toLowerCase();
     return {
       mes: m.mes,
@@ -148,9 +203,12 @@ export function giraPorMeses(locale: Locale): { mes: string; pasado: boolean; fe
         const c = coordenadas[es[i].items[j].place];
         if (!c) throw new Error(`Faltan las coordenadas de «${es[i].items[j].place}» en src/data/gira.ts`);
         const [pais, ciudad] = f.place.includes(" · ") ? f.place.split(" · ") : ["", f.place];
-        const cruza = f.date.match(/^(\d+)(?: al |-)(\d+) (?:jun|giu)$/); // la fecha que empieza en mayo y acaba en junio
+        const cruza = f.date.match(/^(\d+)(?: al |[-–])(\d+) (?:jun|giu|Jun)$/); // la fecha que empieza en mayo y acaba en junio
+        const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
         const cuando = locale === "it"
           ? (cruza ? `${cruza[1]} ${mes} – ${cruza[2]} giugno` : `${f.date} ${mes}`)
+          : locale === "en"
+          ? (cruza ? `${cruza[1]} ${cap(mes)} – ${cruza[2]} June` : `${f.date} ${cap(mes)}`)
           : (cruza ? `${cruza[1]} de ${mes} al ${cruza[2]} de junio` : `${f.date} de ${mes}`);
         const [d1, d2 = d1] = f.date.match(/\d+/g)!;
         const iso = (m: number, d: string) => `${ANIO_GIRA}-${String(m + 1).padStart(2, "0")}-${d.padStart(2, "0")}`;
@@ -168,8 +226,8 @@ export const eventosGira = (locale: Locale, site: URL) => giraPorMeses(locale).f
   endDate: f.fin,
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  location: { "@type": "Place", name: f.ciudad, address: { "@type": "PostalAddress", addressLocality: f.ciudad, addressCountry: f.pais || (locale === "it" ? "Spagna" : "España") } },
+  location: { "@type": "Place", name: f.ciudad, address: { "@type": "PostalAddress", addressLocality: f.ciudad, addressCountry: f.pais || (locale === "it" ? "Spagna" : locale === "en" ? "Spain" : "España") } },
   image: [new URL("/media/world-tour-2027.jpg", site).href],
   performer: { "@id": new URL("#evelyn", site).href },
-  url: new URL(locale === "it" ? "/it/#world-tour" : "/#world-tour", site).href,
+  url: new URL(locale === "it" ? "/it/#world-tour" : locale === "en" ? "/en/#world-tour" : "/#world-tour", site).href,
 }));

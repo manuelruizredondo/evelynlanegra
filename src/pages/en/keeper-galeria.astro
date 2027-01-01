@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import GalleryNav from "../../components/GalleryNav.astro";
+const buttons = [
+  { label: "Keeper events 2025", href: "/en/keeper-galeria-eventos-2025/" },
+  { label: "Keeper events 2026", href: "/en/keeper-galeria-eventos-2026/" },
+];
+---
+<Base title="Keeper PHOTOS · La Negra Salsa" description="Photo gallery of La Negra's Keeper Salsa & Bachata Sunday sessions.">
+  <GalleryNav
+    heading="Keeper"
+    intro="Photos from the most salsa- and bachata-filled session. Pick a year to see all the events."
+    buttons={buttons}
+  />
+</Base>
