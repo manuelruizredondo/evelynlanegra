@@ -1,0 +1,93 @@
+astro.config.mjs
+  s_6cacd189217d87::t_6f6b0e41080906 13
+scripts/gen-sitemap.mjs
+  s_6cacd189217d87::t_456a3ef4fb90a3 1,22-25,30-45
+src/components/ContactForm.astro
+  s_6cacd189217d87::t_860e5e925ecf28 23,25
+src/components/Footer.astro
+  s_6cacd189217d87::t_c62599a7b03b93 72
+src/components/GalleryNav.astro
+  s_6cacd189217d87::t_2f0d7699028cf3 4
+src/components/Header.astro
+  s_6cacd189217d87::t_6aaa6b29011429 5,15,42
+src/components/Historico.astro
+  s_2fd2276dd2984c::t_dc3f5f5d56cce2 25-31,34-36,56,58-59,63-64
+src/components/MapaGira.astro
+  s_6cacd189217d87::t_9bde17b8f7ffe8 27-32
+src/components/MediaSlider.astro
+  s_6cacd189217d87::t_ae0026b97d80b7 87
+src/components/Portada.astro
+  s_6cacd189217d87::t_d31d98661a3996 120-167
+src/data/gira.ts
+  s_6cacd189217d87::t_034f14b8ead472 119-173,194,197,206-207,210-211,229,232
+src/data/master.ts
+  s_69609303d04f7d::t_7527dba6f7f371 4,13
+src/i18n.ts
+  s_6cacd189217d87::t_7ba86719acf45f 1-3,8-10,16-18,21,23,30,33-34,248-345
+src/layouts/Base.astro
+  s_6cacd189217d87::t_4d7e88d9a6f3e5 29,41,119
+src/pages/en/404.astro
+  s_6cacd189217d87::t_417d78dc598475 1-12
+src/pages/en/aviso-legal.astro
+  s_2fd2276dd2984c::t_6312f1a921bc85 1-57
+src/pages/en/clases-presenciales.astro
+  s_6cacd189217d87::t_5c59deba155ec8 1-212
+src/pages/en/cookies.astro
+  s_6cacd189217d87::t_6eb367485405fa 1-47
+src/pages/en/curso-online-bachata-dominicana.astro
+  s_69609303d04f7d::t_f0e58713b583c1 1-107
+src/pages/en/evelyn-la-negra.astro
+  s_6cacd189217d87::t_f7cf32201b7cbd 1-157
+src/pages/en/gracias.astro
+  s_6cacd189217d87::t_82ce7b5ca26e7d 1-13
+src/pages/en/index.astro
+  s_6cacd189217d87::t_e33454f4d186c7 1-62
+src/pages/en/keeper-galeria-eventos-2025.astro
+  s_6cacd189217d87::t_e3951eb2308f3e 1-25
+src/pages/en/keeper-galeria-eventos-2026.astro
+  s_6cacd189217d87::t_01974490dd98ad 1-15
+src/pages/en/keeper-galeria.astro
+  s_6cacd189217d87::t_a2725f7f5cfd2d 1-15
+src/pages/en/la-negra-en-accion.astro
+  s_6cacd189217d87::t_66fe933bae6518 1-4
+src/pages/en/logotipos.astro
+  s_6cacd189217d87::t_6bdc31393cec51 1-68
+src/pages/en/privacidad.astro
+  s_6cacd189217d87::t_62f2d13ec8a9d4 1-58
+src/pages/en/profesora-bachata-dominicana.astro
+  s_69609303d04f7d::t_06d2e918fcb84d 1-210
+src/pages/en/spotify.astro
+  s_6cacd189217d87::t_dc3f332cb7f3b4 1-124
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7c607a555f7896efc7f67b8194ffd38d235ac681",
+  "prompts": {},
+  "sessions": {
+    "s_2fd2276dd2984c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2d7409af-8860-44a0-8ce8-f32c9eecab11",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    },
+    "s_69609303d04f7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c1bf729c-0ffc-429d-9b7e-f2fe39ec58a2",
+        "model": "unknown"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    },
+    "s_6cacd189217d87": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "40a899e9-4f77-4d24-8252-9745e41b2e58",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
