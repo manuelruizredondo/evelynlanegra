@@ -8,6 +8,8 @@ tags: ["salsa", "revista salseros", "radio", "barcelona"]
 
 *Artículo recuperado de la Revista Salseros, publicado originalmente en junio de 2008.*
 
+***Nota de contexto:** este reportaje retrata el panorama radiofónico salsero de Barcelona y Madrid tal como era en 2008. Muchos de los diales, horarios y emisoras que se citan han cambiado o ya no existen, así que léelo como una fotografía de su época —un testimonio de cómo sonaba la salsa en la radio de entonces— y no como una guía vigente.*
+
 **Los mejores programas salseros**
 
 Nos hemos paseado por los diales de Barcelona y Madrid para descubrir las emisoras de música latina que dedican un espacio exclusivo a lo salsero. Queremos agradecer a todos esos productores, directores, locutores y técnicos que hacen más grata la vida de los que amamos la salsa y pedirles a nuestros lectores que emprendan un tour por estos programas porque el oído es el sentido que mejor puede llevar esta música hasta el corazón… para que luego se desate en los pies.
