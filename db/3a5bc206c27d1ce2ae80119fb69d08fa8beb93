@@ -1,0 +1,14 @@
+src/content/blog/salsa-en-la-radio-2008.md
+  h_49e54f53028400 11-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "db3a5bc206c27d1ce2ae80119fb69d08fa8beb93",
+  "prompts": {},
+  "humans": {
+    "h_49e54f53028400": {
+      "author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
