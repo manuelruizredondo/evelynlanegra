@@ -14,9 +14,13 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const otros = await relacionados(post.slug);
-const { title, seoTitle, description, date, cover, listas } = post.data;
+const { title, seoTitle, description, date, cover, listas, author } = post.data;
 const fmt = (d) => d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
 const url = new URL(`/blog/${post.slug}/`, Astro.site).href;
+// Autoría: sin `author` es Evelyn (con su bio). Con `author`, si es ella se mantiene
+// su bio; si es otra firma (rescate de la Revista Salseros), se muestra su nombre.
+const esEvelyn = !author || /evelyn/i.test(author);
+const autorNombre = esEvelyn ? "Evelyn La Negra" : author;
 
 const schema = {
   "@context": "https://schema.org",
@@ -27,7 +31,9 @@ const schema = {
       description,
       datePublished: date.toISOString(),
       image: cover ? new URL(cover, Astro.site).href : undefined,
-      author: { "@type": "Person", "@id": new URL("#evelyn", Astro.site).href, name: "Evelyn La Negra", alternateName: ["Evelyn Viana Lovera", "La Negra"], url: new URL("/evelyn-la-negra/", Astro.site).href },
+      author: esEvelyn
+        ? { "@type": "Person", "@id": new URL("#evelyn", Astro.site).href, name: "Evelyn La Negra", alternateName: ["Evelyn Viana Lovera", "La Negra"], url: new URL("/evelyn-la-negra/", Astro.site).href }
+        : { "@type": "Person", name: author },
       publisher: { "@type": "Organization", "@id": new URL("#lanegrasalsa", Astro.site).href, name: "La Negra Salsa", url: new URL("/", Astro.site).href },
       mainEntityOfPage: url,
       inLanguage: "es",
@@ -74,18 +80,30 @@ const schema = {
         </div>
       </div>
 
-      <aside class="post__author">
-        <img src="/img/evelyn.png" alt="Evelyn «La Negra»" width="72" height="72" sizes="130px" loading="lazy" />
-        <div>
-          <p class="post__author-name">Evelyn Viana Lovera · «La Negra»</p>
-          <p class="post__author-bio">
-            Maestra y DJ de bachata tradicional y salsa. Periodista de formación, lleva treinta años
-            en la pista y viajó a República Dominicana a estudiar la bachata en su origen. Creadora
-            del Mundial de Pasos Libres y formadora de profesores en más de 40 países.
-            <a href="/evelyn-la-negra/">Más sobre Evelyn</a>
-          </p>
-        </div>
-      </aside>
+      {esEvelyn ? (
+        <aside class="post__author">
+          <img src="/img/evelyn.png" alt="Evelyn «La Negra»" width="72" height="72" sizes="130px" loading="lazy" />
+          <div>
+            <p class="post__author-name">Evelyn Viana Lovera · «La Negra»</p>
+            <p class="post__author-bio">
+              Maestra y DJ de bachata tradicional y salsa. Periodista de formación, lleva treinta años
+              en la pista y viajó a República Dominicana a estudiar la bachata en su origen. Creadora
+              del Mundial de Pasos Libres y formadora de profesores en más de 40 países.
+              <a href="/evelyn-la-negra/">Más sobre Evelyn</a>
+            </p>
+          </div>
+        </aside>
+      ) : (
+        <aside class="post__author post__author--guest">
+          <div>
+            <p class="post__author-name">Por {author}</p>
+            <p class="post__author-bio">
+              Artículo recuperado de la <strong>Revista Salseros</strong>, la revista de cultura
+              salsera que dirigió <a href="/evelyn-la-negra/">Evelyn «La Negra»</a>.
+            </p>
+          </div>
+        </aside>
+      )}
 
       <nav class="post__mas" aria-label="Artículos relacionados">
         <h2>Sigue leyendo</h2>
@@ -165,6 +183,7 @@ const schema = {
   .post__author,.post__mas{max-width:var(--read);margin:60px 0 0 var(--lat)}
   .post__author{display:flex;gap:20px;align-items:flex-start;padding:26px;background:#151516}
   .post__author img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+  .post__author--guest{border-left:3px solid var(--rojo)}
   .post__author-name{color:var(--hueso);font-weight:700;margin:0 0 6px}
   .post__author-bio{color:var(--text);font-size:.98rem;line-height:1.55;margin:0}
   .post__mas h2{font-size:clamp(1.8rem,2.8vw,2.5rem);margin:0 0 18px}

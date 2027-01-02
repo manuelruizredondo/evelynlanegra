@@ -18,6 +18,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
+    // Autor del artículo. Si se omite, es Evelyn (con su bio). Los rescatados de la
+    // Revista Salseros firmados por otras personas llevan aquí su nombre real.
+    author: z.string().optional(),
     // Tops del mes: listas de canciones con su enlace. El siguiente mes es otro .md con otras listas.
     mes: z.string().optional(), // «Enero 2027»: con esto, el top más nuevo sale en la cajita de la portada
     listas: z.array(z.object({
