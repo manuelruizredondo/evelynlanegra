@@ -1,0 +1,59 @@
+src/content/blog/acm-salsa-festival-2009.md
+  s_4e162f3b2b3567::t_c3c10973be0197 1-41
+src/content/blog/albert-torres-responde-enero-2009.md
+  s_4e162f3b2b3567::t_d691f35e0c226d 1-15
+src/content/blog/albert-torres-responde-junio-2008.md
+  s_4e162f3b2b3567::t_e8a84a49fcec5d 1-35
+src/content/blog/eddie-torres-maestro-de-maestros.md
+  s_4e162f3b2b3567::t_cf0abdc0ff9144 1-93
+src/content/blog/editorial-enero-2009-feliz-ano.md
+  s_4e162f3b2b3567::t_2f8b032fbedcfa 1-19
+src/content/blog/editorial-junio-2008-invasion-de-salseros.md
+  s_4e162f3b2b3567::t_743173d1788eb6 1-21
+src/content/blog/el-barrio-en-la-salsa.md
+  s_4e162f3b2b3567::t_06b831c246ff54 1-21
+src/content/blog/el-centurion-de-la-noche-joe-arroyo.md
+  s_4e162f3b2b3567::t_a7cadb9a7f533c 1-33
+src/content/blog/en-flow-bailar-sin-esfuerzo.md
+  s_4e162f3b2b3567::t_5619bb55876e80 1-79
+src/content/blog/espana-gana-adrian-y-anita-salsa-open.md
+  s_4e162f3b2b3567::t_8d6e2b18725063 1-15
+src/content/blog/espana-va-bien-crisis-noche-salsera.md
+  s_4e162f3b2b3567::t_78094f3c0afafc 1-23
+src/content/blog/frank-reyes-principe-de-la-bachata.md
+  s_4e162f3b2b3567::t_4fe9942ad4faf7 1-19
+src/content/blog/gerardo-rosales-sr-tambo.md
+  s_4e162f3b2b3567::t_61eeb485172fc4 1-39
+src/content/blog/inolvidable-relato-salsero.md
+  s_4e162f3b2b3567::t_9a7afd3d33cda8 1-33
+src/content/blog/la-bachata-magia-dos-cuerpos.md
+  s_4e162f3b2b3567::t_7a325d85487151 1-61
+src/content/blog/ruben-blades-todos-vuelven.md
+  s_4e162f3b2b3567::t_5177e0f7e73243 1-15
+src/content/blog/salsa-en-gotas-enero-2009.md
+  s_4e162f3b2b3567::t_cc3ce85d8b307e 1-27
+src/content/blog/salsa-en-la-radio-2008.md
+  s_4e162f3b2b3567::t_241f30079e8b80 1-147
+src/content/blog/salsa-o-latin-jazz.md
+  s_4e162f3b2b3567::t_50ab7a7fb44037 1-29
+src/content/blog/the-new-swing-sextet.md
+  s_4e162f3b2b3567::t_a25d0a0b465800 1-69
+src/content/blog/un-dia-cualquiera-cronica.md
+  s_4e162f3b2b3567::t_bbdb8d57ee5757 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "6896dd4a5eeecfc76f3dc10138b9d7261a8933e8",
+  "prompts": {},
+  "sessions": {
+    "s_4e162f3b2b3567": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "348541dc-6f58-42af-88a5-6bb2f33e1372",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
