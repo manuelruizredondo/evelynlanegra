@@ -31,11 +31,11 @@ después, y viene solo.
 
 Mucha gente baila *encima* de la canción, no *dentro*. Hacen su repertorio memorizado mientras la música va por otro lado.
 
-**Corrección:** antes de bailar, escucha. Toda canción tiene introducción, estrofas y coro, y en la bachata además tienes el derecho y el mambo. Si sabes por dónde van los tiros, puedes responder en vez de recitar.
+**Corrección:** antes de bailar, escucha. Toda canción tiene introducción, estrofas y coro, y en la bachata además tienes [el derecho, el majao y el mambo](/blog/que-es-el-mambo-en-la-bachata/). Si sabes por dónde van los tiros, puedes responder en vez de recitar.
 
 ## 3. Llevar al social lo que es de escenario
 
-Bailar para que te vean no es lo mismo que bailar en la pista. En un escenario metes recursos de *show*; en un social se baila conectado con tu pareja y con la música.
+[Bailar para que te vean no es lo mismo que bailar en la pista](/blog/salsa-bachata-escenario-social/). En un escenario metes recursos de *show*; en un social se baila conectado con tu pareja y con la música.
 
 **Corrección:** pregúntate para quién estás bailando. Si la respuesta es «para los que miran», estás en el sitio equivocado.
 

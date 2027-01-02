@@ -9,7 +9,7 @@ cover: "/img/evelyn.png"
 
 **Una bachata tiene tres partes: el derecho, el majao y el mambo.** El derecho es la base cantada; el majao aprieta y sube la intensidad; el mambo es donde los instrumentos se sueltan del todo. Reconocerlas al oído y bailar cada una distinta es de las cosas que más rápido mejoran tu baile.
 
-Mucha gente solo distingue dos —lo cantado y lo instrumental— y se pierde justo la parte que da el sabor.
+Mucha gente solo distingue dos —lo cantado y lo instrumental— y se pierde justo la parte que da el sabor. Si aún no tienes claro qué hace cada instrumento, repasa antes [los cinco instrumentos de la bachata](/blog/instrumentos-de-la-bachata/): reconocerlos es lo que te permite oír estas tres partes.
 
 ## 1. El derecho: la conversación
 

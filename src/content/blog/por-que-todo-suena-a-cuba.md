@@ -47,7 +47,7 @@ Dos cosas.
 
 **Primera:** si entiendes de dónde viene un ritmo, lo bailas mejor. Deja de ser una secuencia de pasos y pasa a ser un idioma con historia.
 
-**Segunda —y esta es mi opinión—:** si vas a fusionar, **estudia bien los ritmos que vas a mezclar**. ¿Quieres meter sensual? Aprende con alguien que tenga buena técnica. ¿Quieres tradicional? Estúdiala. Y luego, con esa base, haz tus inventos: mezcla con hip hop, con clásico, con lo que quieras.
+**Segunda —y esta es mi opinión—:** si vas a fusionar, **estudia bien los ritmos que vas a mezclar**. ¿Quieres meter sensual? Aprende con alguien que tenga buena técnica. ¿Quieres tradicional? Estúdiala. (Si no tienes claras las [diferencias entre tradicional, moderna y sensual](/blog/bachata-tradicional-moderna-sensual/), empieza por ahí.) Y luego, con esa base, haz tus inventos: mezcla con hip hop, con clásico, con lo que quieras.
 
 Lo que no funciona es fusionar desde el desconocimiento.
 

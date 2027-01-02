@@ -13,7 +13,7 @@ cover: "/media/evelyn-social.jpg"
 
 No existe la música que nace de la nada. La bachata es una mezcla: coge la estructura sentimental del **bolero**, el nervio del **son**, algo de la **guaracha** y hasta la manera de contar penas de la **ranchera mexicana** que sonaba en las radios dominicanas.
 
-Por eso, cuando alguien defiende la bachata como algo «puro» que no debe tocarse, siempre respondo lo mismo: **la bachata ya nació fusionada**. Un ritmo que es mezcla lleva la mezcla en el ADN.
+Por eso, cuando alguien defiende la bachata como algo «puro» que no debe tocarse, siempre respondo lo mismo: **la bachata ya nació fusionada**. Un ritmo que es mezcla lleva la mezcla en el ADN, y por eso [se parece tanto al reggaetón y a la kizomba](/blog/por-que-todo-suena-a-cuba/).
 
 ## La música que no se ponía en la radio
 
@@ -26,6 +26,8 @@ Ese estigma marcó el género durante décadas y explica por qué tardó tanto e
 En los noventa pasan dos cosas al mismo tiempo.
 
 Por un lado, la **bachata de barrio**: Luis Vargas, Antony Santos, Ramón Cordero. Guitarra afilada, amargue y pista. Antes, Blas Durán había hecho algo decisivo: **electrificar la bachata**, meterle guitarra eléctrica y abrir la puerta a todo lo que vino después.
+
+Por un lado, la bachata de barrio la sostenían [Luis Vargas, Antony Santos y Ramón Cordero](/blog/artistas-bachata-dominicana/), entre otros: guitarra afilada, amargue y pista.
 
 Por otro, lo que se llamó **neo bachata**: Víctor Víctor, Sonia Silvestre, Luis «Terror» Díaz, Juan Luis Guerra. Una corriente más intelectual, que llevó el género a públicos que hasta entonces lo despreciaban.
 

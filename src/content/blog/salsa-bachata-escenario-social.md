@@ -7,7 +7,7 @@ tags: ["salsa", "bachata", "competición de baile", "mundial de pasos libres"]
 cover: "/img/campeonato.webp"
 ---
 
-**Bailar en el escenario y bailar en el social son dos cosas distintas.** En el escenario se busca el *show*: figuras, acrobacias y recursos que en la pista social no tienen sentido. En el social se baila conectado con la pareja y con la música. Confundir ambos —llevar lo del escenario a la pista— es uno de los errores más comunes en la salsa y la bachata.
+**Bailar en el escenario y bailar en el social son dos cosas distintas.** En el escenario se busca el *show*: figuras, acrobacias y recursos que en la pista social no tienen sentido. En el social se baila conectado con la pareja y con la música. Confundir ambos —llevar lo del escenario a la pista— es uno de [los errores más comunes](/blog/errores-comunes-al-bailar-bachata/) en la salsa y la bachata.
 
 Lo veo claro porque, antes de la bachata, yo venía de la **salsa**. Trabajé en discotecas latinas donde sonaba de todo —salsa, cumbia, merengue, bachata— y ahí me hice DJ y bailadora. Por eso, cuando hablo de bachata, no puedo evitar mirar de reojo a la salsa: nos lleva años de ventaja y nos ha dado muchísimas lecciones.
 
@@ -25,7 +25,7 @@ Cuando te subes a un escenario, cambia todo: tiene que haber un elemento de *sho
 
 El problema es cuando la gente **se lleva lo del escenario al social**: se baila como en una demo, se abren de piernas, se hace espectáculo donde no toca. Eso no me gusta. En el social se baila conectado; el escenario es otra cosa.
 
-Y aun compitiendo, yo repito lo mismo: enséñame tu base. Puedes meter show, fusión, lo que quieras, pero **yo quiero ver tu pisada**. Si no puedes defender un género con sus propios elementos durante dos minutos, algo falla.
+Y aun compitiendo, yo repito lo mismo: enséñame tu base. Puedes meter show, fusión, lo que quieras, pero **yo quiero ver [tu pisada](/blog/pisada-bachata-dominicana/)**. Si no puedes defender un género con sus propios elementos durante dos minutos, algo falla.
 
 ## Así nació el Mundial de Pasos Libres
 
@@ -41,4 +41,4 @@ Sea salsa o [bachata](/bachata-dominicana/), cubana o en línea, tradicional o f
 
 ---
 
-¿Te lanzas? Tienes salsa y bachata en las [clases presenciales](/clases-presenciales/), y el [curso online](/curso-online-bachata-dominicana/) abrirá próximamente. Y si quieres competir o venir a ver el espectáculo, no te pierdas el [LaNegra World Championship](/).
+¿Te lanzas? Tienes salsa y bachata en las [clases presenciales](/clases-presenciales/), y el [curso online](/curso-online-bachata-dominicana/) abrirá próximamente. Y si quieres competir o venir a ver el espectáculo, no te pierdas el [LaNegra World Championship](/#world-tour).

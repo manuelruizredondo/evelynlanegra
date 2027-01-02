@@ -81,3 +81,5 @@ listas:
 ---
 
 **Esta es mi selección de enero de 2027:** una lista de salsa, otra con novedades de bachata y otra de bachata tradicional. Pulsa el play para escuchar cada tema aquí mismo o ábrelo en Spotify.
+
+Cada mes renuevo estas listas; tienes todas en [mis TOP 10 de Spotify](/spotify/). Y si además de escucharla quieres **bailarla bien**, aprender a distinguir [las tres partes de cada bachata](/blog/que-es-el-mambo-en-la-bachata/) y conocer a [los artistas de la tradicional](/blog/artistas-bachata-dominicana/) te cambiará la pista. ¿Prefieres aprender en persona? Tienes [clases de salsa y bachata en Barcelona e Ibiza](/clases-presenciales/).

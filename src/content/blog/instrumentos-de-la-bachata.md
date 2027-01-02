@@ -60,7 +60,7 @@ Y si quieres hacerlo en la pista, con alguien que te corrija, ven a mis [clases 
 
 ## Y una cosa más: la música también evoluciona
 
-Los músicos de hoy no tocan como en los noventa. La guitarra ya no se queda en un patrón estático: hay gente joven metiendo sintetizadores, cambiando los patrones, jugando con los arreglos, y **suena bien**. Respetan la base y construyen encima.
+Los músicos de hoy no tocan como en [los noventa](/blog/historia-de-la-bachata/). La guitarra ya no se queda en un patrón estático: hay gente joven metiendo sintetizadores, cambiando los patrones, jugando con los arreglos, y **suena bien**. Respetan la base y construyen encima.
 
 Me gustaría que los bailarines tuviéramos esa misma cabeza abierta.
 

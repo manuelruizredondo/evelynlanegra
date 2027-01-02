@@ -12,7 +12,7 @@ Estas son las dudas que me llegan cada semana, respondidas de una vez.
 
 ## ¿Necesito venir con pareja?
 
-**No.** En clase se rota, así que bailas con mucha gente distinta —que además es la mejor forma de aprender: cada persona te obliga a ajustarte—. Puedes apuntarte solo o sola sin ningún problema; la mayoría lo hace.
+**No.** En clase se rota, así que bailas con mucha gente distinta —que además es la mejor forma de aprender: cada persona te obliga a ajustarte—. Puedes apuntarte solo o sola sin ningún problema; la mayoría lo hace. Eso sí, bailar con desconocidos pide algo de [criterio y respeto](/blog/limites-y-respeto-al-bailar/) desde el primer día.
 
 ## ¿Y si no tengo ni idea de música?
 
@@ -33,8 +33,8 @@ Eso no es malo: es lo bonito.
 Si estás empezando, olvídate de las figuras. Ve a por esto:
 
 1. **El paso básico con su cuarto tiempo.** Tres apoyos y el *tap*. Sin prisa.
-2. **Encontrar el tiempo en cualquier canción.** Escucha la güira y el bajo.
-3. **Caminar con el peso bien puesto.** El resto del cuerpo viene solo.
+2. **Encontrar el tiempo en cualquier canción.** Escucha [la güira y el bajo](/blog/instrumentos-de-la-bachata/).
+3. **Caminar con el peso bien puesto.** Ahí empieza [la pisada](/blog/pisada-bachata-dominicana/), que es la base de todo; el resto del cuerpo viene solo.
 
 ## El momento del mal trago
 

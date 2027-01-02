@@ -9,11 +9,11 @@ cover: "/img/2024/12/clases-bcn-korke-y-judith-576x1024.jpeg"
 
 **La pisada es la forma en que apoyas y transfieres el peso en cada tiempo de la [bachata](/bachata-dominicana/), y es la base sobre la que se sostiene todo el baile.** No es plana ni mecánica: tiene acento e intención. Cuando la pisada está bien, las caderas y el cuerpo se mueven solos; cuando falta, ninguna figura logra que «se sienta» bachata.
 
-En mi campeonato, el [Mundial de Pasos Libres](/), hemos llegado a tener 800 inscritos para 400 plazas. Y una de las cosas que más miro para decidir quién entra es sencilla de decir y difícil de fingir: **la pisada.**
+En mi campeonato, el [Mundial de Pasos Libres](/#world-tour), hemos llegado a tener 800 inscritos para 400 plazas. Y una de las cosas que más miro para decidir quién entra es sencilla de decir y difícil de fingir: **la pisada.**
 
 ## «Yo quiero ver tu pisada»
 
-Puedes bailar con estilo tradicional, moderno o sensual. Da igual. La bachata **tiene una pisada**, un peso que va al suelo, y si no tienes eso —ese *lat* en el piso, ese acento— **no se siente bachata**. Por muy espectacular que sea todo lo demás.
+Puedes bailar con estilo [tradicional, moderno o sensual](/blog/bachata-tradicional-moderna-sensual/). Da igual. La bachata **tiene una pisada**, un peso que va al suelo, y si no tienes eso —ese *lat* en el piso, ese acento— **no se siente bachata**. Por muy espectacular que sea todo lo demás.
 
 La pisada es la forma en que apoyas y transfieres el peso en cada tiempo. No es plana ni mecánica: tiene intención. Cuando está bien, el cuerpo se mueve solo, y las caderas no se «hacen»: **aparecen** como consecuencia de pisar bien.
 
@@ -27,7 +27,7 @@ Todo recurso, en exceso, hace daño:
 - Se abusa de la **figura** y desaparece la conexión.
 - Se abusa del **cuello y la onda** y, al cabo de seis horas, ese cuello ni aguanta.
 
-Cuando el adorno se convierte en el fundamento del baile, deja de ser bachata. La onda constante, por ejemplo, te cambia el peso todo el rato y no te deja **pisar**: como *follower*, me quita el espacio para ser creativa. Lo que me gusta del que baila con buena base es que te deja **en el centro**, te deja trabajar.
+Cuando el adorno se convierte en el fundamento del baile, deja de ser bachata —es [el error más común que veo en la pista](/blog/errores-comunes-al-bailar-bachata/)—. La onda constante, por ejemplo, te cambia el peso todo el rato y no te deja **pisar**: como *follower*, me quita el espacio para ser creativa. Lo que me gusta del que baila con buena base es que te deja **en el centro**, te deja trabajar.
 
 ## Los pies son lo que menos ha evolucionado
 
@@ -43,4 +43,4 @@ Porque cuando un alumno por fin «pilla» la pisada, se le ilumina la cara. Deja
 
 ---
 
-¿Quieres trabajar la pisada desde cero? Te acompaño en las [clases presenciales](/clases-presenciales/) de Barcelona e Ibiza, en las [clases online](/curso-online-bachata-dominicana/) y, si ya enseñas, en el [Máster en Bachata Tradicional](/profesora-bachata-dominicana/).
+¿Quieres [trabajar la pisada desde cero](/blog/como-empezar-a-bailar-bachata/)? Te acompaño en las [clases presenciales](/clases-presenciales/) de Barcelona e Ibiza, en las [clases online](/curso-online-bachata-dominicana/) y, si ya enseñas, en el [Máster en Bachata Tradicional](/profesora-bachata-dominicana/).

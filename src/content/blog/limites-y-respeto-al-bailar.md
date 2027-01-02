@@ -7,7 +7,7 @@ tags: ["baile social", "respeto", "bachata dominicana", "consejos"]
 cover: "/media/evelyn-social.jpg"
 ---
 
-**Lo que en tu círculo es normal, en otro puede ser una falta de respeto grave.** La bachata es un baile cuerpo a cuerpo, y eso obliga a tener criterio: no todo el mundo está para que le toques la cara, aunque lo hayas visto hacer mil veces en un vídeo.
+**Lo que en tu círculo es normal, en otro puede ser una falta de respeto grave.** La [bachata](/bachata-dominicana/) es un baile cuerpo a cuerpo, y eso obliga a tener criterio: no todo el mundo está para que le toques la cara, aunque lo hayas visto hacer mil veces en un vídeo.
 
 Llevo treinta años en pistas de medio mundo y he visto de todo. Esto es lo que le digo a mis alumnos —y sobre todo a quien lleva—.
 
@@ -33,13 +33,13 @@ Así que si viajas a enseñar o a bailar: **infórmate antes**. No vas a una pis
 
 Me pasó en el crucero. Teníamos el grupo de baile y coincidió con un grupo de solteros que no venía del mundo del baile. Vieron a los bailarines en la pista y su lectura fue: *«aquí todo el mundo se toca»*.
 
-Tuve que intervenir, porque lo que para nosotros es un lenguaje conocido, para alguien ajeno parecía otra cosa. **Cuando entra gente de fuera se ven más esos abusos**, y conviene tener cuidado con la señal que estamos dando.
+Tuve que intervenir, porque lo que para nosotros es un lenguaje conocido, para alguien ajeno parecía otra cosa. **Cuando entra gente de fuera se ven más esos abusos**, y conviene tener cuidado con la señal que estamos dando. Es otra cara de [llevar al social lo que es de escenario](/blog/salsa-bachata-escenario-social/): en la pista se baila para conectar, no para que te miren.
 
 ## Lo que debe saber quien lleva
 
 Cuatro cosas, sin rodeos:
 
-1. **No tienes que hacer algo todo el rato.** A veces lo más bonito es la nada. Deja espacio.
+1. **No tienes que hacer algo todo el rato.** A veces lo más bonito es la nada. Deja espacio —es, de hecho, uno de [los errores que más veo en quien lleva](/blog/errores-comunes-al-bailar-bachata/)—.
 2. **Mira con quién bailas.** No todas las personas quieren el mismo nivel de cercanía, y tienes que saber leerlo.
 3. **Si su pareja está delante**, baja un punto. Siempre.
 4. **Si dudas, no lo hagas.** Es así de fácil.

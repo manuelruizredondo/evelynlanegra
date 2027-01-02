@@ -17,7 +17,7 @@ cover: "/media/intensivos-ibiza.jpg"
 
 **Ramón Cordero.** Voz de raíz. Esa amargura dominicana que define el género en su versión más honesta.
 
-**Blas Durán.** Importante por lo que hizo: electrificó la bachata. Sin él, buena parte de lo que vino después no existe.
+**Blas Durán.** Importante por lo que hizo: electrificó la bachata. Sin él, buena parte de lo que vino después no existe —lo cuento en la [historia de la bachata](/blog/historia-de-la-bachata/)—.
 
 **Raulín Rodríguez.** El cacique. Bachata melódica y muy bailable: una puerta de entrada perfecta si empiezas.
 
@@ -33,7 +33,7 @@ cover: "/media/intensivos-ibiza.jpg"
 
 **Grupo Extra.** Me gusta cómo han modernizado la bachata: puedo bailarla dominicana o sensual, y siguen respetando el patrón. Después de Aventura no ha habido muchos grupos, y ellos han encontrado su sitio.
 
-**Rodín Rodríguez.** Por el mambo. Ese punto de guitarra que te levanta de la silla.
+**Rodín Rodríguez.** Por [el mambo](/blog/que-es-el-mambo-en-la-bachata/). Ese punto de guitarra que te levanta de la silla.
 
 **Pinto Picasso.** Vocalmente es una barbaridad, tiene un registro enorme. No es dominicano, pero está interpretando cultura dominicana, que es lo que importa.
 
@@ -55,4 +55,4 @@ Nos peleamos muchísimo por cómo se baila y nos acordamos poco de los músicos,
 
 ---
 
-Puedes seguir mis selecciones en [mis TOP 10 de Spotify](/spotify/), y si quieres entender qué estás escuchando, empieza por la [guía de la bachata](/bachata-dominicana/).
+Puedes seguir mis selecciones en [mis TOP 10 de Spotify](/spotify/), y si quieres entender qué estás escuchando, empieza por la [guía de la bachata](/bachata-dominicana/). ¿Y si quieres aprender a bailar lo que escuchas? Te espero en las [clases presenciales](/clases-presenciales/) de Barcelona e Ibiza o en la lista del [curso online](/curso-online-bachata-dominicana/).

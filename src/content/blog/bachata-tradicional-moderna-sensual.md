@@ -7,7 +7,7 @@ tags: ["bachata tradicional", "bachata sensual", "bachata moderna", "bachata dom
 cover: "/img/evelyn.png"
 ---
 
-**La bachata tradicional, la moderna y la sensual no son tres músicas distintas: son tres formas de interpretar una sola [bachata](/bachata-dominicana/).** La tradicional se baila desde el suelo, con la pisada como protagonista; la moderna añade giros y figuras de pareja; y la sensual prioriza las ondas y el trabajo de cuerpo. Cambia el estilo, no la raíz.
+**La bachata tradicional, la moderna y la sensual no son tres músicas distintas: son tres formas de interpretar una sola [bachata](/bachata-dominicana/).** La tradicional se baila desde el suelo, con [la pisada](/blog/pisada-bachata-dominicana/) como protagonista; la moderna añade giros y figuras de pareja; y la sensual prioriza las ondas y el trabajo de cuerpo. Cambia el estilo, no la raíz.
 
 Te lo cuento como me lo preguntan cada semana en clase: *«¿tú enseñas bachata tradicional, sensual o moderna?»*. Mi respuesta siempre descoloca un poco, porque lo que cambia no es la bachata; cambia la forma en que cada persona la interpreta.
 
@@ -29,7 +29,7 @@ Entiendo y respeto a quien defiende la raíz —yo la defiendo cada día—. Per
 
 ¿Sabes qué le pasa a lo que tapas para que no le entre aire? Que **se muere**. Todo lo que está vivo se transforma: tú no piensas como cuando tenías diez años, ni pensarás igual a los sesenta. La bachata también respira, también cambia. Si hace veinte años la hubiéramos tapado, se habría quedado en los barrios dominicanos y ni tú ni yo la estaríamos bailando hoy.
 
-La clave no es elegir bando. Es **conocer la raíz** —de dónde viene, cuál es su base— y, desde ahí, permitir que evolucione sin perder su esencia.
+La clave no es elegir bando. Es **conocer la raíz** —[de dónde viene](/blog/historia-de-la-bachata/), cuál es su base— y, desde ahí, permitir que evolucione sin perder su esencia.
 
 ## Por qué le doy las gracias a la bachata sensual
 
