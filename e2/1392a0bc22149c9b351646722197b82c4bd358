@@ -1,0 +1,18 @@
+src/pages/en/evelyn-la-negra.astro
+  h_49e54f53028400 73-119,161-179,186
+src/pages/evelyn-la-negra.astro
+  h_49e54f53028400 94-140,182-200,207
+src/pages/it/evelyn-la-negra.astro
+  h_49e54f53028400 73-119,161-179,186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e21392a0bc22149c9b351646722197b82c4bd358",
+  "prompts": {},
+  "humans": {
+    "h_49e54f53028400": {
+      "author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
