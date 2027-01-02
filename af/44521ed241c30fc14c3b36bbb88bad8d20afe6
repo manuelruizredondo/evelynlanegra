@@ -1,0 +1,36 @@
+src/content/blog/artistas-bachata-dominicana.md
+  h_49e54f53028400 20,36,58
+src/content/blog/bachata-tradicional-moderna-sensual.md
+  h_49e54f53028400 10,32
+src/content/blog/como-empezar-a-bailar-bachata.md
+  h_49e54f53028400 15,36-37
+src/content/blog/errores-comunes-al-bailar-bachata.md
+  h_49e54f53028400 34,38
+src/content/blog/historia-de-la-bachata.md
+  h_49e54f53028400 16,30-31
+src/content/blog/instrumentos-de-la-bachata.md
+  h_49e54f53028400 63
+src/content/blog/limites-y-respeto-al-bailar.md
+  h_49e54f53028400 10,36,42
+src/content/blog/pisada-bachata-dominicana.md
+  h_49e54f53028400 12,16,30,46
+src/content/blog/por-que-todo-suena-a-cuba.md
+  h_49e54f53028400 50
+src/content/blog/que-es-el-mambo-en-la-bachata.md
+  h_49e54f53028400 12
+src/content/blog/salsa-bachata-escenario-social.md
+  h_49e54f53028400 10,28,44
+src/content/blog/top-salsa-bachata-enero-2027.md
+  h_49e54f53028400 84-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "af44521ed241c30fc14c3b36bbb88bad8d20afe6",
+  "prompts": {},
+  "humans": {
+    "h_49e54f53028400": {
+      "author": "Manuel Ruiz Redondo <manuelruizredondo@gmail.com>"
+    }
+  }
+}
