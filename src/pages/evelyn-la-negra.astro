@@ -91,6 +91,53 @@ import { site } from "../data/site";
       </div>
     </section>
 
+    <!-- TRAYECTORIA Y PROYECTOS -->
+    <section class="track" id="trayectoria">
+      <div class="container">
+        <p class="kick">Trayectoria y proyectos</p>
+        <h2 class="track__title">Casi tres décadas moviendo la cultura latina</h2>
+
+        <ol class="track__list">
+          <li class="track__item">
+            <div class="track__head">
+              <span class="track__eyebrow">Periodismo y medios</span>
+              <span class="track__year">desde 1997</span>
+            </div>
+            <div class="track__body">
+              <p>Llegó a Barcelona en 1997. Escribió sobre cultura latina en <strong>La Vanguardia</strong> y su edición digital, dirigió la <strong>Revista Salseros</strong> e impulsó proyectos editoriales y selecciones musicales en torno a la salsa y la bachata, como <strong>La Negra Salsa</strong> y sus <a href="/spotify/">listas mensuales en Spotify</a>.</p>
+            </div>
+          </li>
+          <li class="track__item">
+            <div class="track__head">
+              <span class="track__eyebrow">Campeonatos y eventos</span>
+              <span class="track__year">2010</span>
+            </div>
+            <div class="track__body">
+              <p>Fundó en Barcelona el <strong>Mundial de Pasos Libres</strong>, el primer campeonato del mundo en su especialidad, centrado en el trabajo de pies y la musicalidad frente a las acrobacias. Hoy vienen a competir bailarines de <strong>34 países</strong>.</p>
+            </div>
+          </li>
+          <li class="track__item">
+            <div class="track__head">
+              <span class="track__eyebrow">Docencia y gira</span>
+              <span class="track__year">desde 2019</span>
+            </div>
+            <div class="track__body">
+              <p>Tras viajar a <strong>República Dominicana</strong> en 2019 para aprender la bachata en su origen, se volcó en la <a href="/profesora-bachata-dominicana/">formación de profesores</a> y en talleres internacionales en festivales y congresos de todo el mundo.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="track__now">
+          <p class="track__nowtitle">Dónde encontrarla hoy</p>
+          <ul class="track__chips">
+            <li><a href="/clases-presenciales/">Clases de bachata y salsa · Barcelona e Ibiza</a></li>
+            <li><a href="/curso-online-bachata-dominicana/">Formación online por Zoom</a></li>
+            <li><a href="/keeper-galeria/">DJ · Keeper, Ibiza</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
   </div>
 </Base>
 
@@ -132,12 +179,32 @@ import { site } from "../data/site";
   .about-life__note{background:#1d1d1f;padding:24px 26px;margin:30px 0;line-height:1.6;color:var(--text)}
   .about-life__quote{border:0;margin:44px 0;padding:0;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:700;letter-spacing:-.015em;color:var(--hueso);line-height:1.2}
   .about-life__cta{margin:34px 0 0}
+
+  /* Trayectoria y proyectos */
+  .track{padding:clamp(70px,10vw,130px) 0;border-top:1px solid rgba(255,255,255,.08)}
+  .track__title{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(2rem,4.4vw,3.6rem);letter-spacing:-.018em;color:var(--hueso);margin:0 0 clamp(36px,5vw,64px);line-height:1;text-wrap:balance;max-width:16em}
+  .track__list{list-style:none;margin:0;padding:0}
+  .track__item{display:grid;grid-template-columns:minmax(190px,.5fr) 1fr;gap:clamp(18px,5vw,80px);padding:clamp(26px,3.2vw,44px) 0;border-top:1px solid rgba(255,255,255,.1)}
+  .track__item:last-of-type{border-bottom:1px solid rgba(255,255,255,.1)}
+  .track__head{display:flex;flex-direction:column;gap:6px}
+  .track__eyebrow{font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(1.25rem,1.9vw,1.7rem);letter-spacing:-.01em;color:var(--hueso);line-height:1.05}
+  .track__year{color:var(--gris);font-size:.95rem}
+  .track__body p{color:var(--text);font-size:1.08rem;line-height:1.65;margin:0;max-width:52ch}
+  .track__body strong{color:var(--hueso)}
+  .track__body a{color:var(--hueso);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rojo)}
+  .track__now{margin-top:clamp(40px,6vw,66px)}
+  .track__nowtitle{color:var(--gris);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin:0 0 18px}
+  .track__chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+  .track__chips a{display:inline-block;padding:12px 20px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:var(--hueso);background:#1a1a1c;transition:background .25s,border-color .25s}
+  .track__chips a:hover{background:#242427;border-color:var(--rojo)}
+
   @media (max-width:860px){
     .ln-hero__img{transform:none;height:78%}
     .ln-hero::after{background:linear-gradient(to top,#0a0a0a 24%,rgba(10,10,10,0) 60%)}
     .about-life{grid-template-columns:1fr}
     .about-life__media{position:relative;top:0;max-height:none}
     .video__play{width:84px;height:84px}
+    .track__item{grid-template-columns:1fr;gap:10px}
   }
 </style>
 
